@@ -27,7 +27,7 @@ are left untouched.
 | `queues.py` | Summarises a run's queue samples: mean and maximum per layer, and the sessions' listener and limits |
 | `analyze.py` | The measures per run of one or more batches (`runs.csv`), the cell means with 95% confidence intervals (`cells.csv`), and each mechanism's paired effect against QoS 0 on the same link, behaviour and seed, Holm-corrected (`effects.csv`); `summary.md` has the tables |
 | `esp32_check.py` | The newest-only mechanism with the two ESP32 robots on the real Wi-Fi, with and without a bulk download through the access point. The robots only listen and stand still |
-| `f6.py` | F6, the mechanisms on the real Wi-Fi: a 10-robot, 60 Hz command stream from the laptop to the two ESP32 robots and eight receivers on the Pis (the AoI paper's `pxrecv.py`, run from `~/pxfresh` there). Six session and marking settings, on the quiet network and behind a bulk download to a Pi. The robots only listen and stand still |
+| `f6.py` | F6, the mechanisms on the real Wi-Fi: a 10-robot, 60 Hz command stream from the laptop to the two ESP32 robots and eight receivers on the Pis (the AoI paper's `pxrecv.py`, run from `~/pxfresh` there). Six session and marking settings, on the quiet network and behind a bulk download to a Pi. The robots only listen and stand still. The publisher (paho-mqtt) leaves Nagle's algorithm on; `--nodelay` sets `TCP_NODELAY` on its socket, as the back end set it in emulation, except in the settings `q0-nagle` and `ef-nagle`, which run only when `--only` names them. `--exp f11` keeps the data in `~/pxfresh/f11` (F11: ten repeats, `--nodelay`) |
 | `f7.py` | F7, robots acting on the sensing stream: the two ESP32 robots run a probe program (stored on them through their `program` topic) on a 10 Hz sensing stream from the laptop. QoS 0 with and without EF marking, on the quiet network and behind a bulk download to a Pi. One broker serves all the runs. By default each tick the program logs the newest sensing message's tag and its odometer, and drives at a speed set by that tag; the ticks are timed from the log messages' arrivals. With `--serial` (the runs of 25 December 2026: no batteries, wheels kept still) it logs a tag only at its first use, and the ticks are timed on the robots' USB consoles, which `serial_capture.ps1` reads meanwhile |
 | `f8.py` | F8, where the commands wait on the Wi-Fi: F6's stream and receivers at QoS 0, unmarked, marked EF, or with the laptop's Wi-Fi traffic shaped by HTB (20 Mbit/s) with fq_codel under it, in WSL. On the quiet network, behind F6's download from the laptop to opi21, and behind a transfer from opi20 to opi21 that never passes the laptop. `--exp f8b`: behind the download only, with and without the shaper, each with a FIFO or fq_codel. `--exp f8c`: on the quiet network, QoS 0 and EF with the Pis' Wi-Fi power saving on and off (switched with `iw` at run time and set back at the end). `--exp f8d`: on the quiet network, unmarked, EF, CS1, CS4 and CS6, keeping the broker's TCP statistics per connection (ss in its namespace). `--exp f8e`: unmarked, EF and CS6 (voice) behind the laptop's download and the Pis' transfer. `--exp f9`: the broker with EMQX's MQTT-SN gateway (UDP 1888, which the laptop's firewall must let in from the Wi-Fi), and the Pis' receivers taking their commands over MQTT-SN or MQTT (`pxrecv_sn.py`); the robots stay on MQTT. Unmarked, MQTT-SN, EF and MQTT-SN with EF on the quiet network; unmarked, MQTT-SN, CS6, MQTT-SN with CS6, and EF behind the download and the transfer. A marking marks the gateway's datagrams too. With `PXCAPTURE` set (host:port of `sniff_capture.ps1`'s marker listener) each run's start and end are marked in the over-the-air capture. The report adds the commands the Pis lost over MQTT-SN, and whether the losses came together. The report also analyses the late commands of quiet runs: whether they come together at a Pi's receivers, and how long the holds last. From F8b on, every run also keeps the transfer's TCP statistics and samples WSL's Wi-Fi queue ten times a second. `--receivers` runs with some receivers only (a check without the Pis). `--exp f10`: unmarked and EF on the quiet network, each with the commands leaving the laptop by its Wi-Fi or by its Ethernet. The laptop is on both at once, and the devices still reach the broker at its Wi-Fi address, so their own traffic crosses the air on either path. A policy rule sends WSL's traffic to the LAN through a table whose one route picks the interface, with the Wi-Fi address kept as the source. WSL's mirrored networking removes routes it did not set, so a guard checks every 0.25 s, puts the route back, and the run records each time it did. The report adds, per receiver group, EF against unmarked on each path and the ratio of the two. `f8.py compare <data A> <data B>` sets two experiments' settings side by side: the levels, and each setting's ratio to unmarked (Welch on logs, Holm over the groups) |
 | `pxrecv_sn.py` | F9's receiver on the Pis: the AoI paper's `pxrecv.py`, plus an MQTT-SN subscriber. A listen request with `"sn"` has the receiver take its topics through the broker's MQTT-SN gateway (QoS 0, by topic name) and report the session's counters after each dump. `f8.py --exp f9` copies it to `~/pxfresh` on the Pis and starts it there |
@@ -43,6 +43,9 @@ are left untouched.
 | `sniff_holds.py` | Why EF made the Pis' commands late on the quiet network: the access point's RTS inside and outside the NAV that its Block Acks to the laptop set, the frames given up and the RTS before each BAR, the late commands against those gaps (on clocks aligned per run), the pauses over the air, and the access point's ADDBA requests with their airtime. From F10 on, also the CF-End frames, and each device's NAV modelled from the kept frames against its answers to the access point's RTS |
 | `adapters_log.ps1` | Windows side of F10's path check: the Wi-Fi's and the Ethernet's byte counters every second, until a stop file appears |
 | `path_check.py` | F10's path check: per run, what each adapter sent during the stream against the run's path, and the least share of its commands a receiver got |
+| `nagle_local.sh` | Nagle's algorithm at the sender, on the laptop alone (the paper's Section S3): a fresh broker in Docker, F6's stream with the algorithm on and off and at QoS 1, with the broker's TCP counters around each run; a capture of the sender's segments with it on and off; and F7's sensing stream, on and off. Writes to `~/pxfresh/nagle-local` |
+| `nagle_probe.py` | `nagle_local.sh`'s stream: F6's publisher and one receiver per topic, each in a process of its own on the laptop, so that sending and receiving share one clock. Per receiver, in the order of each tick's commands, the delay and the age |
+| `tcpcap.py`, `tcpana.py` | `nagle_local.sh`'s capture (TCP segments to or from the broker, with the kernel's timestamps and no addresses) and its analysis: the publisher's segments, their sizes, and how soon the broker acknowledged each |
 
 The capture scripts take a list file of `name address role` lines (role 0 the access point, 1 a
 device, 2 a device whose own RTS, CTS and ACK are not kept). It holds the devices' real addresses,
@@ -95,6 +98,14 @@ PXCAPTURE=127.0.0.1:5578 /root/pxenv/bin/python experiments/fresh/f8.py run --ex
 /root/pxenv/bin/python experiments/fresh/f8.py compare ~/pxfresh/f8c ~/pxfresh/f8d
 # each setting against QoS 0, paired by repeat (F6; f8.py report includes it)
 /root/pxenv/bin/python experiments/fresh/f6.py paired ~/pxfresh/f6
+# F11: F6's main comparisons ten times, the publisher with TCP_NODELAY, two settings without it
+/root/pxenv/bin/python experiments/fresh/f6.py --exp f11 run --repeats 10 --nodelay --only \
+  q0-quiet,q0-nagle-quiet,q1-quiet,ef-quiet,ef-nagle-quiet,q0-bulk,q0-nagle-bulk,newest-bulk,expire-bulk,ef-bulk
+/root/pxenv/bin/python experiments/fresh/f6.py --exp f11 report > ~/pxfresh/f11/report.md
+/root/pxenv/bin/python experiments/fresh/f6.py --exp f11 paired > ~/pxfresh/f11/paired.md
+# Nagle's algorithm on the laptop alone (no Pis or robots needed)
+bash experiments/fresh/nagle_local.sh
+/root/pxenv/bin/python experiments/fresh/tcpana.py ~/pxfresh/nagle-local/cap-q0.txt
 # F7 on USB power: first, on Windows, one capture per robot (robot 0 on COM3, robot 2 on COM4)
 #   powershell -File serial_capture.ps1 -Port COM3 -Out <dir>\robot0.txt -StopFlag <dir>\STOP
 # then in WSL, with <dir> as /mnt/c/...; touch <dir>/STOP after the runs
@@ -114,9 +125,10 @@ wsl.exe -d Ubuntu-24.04 -u root -- bash /mnt/c/<repo>/experiments/fresh/hold.sh 
 ```
 
 A run's robots connect to the broker port of its mechanism, through the back end's
-`channel.robotPort` option. Every run uses `TCP_NODELAY`, as the AoI
-paper's final runs did. In F3 the robots use MQTT-SN over UDP instead, through the broker's
-gateway on port 1888 (`channel.robotProtocol`); the back end still publishes over MQTT.
+`channel.robotPort` option. Every run uses `TCP_NODELAY` (the back end's `channel.tcpNoDelay`
+option), as the AoI paper's final runs did; MQTT.js leaves Nagle's algorithm on. On the Wi-Fi,
+F6–F10's publisher left it on and F11's turned it off. In F3 the robots use MQTT-SN over UDP
+instead, through the broker's gateway on port 1888 (`channel.robotProtocol`); the back end still publishes over MQTT.
 
 ## Notes on the emulated link
 

@@ -11,15 +11,18 @@ stack, over a robots' link that is rate-limited, delayed, lossy or shared with a
 transfer, and every queue on the path is sampled during the run. The mechanisms act at the
 broker (QoS 1 sessions that keep only the newest command, message expiry), in the transport
 (MQTT-SN over UDP) and in the network (fq_codel or strict priority at the bottleneck). On a home
-2.4 GHz Wi-Fi network (F6-F10: 310 runs), the same stream goes from the laptop that runs the
+2.4 GHz Wi-Fi network (F6-F11: 410 runs), the same stream goes from the laptop that runs the
 broker to two ESP32 robots and eight receivers on three single-board computers, under DSCP
 markings, a shaper with fq_codel, or MQTT-SN, while an ESP32 records the frames over the air.
+F11 repeats the main Wi-Fi comparisons ten times with the sender's Nagle's algorithm off, as the
+controller had it in emulation, and a test on the laptop alone shows how the algorithm held
+commands at the sender.
 
 | Path | What |
 |---|---|
 | [`experiments/fresh/`](experiments/fresh/README.md) | The harness of both settings, as it ran (*fresh*, the study's working name, also names its data folders, `~/pxfresh`): stack set-up, link emulation, run plans and runner, the queue sampler, the Wi-Fi experiments, the sniffer's firmware and the capture analysis, the analysis, and the scripts that draw the article's data figures and the supplement's emulation tables |
 | `experiments/aoi/`, `experiments/hw/tools/` | Files reused unchanged from the artifacts of our earlier study on the same testbed ([peraswarm-aoi-artifacts](https://github.com/Niroshan-Herath/peraswarm-aoi-artifacts)): the arena, robot and behaviours (`design.mjs`), the per-run measures and the statistics (`analysis/collect.py`, `analysis/stats.py`), and the receiver run on the single-board computers (`pxrecv.py`) |
-| [`data/`](data/README.md) | Processed records: the emulation's tables per run, per cell and per effect, and each Wi-Fi experiment's results per run, paired comparisons, report and capture analysis |
+| [`data/`](data/README.md) | Processed records: the emulation's tables per run, per cell and per effect, each Wi-Fi experiment's results per run, paired comparisons, report and capture analysis, and the test of Nagle's algorithm on the laptop alone |
 
 The raw records (every run's message and queue logs, the receivers' arrival records, the robots'
 console logs and the over-the-air capture, with every device address replaced by an index) are
@@ -43,8 +46,14 @@ python experiments/fresh/paper_tables.py --data data/analysis --out out/s_emulat
 ```
 
 Both write into `out/`. The numbers quoted in the text and the article's other tables are taken
-from `data/analysis/summary.md`, `cells.csv` and `effects.csv`, and from each Wi-Fi experiment's
-`report.md` and `capture/holds.md`.
+from `data/analysis/summary.md`, `cells.csv` and `effects.csv`, from each Wi-Fi experiment's
+`report.md`, `paired.md` and `capture/holds.md`, and from `data/nagle-local/`. Its capture
+analysis is regenerated with
+
+```bash
+python experiments/fresh/tcpana.py data/nagle-local/cap-q0.txt
+python experiments/fresh/tcpana.py data/nagle-local/cap-q0nd.txt
+```
 
 From the raw records on Zenodo, unpacked into `raw/`:
 
@@ -54,9 +63,11 @@ tar -xzf peraswarm-congestion-emulation-raw.tar.gz -C raw
 tar -xzf peraswarm-congestion-wifi-raw.tar.gz -C raw
 # the emulation's tables (runs.csv, cells.csv, effects.csv, summary.md)
 python experiments/fresh/analyze.py raw/emulation/main raw/emulation/f3 out/analysis
-# a Wi-Fi experiment's report and paired comparisons (f6.py for F6, f7.py for F7)
+# a Wi-Fi experiment's report and paired comparisons (f6.py for F6 and F11, f7.py for F7)
 python experiments/fresh/f8.py report raw/wifi/f8
 python experiments/fresh/f6.py paired raw/wifi/f6
+python experiments/fresh/f6.py report raw/wifi/f11
+python experiments/fresh/f6.py paired raw/wifi/f11
 python experiments/fresh/f7.py report raw/wifi/f7 --serial raw/wifi/f7/serial
 # the capture: decode once, then per run, then the holds against the runs
 python experiments/fresh/sniff_parse.py raw/wifi/f9/capture/cap_f9 raw/wifi/f9/capture/capture_names.txt --npz

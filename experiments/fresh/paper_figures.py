@@ -6,7 +6,9 @@
 - task_age.pdf    the emulation (F1-F5): the swarm's task against the mean command age, one point per
                   link and mechanism (analyze.py's cells.csv)
 - wifi_ratios.pdf the real Wi-Fi: each setting's mean command age as a ratio to unmarked QoS 0 in the
-                  same repeat, for the robots and the computers (results.jsonl of F6, F8, F8b, F8d, F8e, F9)
+                  same repeat, for the robots and the computers (results.jsonl of F6, F8, F8b, F8d, F8e, F9,
+                  F11). On the quiet network F11 stands in for F6: F6's sender left Nagle's algorithm on, which
+                  held its QoS 0 commands (not its QoS 1 sessions'), so F6's quiet ratios are the sender's
 - f10.pdf         F10: EF's cost by the commands' way out of the laptop (f8.py's paired files), and
                   what the capture shows (sniff_holds.py's holds.md)
 
@@ -150,18 +152,21 @@ def paired_ratio(rows: dict, cond: str, load: str, kind: str, control: str = "q0
     return log_ratio_ci(rat) if rat else None
 
 
-# (label, experiment, cond, robots shown): the robots stay on MQTT in F9, so its MQTT-SN rows show the computers only
+# (label, experiment, cond, robots shown): the robots stay on MQTT in F9, so its MQTT-SN rows show the computers only.
+# F11's control is QoS 0 with the sender's Nagle's algorithm off, the others' QoS 0 with it on.
 WIFI_PANELS = [
     ("Quiet network", "quiet", [
-        ("QoS 1", "f6", "q1", True), ("Newest only", "f6", "newest", True), ("Expiry, 100 ms", "f6", "expire", True),
+        ("QoS 1", "f11", "q1", True), ("Nagle's algorithm on", "f11", "q0-nagle", True),
         ("Shaper + fq_codel", "f8", "fq", True), ("MQTT-SN, computers", "f9", "sn", False),
         ("CS1: background", "f8d", "cs1", True), ("CS6: voice", "f8d", "cs6", True),
-        ("CS4: video", "f8d", "cs4", True), ("EF (video here)", "f8d", "ef", True)]),
+        ("CS4: video", "f8d", "cs4", True), ("EF (video here)", "f8d", "ef", True),
+        ("EF (video here)", "f11", "ef", True)]),
     ("Behind the download from the laptop", "bulk", [
-        ("QoS 1", "f6", "q1", True), ("Newest only", "f6", "newest", True), ("Expiry, 100 ms", "f6", "expire", True),
+        ("QoS 1", "f6", "q1", True), ("Newest only", "f11", "newest", True), ("Expiry, 100 ms", "f11", "expire", True),
+        ("Nagle's algorithm on", "f11", "q0-nagle", True),
         ("MQTT-SN, computers", "f9", "sn", False), ("fq_codel, no shaper", "f8b", "fqroot", True),
         ("Shaper + FIFO", "f8b", "sfifo", True), ("Shaper + fq_codel", "f8b", "fq", True),
-        ("EF (video here)", "f8e", "ef", True), ("CS6: voice", "f8e", "cs6", True)]),
+        ("EF (video here)", "f8e", "ef", True), ("EF (video here)", "f11", "ef", True), ("CS6: voice", "f8e", "cs6", True)]),
     ("Behind a transfer between two computers", "pibulk", [
         ("MQTT-SN, computers", "f9", "sn", False), ("Shaper + fq_codel", "f8", "fq", True),
         ("EF (video here)", "f8e", "ef", True), ("CS6: voice", "f8e", "cs6", True)]),
@@ -169,7 +174,7 @@ WIFI_PANELS = [
 
 
 def fig_wifi_ratios(data: Path, out: Path):
-    rows = {e: latest_rows(data / e / "results.jsonl") for e in ("f6", "f8", "f8b", "f8d", "f8e", "f9")}
+    rows = {e: latest_rows(data / e / "results.jsonl") for e in ("f6", "f8", "f8b", "f8d", "f8e", "f9", "f11")}
     sizes = [len(p[2]) for p in WIFI_PANELS]
     fig, axes = plt.subplots(len(WIFI_PANELS), 1, figsize=(COL_W, 0.42 + 0.155 * sum(sizes) + 0.32 * len(sizes)),
                              sharex=True, gridspec_kw={"height_ratios": sizes, "hspace": 0.32})

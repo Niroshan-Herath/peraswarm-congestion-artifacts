@@ -28,11 +28,20 @@ the AoI paper's E7), in a new random order per repeat. Power saving and the devi
 settings stay as they are. px1-mq, the AoI paper's broker on host port 1883, is stopped during
 the runs and started again at the end.
 
-    ~/pxenv/bin/python f6.py run [--repeats 5] [--secs 60] [--only q0-bulk,...]
-    ~/pxenv/bin/python f6.py report [<data dir>]
+The publisher is paho-mqtt, which leaves Nagle's algorithm on. In every emulation run the back
+end set TCP_NODELAY on its command connections (its channel.tcpNoDelay option; MQTT.js, like
+Node.js, leaves the algorithm on). --nodelay sets it on the publisher's socket too (F11), except
+in the settings named -nagle, which keep the algorithm on for comparison (they run only when
+--only names them):
 
-Data: $PXFRESH/f6 (default ~/pxfresh/f6): results.jsonl, runs/<run>/run.json. Stop after the
-running run: touch $PXFRESH/f6/STOP.
+  q0-nagle   q0 with Nagle's algorithm on
+  ef-nagle   ef with Nagle's algorithm on
+
+    ~/pxenv/bin/python f6.py [--exp f6] run [--repeats 5] [--secs 60] [--only q0-bulk,...] [--nodelay]
+    ~/pxenv/bin/python f6.py [--exp f6] report [<data dir>]
+
+Data: $PXFRESH/<exp> (default ~/pxfresh/f6): results.jsonl, runs/<run>/run.json. Stop after the
+running run: touch $PXFRESH/<exp>/STOP.
 """
 import argparse
 import base64
@@ -42,6 +51,7 @@ import os
 import random
 import secrets
 import signal
+import socket
 import subprocess
 import threading
 import time
@@ -78,6 +88,12 @@ CONDS = {
     "ef": dict(zone=None, qos=0, ef=True),
     "newest-ef": dict(zone="newest", qos=1, ef=True),
 }
+# Only when --only names them: the publisher keeps Nagle's algorithm on even under --nodelay
+NAGLE_CONDS = {
+    "q0-nagle": dict(zone=None, qos=0, ef=False, nagle=True),
+    "ef-nagle": dict(zone=None, qos=0, ef=True, nagle=True),
+}
+ALL_CONDS = {**CONDS, **NAGLE_CONDS}
 LOADS = ("quiet", "bulk")
 ZONES = {
     "EMQX_ZONES__NEWEST__MQTT__MAX_INFLIGHT": "1",
@@ -289,7 +305,9 @@ class Poller:
 # ---- MQTT side: listen, clock alignment, dumps, the stream ---------------------------------
 
 class Bus:
-    def __init__(self, host):
+    def __init__(self, host, nodelay=False):
+        """nodelay: TCP_NODELAY on the connection, as the back end set it in emulation (paho does not)."""
+        self.nodelay = nodelay
         self.lock = threading.Lock()
         self.acks, self.ends, self.data = {}, {}, defaultdict(dict)
         self.sync = defaultdict(list)  # device -> [(t_send, remote, t_recv)]
@@ -306,6 +324,8 @@ class Bus:
             raise RuntimeError("the bus did not connect")
 
     def on_connect(self, c, *_):
+        if self.nodelay:  # set on every connection, before the first publish (which waits for self.up)
+            c.socket().setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         subs = []
         for p in ("pxhw/+/", "peraswarm/robot/+/"):
             subs += [(p + "listen/ack", 1), (p + "listen/data", 1), (p + "tsync/r", 0)]
@@ -517,8 +537,9 @@ class Bulk:
 
 # ---- runs -----------------------------------------------------------------------------------
 
-def run_one(broker: Broker, cond_name: str, load: str, rep: int, secs: float):
-    cond = CONDS[cond_name]
+def run_one(broker: Broker, cond_name: str, load: str, rep: int, secs: float, nodelay=False):
+    cond = ALL_CONDS[cond_name]
+    nodelay = nodelay and not cond.get("nagle", False)
     rid = run_id(cond_name, load, rep)
     run_dir = DATA / "runs" / rid
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -526,7 +547,7 @@ def run_one(broker: Broker, cond_name: str, load: str, rep: int, secs: float):
     cids = broker.wait_receivers()
     by_cid = {c["clientid"]: c for c in broker.clients()}
     sessions = {n: {k: by_cid.get(cid, {}).get(k) for k in SESSION_FIELDS} for n, cid in cids.items()}
-    bus = Bus(broker.ip)
+    bus = Bus(broker.ip, nodelay=nodelay)
     bulk = None
     try:
         plan = {r["name"]: TOPICS[k] for k, r in enumerate(RECEIVERS)}
@@ -564,7 +585,8 @@ def run_one(broker: Broker, cond_name: str, load: str, rep: int, secs: float):
         raise RuntimeError(f"incomplete recordings from {incomplete}")
     diff = {k: m1[k] - m0.get(k, 0) for k in m1 if isinstance(m1[k], (int, float)) and m1[k] != m0.get(k, 0)}
     run = dict(id=rid, cond=cond_name, load=load, rep=rep, qos=cond["qos"], zone=cond["zone"], ef=cond["ef"], hz=HZ, n=N,
-               secs=secs, startedUs=t_start, endedUs=t_end, stamps=stamps, lateTicksMs=late, acks=acks, sessions=sessions,
+               senderNodelay=nodelay, secs=secs, startedUs=t_start, endedUs=t_end, stamps=stamps, lateTicksMs=late,
+               acks=acks, sessions=sessions,
                receivers={r["name"]: {k: v for k, v in r.items() if k != "name"} for r in RECEIVERS},
                syncPre=sync_pre, syncPost=sync_post, dumps=dumps, metrics=diff, polls=polls, wifi=wifi, notes=notes,
                markedPackets=None if marked1 is None else marked1[0] - marked0[0], bulkMbps=bulk_mbps,
@@ -580,7 +602,7 @@ def run(a):
     only = set(a.only.split(",")) if a.only else None
     jobs = []
     for rep in range(1, a.repeats + 1):
-        block = [(c, ld) for c in CONDS for ld in LOADS if not only or f"{c}-{ld}" in only]
+        block = [(c, ld) for c in (ALL_CONDS if only else CONDS) for ld in LOADS if not only or f"{c}-{ld}" in only]
         rnd.shuffle(block)
         jobs += [(c, ld, rep) for c, ld in block]
     res_path = DATA / "results.jsonl"
@@ -588,7 +610,8 @@ def run(a):
     if res_path.exists():
         done = {json.loads(x)["id"] for x in res_path.read_text().splitlines() if x.strip() and "error" not in json.loads(x)}
     todo = [j for j in jobs if run_id(*j) not in done]
-    log(f"{len(jobs)} runs, {len(todo)} to do; stopping {OLD_MQ}")
+    log(f"{len(jobs)} runs, {len(todo)} to do; publisher TCP_NODELAY {'on (but not in -nagle)' if a.nodelay else 'off'}; "
+        f"stopping {OLD_MQ}")
     broker = Broker()
     sh("docker", "stop", OLD_MQ, check=False)
     try:
@@ -604,7 +627,7 @@ def run(a):
             t0 = time.monotonic()
             for attempt in (1, 2):
                 try:
-                    s = summary(run_one(broker, c, ld, rep, a.secs))
+                    s = summary(run_one(broker, c, ld, rep, a.secs, a.nodelay))
                     with open(res_path, "a") as f:
                         f.write(json.dumps({"id": rid, **s}) + "\n")
                     g = groups(s)
@@ -724,6 +747,7 @@ def receiver_summary(r, name):
 def summary(r):
     m = r["metrics"]
     return {"cond": r["cond"], "load": r["load"], "rep": r["rep"], "qos": r["qos"], "ef": r["ef"],
+            "senderNodelay": r.get("senderNodelay", False),
             "pubackMissed": m.get("packets.puback.missed", 0), "qos1Sent": m.get("messages.qos1.sent", 0),
             "queueFull": m.get("delivery.dropped.queue_full", 0), "expired": m.get("delivery.dropped.expired", 0),
             "lateTicks": len(r["lateTicksMs"]), "bulkMbps": r["bulkMbps"], "markedPackets": r["markedPackets"],
@@ -760,7 +784,7 @@ def report(a):
     for r in ok:
         for g, v in groups(r).items():
             by[(r["load"], r["cond"], g)].append((v, r.get("bulkMbps")))
-    key = lambda k: (LOADS.index(k[0]), list(CONDS).index(k[1]), list(GROUPS).index(k[2]))  # noqa: E731
+    key = lambda k: (LOADS.index(k[0]), list(ALL_CONDS).index(k[1]), list(GROUPS).index(k[2]))  # noqa: E731
     for k in sorted(by, key=key):
         vs = [v for v, _ in by[k]]
         rng = lambda f: f"{sum(v[f] for v in vs) / len(vs):.1f} ({min(v[f] for v in vs):.0f}–{max(v[f] for v in vs):.0f})"  # noqa: E731
@@ -819,7 +843,7 @@ def paired_effects(rows, control="q0", groups=None, order=None):
     from stats import holm, paired_effect
 
     groups = groups or PAIR_GROUPS
-    order = order or list(CONDS)
+    order = order or list(ALL_CONDS)
     by = {(r["cond"], r["load"], r["rep"]): r for r in rows}
     conds = [c for c in dict.fromkeys(r["cond"] for r in rows) if c != control]
     conds.sort(key=lambda c: order.index(c) if c in order else len(order))
@@ -901,18 +925,22 @@ def paired(a):
 
 
 def main():
+    global DATA
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--exp", default="f6", help="the data folder's name under $PXFRESH (F11: f11)")
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--repeats", type=int, default=5)
     r.add_argument("--secs", type=float, default=60)
     r.add_argument("--only", default="")
+    r.add_argument("--nodelay", action="store_true", help="TCP_NODELAY on the publisher's socket, as the back end set it in emulation")
     s = sub.add_parser("report")
     s.add_argument("data", nargs="?")
     q = sub.add_parser("paired")
     q.add_argument("data", nargs="?")
     q.add_argument("--control", default="q0")
     a = p.parse_args()
+    DATA = DATA.parent / a.exp
     {"run": run, "report": report, "paired": paired}[a.cmd](a)
 
 

@@ -19,7 +19,7 @@ runs) and F3 (MQTT-SN).
 | `effects.csv` | Each mechanism's paired effect against QoS 0 on the same link, behaviour and seed: the two means, the difference with its Student-*t* 95% interval, the Wilcoxon *p*, the relative change and the Holm-adjusted *p* |
 | `summary.md` | The same tables as text, per behaviour and measure |
 
-## `f6/` to `f10/`: the real Wi-Fi (310 runs)
+## `f6/` to `f11/`: the real Wi-Fi (410 runs)
 
 One folder per experiment of the article's experiments table. The receivers are the two robots
 (`esp0`, `esp2`) and eight receivers on the single-board computers opi14 (`*-14a` to `c`), opi20
@@ -27,7 +27,7 @@ One folder per experiment of the article's experiments table. The receivers are 
 
 | File | What |
 |---|---|
-| `results.jsonl` | F6, F8, F8b, F8d, F8e, F9: one record per run (`id` is setting, load and repeat): QoS, marking, the bulk traffic's rate, the broker's counters, and per receiver the commands delivered and received, duplicates, delay percentiles, mean and 99th-percentile age, the share of ticks over 100 and 500 ms, the longest gap and the gaps over 1 s |
+| `results.jsonl` | F6, F8, F8b, F8d, F8e, F9, F11: one record per run (`id` is setting, load and repeat): QoS, marking, the bulk traffic's rate, the broker's counters, and per receiver the commands delivered and received, duplicates, delay percentiles, mean and 99th-percentile age, the share of ticks over 100 and 500 ms, the longest gap and the gaps over 1 s |
 | `paired.jsonl` | Each setting against unmarked QoS 0 in the same repeat, per receiver group (`robot 0`, `robot 2`, `opi14`, `opi20`, `opi21`) and measure: the two means, the paired difference with its Student-*t* interval, the paired ratio with its interval, and the *p* values (paired *t*, Wilcoxon, and on the log ratios), Holm-adjusted over the settings |
 | `paired_<a>_<b>.jsonl` | The same, setting *a* against setting *b* (for example `paired_efwired_q0wired.jsonl` in F10: EF against unmarked, both with the commands sent out by the laptop's Ethernet) |
 | `report.md` | The experiment's report as the harness wrote it: the tables per setting and receiver, the paired comparisons, and the experiment's own checks (F8c: how late commands came together per computer; F9: the commands lost over MQTT-SN; F10: Wi-Fi against Ethernet) |
@@ -36,6 +36,22 @@ One folder per experiment of the article's experiments table. The receivers are 
 `f7/report.md` holds F7, the age of the sensing the two robots acted on, timed on the robots' USB
 consoles, and `f8c/report.md` F8c (the single-board computers' Wi-Fi power saving on and off).
 Their per-run records, and those of F10, are among the raw records.
+
+F11 ran F6's main settings ten times with the sender's Nagle's algorithm off (`TCP_NODELAY` on
+its socket), except in the settings `q0-nagle` and `ef-nagle`; `paired.md` holds its paired
+comparisons as text.
+
+## `nagle-local/`: Nagle's algorithm on the laptop alone
+
+Written by `experiments/fresh/nagle_local.sh`, with the sender, a fresh broker and ten receivers
+all on the laptop, so that sending and receiving share one clock.
+
+| File | What |
+|---|---|
+| `results.jsonl` | F6's stream, QoS 0 with Nagle's algorithm on (`q0`) and off (`q0nd`) and QoS 1 (`q1`), three runs of 30 s each: per receiver, in the order of each tick's commands (`pos`), the median, mean and 99th-percentile delay and the mean age |
+| `results-f7.jsonl` | The same for F7's sensing stream (two messages every 100 ms), with the algorithm on and off, three runs of 60 s each |
+| `cap-q0.txt`, `cap-q0nd.txt` | The TCP segments between the clients and the broker during a 10 s stream, with the algorithm on and off: time (ns), source and destination port, sequence and acknowledgement numbers, flags and payload length, without addresses |
+| `capture.md` | The captures' analysis (`tcpana.py`): the sender's segments, their sizes, how soon the broker acknowledged each, and the acknowledgements that no segment from the sender prompted |
 
 ## Licence
 

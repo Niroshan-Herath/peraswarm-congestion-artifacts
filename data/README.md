@@ -3,7 +3,7 @@
 Processed records of the experiments, enough to regenerate the article's data figures, the
 supplement's emulation tables and the numbers quoted in the text (see the
 [top-level README](../README.md)). The raw records are archived separately on Zenodo
-([doi:10.5281/zenodo.XXXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXXX)).
+([doi:10.5281/zenodo.25648959](https://doi.org/10.5281/zenodo.25648959)).
 Times are in milliseconds unless a name says otherwise (`_s`: seconds, `_m`: metres, `Mbps`:
 Mbit/s). Every run used EMQX 5.8.8. The files hold no device addresses, network names or keys.
 

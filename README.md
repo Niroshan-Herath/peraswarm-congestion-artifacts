@@ -24,7 +24,7 @@ markings, a shaper with fq_codel, or MQTT-SN, while an ESP32 records the frames 
 The raw records (every run's message and queue logs, the receivers' arrival records, the robots'
 console logs and the over-the-air capture, with every device address replaced by an index) are
 archived separately on Zenodo:
-[doi:10.5281/zenodo.XXXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXXX).
+[doi:10.5281/zenodo.25648959](https://doi.org/10.5281/zenodo.25648959).
 
 The PeraSwarm testbed itself (back end, robot firmware) is under active development and is not
 part of this repository; the experiment scripts drive it through its web API and its MQTT topics.

@@ -71,7 +71,7 @@ def main():
         d = c[c.behaviour == beh]
         p = d.pivot_table(index="link", columns="mech", values=col, aggfunc="first")
         out.append("\\begin{table*}[!t]\n")
-        out.append(f"\\caption{{{cap} Mean over ten seeds; a dash marks a mechanism that needs a rate-limited link.}}\n")
+        out.append(f"\\caption{{{cap} Mean over ten seeds; a dash marks fq\\_codel or priority, alone or with MQTT-SN, which ran only on the rate-limited links.}}\n")
         out.append(f"\\label{{tab:{label}}}\n\\centering\\footnotesize\n\\setlength{{\\tabcolsep}}{{4.2pt}}\n")
         out.append("\\begin{tabular}{@{}lrrrrrrrrrrr@{}}\n" + HEADER)
         for link, name in LINKS:

@@ -61,6 +61,7 @@ From the raw records on Zenodo, unpacked into `raw/`:
 mkdir raw
 tar -xzf peraswarm-congestion-emulation-raw.tar.gz -C raw
 tar -xzf peraswarm-congestion-wifi-raw.tar.gz -C raw
+tar -xzf peraswarm-congestion-wifi-f11-raw.tar.gz -C raw   # F11 and the laptop-only test, into raw/wifi
 # the emulation's tables (runs.csv, cells.csv, effects.csv, summary.md)
 python experiments/fresh/analyze.py raw/emulation/main raw/emulation/f3 out/analysis
 # a Wi-Fi experiment's report and paired comparisons (f6.py for F6 and F11, f7.py for F7)

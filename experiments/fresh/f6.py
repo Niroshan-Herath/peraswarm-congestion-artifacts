@@ -662,11 +662,17 @@ def run(a):
 
 # ---- analysis -------------------------------------------------------------------------------
 
+SLOW_ECHO_US = 20000  # an echo that took this much longer than the fastest tells nothing more of the offset
+
+
 def offset(samples):
-    """(remote - local offset us, local time us, fastest round trip us) from the three fastest echoes."""
+    """(remote - local offset us, local time us, fastest round trip us) from the three fastest echoes, less
+    any over SLOW_ECHO_US slower than the fastest: when a robot's link stalls during the echoes, one may come
+    back fast and the rest seconds later, each with an error of up to half its round trip (one run of F12)."""
     if not samples:
         return None
     s = sorted(samples, key=lambda x: x[2] - x[0])[:3]
+    s = [x for x in s if x[2] - x[0] <= s[0][2] - s[0][0] + SLOW_ECHO_US]
     off = sum(r - (a + b) / 2 for a, r, b in s) / len(s)
     t = sum((a + b) / 2 for a, r, b in s) / len(s)
     return off, t, s[0][2] - s[0][0]
@@ -804,6 +810,8 @@ PAIR_GROUPS = {"robot 0": lambda v: v["device"] == "esp0",
                "robot 2": lambda v: v["device"] == "esp2",
                "Pis": lambda v: v["kind"] == "pi" and v["device"] != BG_PI[0],
                "opi21": lambda v: v["device"] == BG_PI[0]}
+DEVICE_GROUPS = {**{k: v for k, v in PAIR_GROUPS.items() if k.startswith("robot")},  # each computer apart
+                 **{d: (lambda v, d=d: v["device"] == d) for d in ("opi14", "opi20", "opi21")}}
 PAIR_MEASURES = ("ageMean", "ageP99", "over100", "delivered", "maxGapMs")
 RATIO_MEASURES = ("ageMean", "ageP99")
 
@@ -915,13 +923,15 @@ def print_paired(effects, groups, control):
 def paired(a):
     path = Path(a.data) if a.data else DATA
     rows = latest_rows(path)
-    effects = paired_effects(rows, a.control)
-    with open(path / "paired.jsonl", "w") as f:
+    groups = DEVICE_GROUPS if a.by_device else PAIR_GROUPS
+    effects = paired_effects(rows, a.control, groups)
+    out = path / ("paired" + ("_by_device" if a.by_device else "") + (f"_{a.control}" if a.control != "q0" else "") + ".jsonl")
+    with open(out, "w") as f:
         for e in effects:
             f.write(json.dumps(e) + "\n")
     print(f"{len(rows)} runs.\n")
-    print_paired(effects, PAIR_GROUPS, a.control)
-    print(f"\nWritten: {path / 'paired.jsonl'}")
+    print_paired(effects, groups, a.control)
+    print(f"\nWritten: {out}")
 
 
 def main():
@@ -939,6 +949,7 @@ def main():
     q = sub.add_parser("paired")
     q.add_argument("data", nargs="?")
     q.add_argument("--control", default="q0")
+    q.add_argument("--by-device", action="store_true", help="opi14 and opi20 apart, not averaged")
     a = p.parse_args()
     DATA = DATA.parent / a.exp
     {"run": run, "report": report, "paired": paired}[a.cmd](a)

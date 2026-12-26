@@ -11,12 +11,13 @@ stack, over a robots' link that is rate-limited, delayed, lossy or shared with a
 transfer, and every queue on the path is sampled during the run. The mechanisms act at the
 broker (QoS 1 sessions that keep only the newest command, message expiry), in the transport
 (MQTT-SN over UDP) and in the network (fq_codel or strict priority at the bottleneck). On a home
-2.4 GHz Wi-Fi network (F6-F11: 410 runs), the same stream goes from the laptop that runs the
+2.4 GHz Wi-Fi network (F6-F12: 430 runs), the same stream goes from the laptop that runs the
 broker to two ESP32 robots and eight receivers on three single-board computers, under DSCP
 markings, a shaper with fq_codel, or MQTT-SN, while an ESP32 records the frames over the air.
 F11 repeats the main Wi-Fi comparisons ten times with the sender's Nagle's algorithm off, as the
 controller had it in emulation, and a test on the laptop alone shows how the algorithm held
-commands at the sender.
+commands at the sender. F12 records the air again with the algorithm off and on, to show why
+EF's cost on the quiet network depends on it.
 
 | Path | What |
 |---|---|
@@ -47,7 +48,7 @@ python experiments/fresh/paper_tables.py --data data/analysis --out out/s_emulat
 
 Both write into `out/`. The numbers quoted in the text and the article's other tables are taken
 from `data/analysis/summary.md`, `cells.csv` and `effects.csv`, from each Wi-Fi experiment's
-`report.md`, `paired.md` and `capture/holds.md`, and from `data/nagle-local/`. Its capture
+`report.md`, `paired*.md` and `capture/holds*.md`, and from `data/nagle-local/`. Its capture
 analysis is regenerated with
 
 ```bash
@@ -61,14 +62,14 @@ From the raw records on Zenodo, unpacked into `raw/`:
 mkdir raw
 tar -xzf peraswarm-congestion-emulation-raw.tar.gz -C raw
 tar -xzf peraswarm-congestion-wifi-raw.tar.gz -C raw
-tar -xzf peraswarm-congestion-wifi-f11-raw.tar.gz -C raw   # F11 and the laptop-only test, into raw/wifi
 # the emulation's tables (runs.csv, cells.csv, effects.csv, summary.md)
 python experiments/fresh/analyze.py raw/emulation/main raw/emulation/f3 out/analysis
-# a Wi-Fi experiment's report and paired comparisons (f6.py for F6 and F11, f7.py for F7)
+# a Wi-Fi experiment's report and paired comparisons (f6.py for F6 and F11, f7.py for F7, f8.py for the rest)
 python experiments/fresh/f8.py report raw/wifi/f8
 python experiments/fresh/f6.py paired raw/wifi/f6
 python experiments/fresh/f6.py report raw/wifi/f11
 python experiments/fresh/f6.py paired raw/wifi/f11
+python experiments/fresh/f6.py paired raw/wifi/f11 --by-device
 python experiments/fresh/f7.py report raw/wifi/f7 --serial raw/wifi/f7/serial
 # the capture: decode once, then per run, then the holds against the runs
 python experiments/fresh/sniff_parse.py raw/wifi/f9/capture/cap_f9 raw/wifi/f9/capture/capture_names.txt --npz
@@ -76,8 +77,9 @@ python experiments/fresh/sniff_runs.py raw/wifi/f9/capture/cap_f9 raw/wifi/f9/ca
 python experiments/fresh/sniff_holds.py raw/wifi/f9/capture/cap_f9 raw/wifi/f9/capture/capture_names.txt raw/wifi/f9
 ```
 
-The capture of F10 is analysed the same way, and `path_check.py raw/wifi/f10
-raw/wifi/f10/adapters_traffic.csv` checks each F10 run's path. Running the experiments
+The captures of F10 and F12 are analysed the same way (F12's also with `--by-device`, for
+`holds_by_device.md`), and `path_check.py raw/wifi/f10 raw/wifi/f10/adapters_traffic.csv`
+checks each F10 run's path. Running the experiments
 themselves needs the testbed's back end, two ESP32 robots on its firmware 1.0.3, the
 single-board computers and a spare ESP32 for the capture; see
 [`experiments/fresh/README.md`](experiments/fresh/README.md).

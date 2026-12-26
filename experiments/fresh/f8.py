@@ -113,9 +113,18 @@ repeats of the four, in a random order per repeat. The report adds EF's ratio to
 against over the Ethernet, paired by repeat (report_paths). The over-the-air capture alongside also
 keeps CF-End frames (the sniffer's F10 build), which end a TXOP and its NAV early.
 
-    ~/pxenv/bin/python f8.py run [--exp f8|f8b|f8c|f8d|f8e|f9|f10] [--pi-ps auto|manual] [--repeats 5] [--secs 60] [--only fq-bulk,...] [--receivers esp0,esp2]
+F12 (--exp f12) asks why, in F11, EF made the commands to opi14 and opi20 older still when the
+sender turned Nagle's algorithm off. With the algorithm on (f6's publisher, paho, as in F6-F10) a
+tick's commands leave in full segments every one or two ticks; with it off (TCP_NODELAY, as F11
+and the back end in emulation) every tick's commands leave at once. On the quiet network q0 and ef
+with the algorithm off, and q0-nagle and ef-nagle with it on, five times each, in a random order
+per repeat, with the over-the-air capture (F10's build) alongside. The report adds EF's ratio to
+q0 with the algorithm on and EF with it off against on (EXTRA_PAIRS).
+
+    ~/pxenv/bin/python f8.py run [--exp f8|f8b|f8c|f8d|f8e|f9|f10|f12] [--pi-ps auto|manual] [--repeats 5] [--secs 60] [--only fq-bulk,...] [--receivers esp0,esp2]
     ~/pxenv/bin/python f8.py report [<data dir>]
     ~/pxenv/bin/python f8.py compare <data dir A> <data dir B>   # each setting against q0 in A and in B (F10)
+    ~/pxenv/bin/python f8.py resummarise <data dir>   # results.jsonl afresh from the runs (after a change to the summary)
 
 --receivers runs with some receivers only (a check without the Pis). Data: $PXFRESH/<exp>
 (default ~/pxfresh/f8): results.jsonl, runs/<run>/run.json. Stop after the running run: touch
@@ -158,6 +167,9 @@ CONDS = {"q0": dict(qos=0, ef=False, queue=None, pi_ps="on"),
          # take the Wi-Fi)
          "q0wired": dict(qos=0, ef=False, queue=None, path="wired"),
          "efwired": dict(qos=0, ef=True, queue=None, path="wired"),
+         # nagle: the publisher keeps Nagle's algorithm on in experiments that turn it off (F12)
+         "q0-nagle": dict(qos=0, ef=False, queue=None, nagle=True),
+         "ef-nagle": dict(qos=0, ef=True, queue=None, nagle=True),
          "fqroot": dict(qos=0, ef=False, queue="fq_codel"),
          "sfifo": dict(qos=0, ef=False, queue="htb+pfifo"),
          "fq": dict(qos=0, ef=False, queue="htb+fq_codel")}
@@ -172,12 +184,15 @@ EXPERIMENTS = {"f8": dict(conds=("q0", "ef", "fq"), loads=LOADS, seed=20261227),
                           + [(c, ld) for ld in ("bulk", "pibulk") for c in ("q0", "sn", "cs6", "sncs6", "ef")],
                           seed=20261232, gateway=True),
                # paths: every run sets the commands' way out of WSL, the Wi-Fi unless its setting says otherwise
-               "f10": dict(conds=("q0", "ef", "q0wired", "efwired"), loads=("quiet",), seed=20261233, paths="wifi")}
+               "f10": dict(conds=("q0", "ef", "q0wired", "efwired"), loads=("quiet",), seed=20261233, paths="wifi"),
+               # nodelay: TCP_NODELAY on the publisher's socket, except in the settings marked nagle
+               "f12": dict(conds=("q0", "ef", "q0-nagle", "ef-nagle"), loads=("quiet",), seed=20261234, nodelay=True)}
 # Each pair (setting, control) also gets its own paired comparison in the report
 EXTRA_PAIRS = (("sfifo", "fq"), ("efpsoff", "psoff"), ("cs6", "ef"), ("snef", "ef"), ("sncs6", "cs6"),
-               ("efwired", "q0wired"))
+               ("efwired", "q0wired"), ("ef-nagle", "q0-nagle"), ("ef", "ef-nagle"))
 GATEWAY = False  # the broker runs with its MQTT-SN gateway (set by run() for experiments with gateway)
 PATHS = None  # the path of settings that give none, in experiments that set paths (set by run())
+NODELAY = False  # TCP_NODELAY on the publisher's socket (set by run() for experiments with nodelay)
 RECV_SN = f"/home/orangepi/{PI_DIR}/pxrecv_sn.py"
 RECV_SN_PATTERN = "[p]ython3 " + RECV_SN  # matches the receivers, not the shell that runs pkill
 IW = "/usr/sbin/iw"
@@ -704,6 +719,7 @@ def run_one(broker: Broker, shaper: Shaper, cond_name: str, load: str, rep: int,
     """F6's run (f6.run_one), with the shaper, the Pis' transfer and one-segment packets. pi_ps:
     the Pis' power saving as read before the run, kept with it."""
     cond = CONDS[cond_name]
+    nodelay = NODELAY and not cond.get("nagle", False)
     rid = f6.run_id(cond_name, load, rep)
     run_dir = DATA / "runs" / rid
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -731,7 +747,7 @@ def run_one(broker: Broker, shaper: Shaper, cond_name: str, load: str, rep: int,
         sessions = {n: {k: by_cid.get(cid, {}).get(k) for k in f6.SESSION_FIELDS} for n, cid in cids.items()}
         peers = {f"{by_cid[cid]['ip_address']}:{by_cid[cid]['port']}": n for n, cid in cids.items()
                  if cid in by_cid and by_cid[cid].get("ip_address")}
-        bus = SnBus(broker.ip) if GATEWAY else Bus(broker.ip)
+        bus = SnBus(broker.ip) if GATEWAY else Bus(broker.ip, nodelay=nodelay)
         order = list(f6.BY_NAME)  # robot k's commands go to receiver k of the full list, as in F6
         plan = {r["name"]: f6.TOPICS[order.index(r["name"])] for r in f6.RECEIVERS}
         acks = bus.listen(plan, cond["qos"], sn=sn_names) if GATEWAY else bus.listen(plan, cond["qos"])
@@ -804,7 +820,7 @@ def run_one(broker: Broker, shaper: Shaper, cond_name: str, load: str, rep: int,
                qdisc=qdisc_delta(q0, q1, t_end - t_start), qSamples=q_samples, qBacklog=backlog_summary(q_samples),
                piPs=pi_ps, markRule=mark_rule, peers=peers, tcpPre=tcp0, tcpPost=tcp1, tcp=tcp_delta(tcp0, tcp1, peers),
                hostIp=f6.HOST_IP, route=route, path=path, pathDev=PATH_DEVS.get(path), pathFixesUs=fixes,
-               wall=[wall0, wall1], at=time.strftime("%FT%T"))
+               senderNodelay=nodelay, wall=[wall0, wall1], at=time.strftime("%FT%T"))
     if GATEWAY:
         run.update(sn=bool(cond.get("sn")), snNames=sn_names, snStats=sn_stats, gwPre=gw0, gwPost=gw1, udpPre=udp0,
                    udpPost=udp1, markRuleUdp=udp_rule,
@@ -819,7 +835,7 @@ def summary(r):
            "bulkFrom": r["bulkFrom"], "bulkTcp": r["bulkTcp"], "qdisc": r["qdisc"], "qBacklog": r["qBacklog"],
            "piPs": r["piPs"], "streamUs": r["endedUs"] - r["startedUs"], "markRule": r.get("markRule"),
            "brokerTcp": tcp_by_device(r), "hostIp": r.get("hostIp"), "route": r.get("route"), "path": r.get("path"),
-           "pathFixes": len(r.get("pathFixesUs") or []), "wall": r.get("wall")}
+           "pathFixes": len(r.get("pathFixesUs") or []), "wall": r.get("wall"), "senderNodelay": r.get("senderNodelay")}
     if "sn" in r:  # F9
         pre, post = r.get("udpPre") or {}, r.get("udpPost") or {}
         out.update(sn=r["sn"], markRuleUdp=r.get("markRuleUdp"), markedUdp=r.get("markedUdp"), snStats=r.get("snStats"),
@@ -848,10 +864,11 @@ def sn_brief(s) -> str:
 
 
 def run(a):
-    global GATEWAY, PATHS
+    global GATEWAY, PATHS, NODELAY
     exp = EXPERIMENTS[a.exp]
     GATEWAY = bool(exp.get("gateway"))
     PATHS = exp.get("paths")
+    NODELAY = bool(exp.get("nodelay"))
     use_data(a.exp)
     DATA.mkdir(parents=True, exist_ok=True)
     if a.receivers:
@@ -886,7 +903,8 @@ def run(a):
     queues = ", ".join(f"{c} {CONDS[c]['queue']}" for c in conds if CONDS[c]["queue"])
     log(f"{a.exp}: {len(jobs)} runs, {len(todo)} to do; receivers {[r['name'] for r in f6.RECEIVERS]}; queues on {dev}: "
         f"{queues} (shaper {SHAPE_MBIT} Mbit/s); gso_max_segs {gso0} -> 1; stopping {OLD_MQ}"
-        + (f"; the broker with its MQTT-SN gateway (UDP {f6.SN_PORT}), the Pis' receivers pxrecv_sn.py" if GATEWAY else ""))
+        + (f"; the broker with its MQTT-SN gateway (UDP {f6.SN_PORT}), the Pis' receivers pxrecv_sn.py" if GATEWAY else "")
+        + ("; the publisher with TCP_NODELAY, except in the -nagle settings" if NODELAY else ""))
     ps0 = None
     if exp.get("pi_ps"):
         ps0 = pi_ps_get()
@@ -1271,6 +1289,27 @@ def report_paths(rows):
                   f"{p:.3g} | {ph:.3g} |")
 
 
+def resummarise(a):
+    """results.jsonl afresh from each run's run.json, after a change to how a run is summarised (F12: the
+    clock mapping now leaves out slow echoes). Prints what changed; the lines of failed attempts stay."""
+    path = Path(a.data) / "results.jsonl"
+    out = []
+    for line in path.read_text().splitlines():
+        old = json.loads(line) if line.strip() else {"error": None}
+        if "error" in old:
+            out.append(line)
+            continue
+        run = json.loads((path.parent / "runs" / old["id"] / "run.json").read_text())
+        new = json.loads(json.dumps({"id": old["id"], **summary(run)}))
+        for name, was in old["receivers"].items():
+            now = new["receivers"][name]
+            if now != was:
+                print(f"{old['id']} {name}: " + ", ".join(f"{k} {was.get(k)} -> {now[k]}" for k in now if now[k] != was.get(k)))
+        print(f"{old['id']}: {'changed' if new != old else 'same'}")
+        out.append(json.dumps(new))
+    path.write_text("\n".join(out) + "\n")
+
+
 def report(a):
     path = Path(a.data) if a.data else DATA
     rows = f6.latest_rows(path)
@@ -1423,8 +1462,10 @@ def main():
     c = sub.add_parser("compare")
     c.add_argument("a")
     c.add_argument("b")
+    s = sub.add_parser("resummarise")
+    s.add_argument("data")
     a = p.parse_args()
-    {"run": run, "report": report, "compare": compare}[a.cmd](a)
+    {"run": run, "report": report, "compare": compare, "resummarise": resummarise}[a.cmd](a)
 
 
 if __name__ == "__main__":

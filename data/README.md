@@ -19,7 +19,7 @@ runs) and F3 (MQTT-SN).
 | `effects.csv` | Each mechanism's paired effect against QoS 0 on the same link, behaviour and seed: the two means, the difference with its Student-*t* 95% interval, the Wilcoxon *p*, the relative change and the Holm-adjusted *p* |
 | `summary.md` | The same tables as text, per behaviour and measure |
 
-## `f6/` to `f11/`: the real Wi-Fi (410 runs)
+## `f6/` to `f12/`: the real Wi-Fi (430 runs)
 
 One folder per experiment of the article's experiments table. The receivers are the two robots
 (`esp0`, `esp2`) and eight receivers on the single-board computers opi14 (`*-14a` to `c`), opi20
@@ -31,15 +31,20 @@ One folder per experiment of the article's experiments table. The receivers are 
 | `paired.jsonl` | Each setting against unmarked QoS 0 in the same repeat, per receiver group (`robot 0`, `robot 2`, `opi14`, `opi20`, `opi21`) and measure: the two means, the paired difference with its Student-*t* interval, the paired ratio with its interval, and the *p* values (paired *t*, Wilcoxon, and on the log ratios), Holm-adjusted over the settings |
 | `paired_<a>_<b>.jsonl` | The same, setting *a* against setting *b* (for example `paired_efwired_q0wired.jsonl` in F10: EF against unmarked, both with the commands sent out by the laptop's Ethernet) |
 | `report.md` | The experiment's report as the harness wrote it: the tables per setting and receiver, the paired comparisons, and the experiment's own checks (F8c: how late commands came together per computer; F9: the commands lost over MQTT-SN; F10: Wi-Fi against Ethernet) |
-| `capture/holds.md` | F9 and F10: the analysis of the over-the-air capture (`sniff_holds.py`): the reservations, the access point's RTS and Block Ack Requests, the CF-End frames, each device's NAV modelled from the kept frames against its answers, and the late commands against the frames given up |
+| `paired_by_device*.md` | F11: the paired comparisons as text, with opi14 and opi20 apart (`paired --by-device`), against unmarked QoS 0 and, in the second file, against EF with the sender's Nagle's algorithm on |
+| `capture/holds.md` | F9, F10 and F12: the analysis of the over-the-air capture (`sniff_holds.py`): the reservations, the access point's RTS and Block Ack Requests, the CF-End frames, each device's NAV modelled from the kept frames against its answers, and the late commands against the frames given up |
+| `capture/holds_by_device.md` | F12: the same with `--by-device`: the frames given up and the pauses per device, and per run the laptop's bursts, the CF-Ends and the frames given up, with their ratios between settings |
+| `capture/runs.md` | F12: per run and device, the access point's RTS and the share answered, the Block Acks and the Block Ack Requests (`sniff_runs.py`) |
 
 `f7/report.md` holds F7, the age of the sensing the two robots acted on, timed on the robots' USB
 consoles, and `f8c/report.md` F8c (the single-board computers' Wi-Fi power saving on and off).
-Their per-run records, and those of F10, are among the raw records.
+Their per-run records, and those of F10 and F12, are among the raw records.
 
 F11 ran F6's main settings ten times with the sender's Nagle's algorithm off (`TCP_NODELAY` on
 its socket), except in the settings `q0-nagle` and `ef-nagle`; `paired.md` holds its paired
-comparisons as text.
+comparisons as text. F12 ran QoS 0 unmarked and marked EF on the quiet network, each with the
+algorithm off (`q0`, `ef`) and on (`q0-nagle`, `ef-nagle`), five times under the over-the-air
+capture.
 
 ## `nagle-local/`: Nagle's algorithm on the laptop alone
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Why EF made the Pis' commands late on the quiet network: the over-the-air captures of F9 and F10
-against f8.py's runs. Decode the capture first (sniff_parse.py --npz). Per setting:
+"""Why EF made the Pis' commands late on the quiet network: the over-the-air captures of F9, F10 and
+F12 against f8.py's runs. Decode the capture first (sniff_parse.py --npz). Per setting:
 
 1. The access point's RTS to the devices, and the NAV of its last Block Ack to the laptop (the
    broker's host). The laptop sends each tick's commands to the access point in the commands'
@@ -35,7 +35,11 @@ against f8.py's runs. Decode the capture first (sniff_parse.py --npz). Per setti
    hears: the capture keeps CTS and ACK frames without their Duration, and misses the frames the
    sniffer cannot decode (most of the laptop's data frames).
 
-    python3 sniff_holds.py <capture prefix> <address list or its names-only copy> <data dir>
+    python3 sniff_holds.py <capture prefix> <address list or its names-only copy> <data dir> [--by-device]
+
+--by-device gives sections 2 and 4 per device rather than per kind (F12: opi14 and opi20 against opi21),
+and adds section 8: per run, the laptop's bursts, the CF-Ends and the frames given up at each device, and
+their ratios between settings, paired by repeat.
 """
 import argparse
 import json
@@ -52,6 +56,7 @@ from sniff_runs import load, windows
 PIS = ("opi14", "opi20", "opi21")
 ROBOTS = ("esp0", "esp2")
 BA_AIR = 44  # a 32-byte Block Ack at 24 Mbit/s (us)
+BURST_GAP = 5000  # us without a Block Ack to the laptop: its next frames are a new burst
 LATE_MS = 60.0
 WIN = (95.0, 125.0)  # a late command "after a skip": the skip 95-125 ms before its arrival
 SHIFT_US = 25000
@@ -290,6 +295,8 @@ def main():
     ap_.add_argument("prefix")
     ap_.add_argument("macs")
     ap_.add_argument("data")
+    ap_.add_argument("--by-device", action="store_true",
+                     help="the frames given up, the BARs and the pauses (sections 2 and 4) per device, not per kind")
     a = ap_.parse_args()
     names = names_of(a.macs)
     idx = {n: i for i, n in enumerate(names)}
@@ -317,6 +324,7 @@ def main():
     navt = defaultdict(lambda: [0, 0])  # (setting, bin) -> the Pis' first attempts freed by a CF-End
     recov = defaultdict(list)  # (setting, "answer" or "BAR") -> against the end of the NAV in model B (us)
     failed = Counter()  # setting -> the Pis' first attempts freed by a CF-End and not answered
+    per_run = defaultdict(dict)  # run -> the laptop's bursts/s; per minute, CF-Ends and each device's frames given up (8)
     aligned = []
     for rid, w in wins.items():
         cond, load_ = rid.rsplit("-", 2)[0], rid.rsplit("-", 2)[1]
@@ -329,6 +337,10 @@ def main():
         bl = r.mask(1, 9) & (r.a2 == AP) & (r.a1 == LAPTOP)
         for tid in (0, 5, 6):
             durs[(setting, tid)] += r.dur[bl & ((r.qos >> 12) == tid)].tolist()
+        if bl.any():  # the laptop's bursts, in the category that carried most of its frames
+            tid = np.bincount((r.qos[bl] >> 12).astype(np.int64)).argmax()
+            up = np.sort(r.t[bl & ((r.qos >> 12) == tid)])
+            per_run[rid]["Bursts/s"] = (1 + int((np.diff(up) > BURST_GAP).sum())) / r.secs
         # CF-End frames (the F10 capture on): who sent them, and whether they fell inside the NAV of the
         # access point's last Block Ack to the laptop
         ba_t = r.t[bl & (r.dur > 0)]
@@ -343,6 +355,7 @@ def main():
         lrts[setting] += r.dur[lap_rts].tolist()
         lsig[setting] += r.rssi[lap_rts].tolist()
         cfe_t = r.t[(r.ftype == 1) & ((r.sub == 14) | (r.sub == 15))]
+        per_run[rid]["CF-End"] = len(cfe_t) / (r.secs / 60)
         if len(ba_t):
             lo = np.searchsorted(cfe_t, ba_t, side="right")
             hi = np.searchsorted(cfe_t, nav_end, side="right")
@@ -388,7 +401,7 @@ def main():
         pi_skips = {}
         for d in PIS + ROBOTS:
             k = idx[d]
-            kind = "Pi" if d in PIS else "robot"
+            kind = d if a.by_device else ("Pi" if d in PIS else "robot")
             for tid in (0, 5):
                 chains[(setting, kind, tid)] += bar_chains(r, AP, k, tid)
             tids = r.qos[r.mask(1, 9) & (r.a2 == k) & (r.a1 == AP)] >> 12
@@ -408,6 +421,7 @@ def main():
                     pi_skips[d] = np.unique(np.array([x[0] for x in s], dtype=np.int64))
                 if len(acked) > most:
                     main_tid, most, main_first = tid, len(acked), np.sort(np.array(list(acked.values())))
+                    per_run[rid][d] = len(s) / (r.secs / 60)
             if main_tid is not None:
                 # the TID that carried the commands: the one with the most frames
                 gaps = np.diff(main_first) / 1000
@@ -638,6 +652,56 @@ def main():
                 h, _ = np.histogram(x, bins=END_EDGES)
                 print(f"  - the next {what} ({len(x)}; median {np.median(x):.0f}): " + ", ".join(
                     f"{labels[i]}: {100 * h[i] / len(x):.0f}%" for i in range(len(h)) if h[i]))
+    if a.by_device:
+        report_runs(per_run)
+
+
+def report_runs(per_run):
+    """Section 8: per run and minute, the CF-Ends and the frames given up at each device, and the
+    ratio between two settings, paired by repeat (as f6.paired_effects gives the ages' ratios)."""
+    from scipy import stats
+    cols = ["Bursts/s", "CF-End", *PIS, *ROBOTS]
+    print("\n## 8. Per run: the laptop's bursts, CF-Ends, and the frames given up at each device\n")
+    print(f"The laptop's bursts to the access point per second (a new one after {BURST_GAP // 1000} ms without a Block Ack "
+          "to it); per minute, the CF-Ends and the frames given up at each device, in the category that carried its "
+          "commands.\n")
+    print("| Run | " + " | ".join(cols) + " |")
+    print("|---|" + "---|" * len(cols))
+    cells = {}
+    for rid in sorted(per_run):
+        cond, load_, rep = rid.rsplit("-", 2)
+        cells.setdefault((cond, load_), {})[rep] = per_run[rid]
+        print(f"| {rid} | " + " | ".join(f"{per_run[rid][k]:.{1 if k == 'Bursts/s' else 0}f}" if k in per_run[rid] else "–"
+                                         for k in cols) + " |")
+    print("\nPer setting, the mean over its runs (and the range).\n")
+    print("| Setting | " + " | ".join(cols) + " |")
+    print("|---|" + "---|" * len(cols))
+    for (cond, load_), runs in sorted(cells.items(), key=lambda kv: (kv[0][1], list(f8.CONDS).index(kv[0][0]))):
+        v = {k: [x.get(k, 0) for x in runs.values()] for k in cols}
+        print(f"| {cond}-{load_} | " + " | ".join(
+            f"{np.mean(v[k]):.1f} ({min(v[k]):.{1 if k == 'Bursts/s' else 0}f}–{max(v[k]):.{1 if k == 'Bursts/s' else 0}f})"
+            for k in cols) + " |")
+    print("\nThe ratio of two settings, paired by repeat: the geometric mean [95% t-interval of the log ratio], and the "
+          "p of the t-test of the log ratio; – where a run counts none.\n")
+    print("| Load | Ratio | " + " | ".join(cols) + " |")
+    print("|---|---|" + "---|" * len(cols))
+    for x, y in (("ef", "q0"),) + f8.EXTRA_PAIRS:
+        for load_ in f8.LOADS:
+            A, B = cells.get((x, load_), {}), cells.get((y, load_), {})
+            reps = sorted(set(A) & set(B))
+            if len(reps) < 2:
+                continue
+            out = []
+            for k in cols:
+                t, u = [A[i].get(k, 0) for i in reps], [B[i].get(k, 0) for i in reps]
+                if min(t + u) <= 0:
+                    out.append("–")
+                    continue
+                lr = np.log(np.array(t) / np.array(u))
+                half = stats.t.ppf(0.975, len(lr) - 1) * lr.std(ddof=1) / math.sqrt(len(lr))
+                out.append(f"{math.exp(lr.mean()):.2f} [{math.exp(lr.mean() - half):.2f}, {math.exp(lr.mean() + half):.2f}], "
+                           f"p {stats.ttest_1samp(lr, 0).pvalue:.4f}")
+            print(f"| {load_} | {x} / {y} | " + " | ".join(out) + " |")
 
 
 if __name__ == "__main__":

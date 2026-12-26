@@ -273,14 +273,14 @@ def fig_f10(data: Path, out: Path):
     ax.set_ylim(0.8, 3.6)
     ax.set_ylabel("Mean age, EF to unmarked")
     ax.set_title("(a) EF's cost by the commands' path", loc="left")
-    ax.legend(loc="upper left", handletextpad=0.2, borderaxespad=0.1)
+    ax.legend(loc="center left", bbox_to_anchor=(0.0, 0.5), handletextpad=0.2, borderaxespad=0.1)  # clear of the points
     ax.grid(axis="x", visible=False)
 
     ax = axes[1]
     classes = [("nothing\nreserved", 0), ("only a CF-End\nfreed it", 1), ("still\nreserved", 2)]
     xs = np.arange(len(classes))
     w = 0.36
-    for att, dx, face, label in (("first", -w / 2, ORANGE, "first RTS of an exchange"), ("retry", w / 2, "white", "retries")):
+    for att, dx, face, label in (("first", -w / 2, ORANGE, "first RTS"), ("retry", w / 2, "white", "retries")):
         vals = [share(nav[("ef-quiet", "Pi", att)][i])[0] * 100 for _, i in classes]
         counts = [share(nav[("ef-quiet", "Pi", att)][i])[1] for _, i in classes]
         ax.bar(xs + dx, vals, width=w, color=face, edgecolor=ORANGE, linewidth=0.9, label=label)
@@ -291,7 +291,7 @@ def fig_f10(data: Path, out: Path):
     ax.set_ylim(0, 112)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_ylabel("RTS answered (%)")
-    ax.set_xlabel("The computer's NAV, modelled from the capture")
+    ax.set_xlabel("The computer's NAV (modelled)")
     ax.set_title("(b) The computers' answers", loc="left")
     ax.legend(loc="upper right", handlelength=1.2, borderaxespad=0.1)
     ax.grid(axis="x", visible=False)
@@ -301,7 +301,7 @@ def fig_f10(data: Path, out: Path):
     ax.axvline(100, color=INK2, lw=0.6, ls=":")
     ax.text(99, max(d[1] for d in delay) * 0.98, "100 ms", ha="right", va="top", fontsize=6.3, color=INK2)
     ax.step(b, [d[1] for d in delay], where="mid", color=ORANGE, lw=1.1)
-    ax.set_xlabel("Arrival after a frame given up for that computer (ms)")
+    ax.set_xlabel("Arrival after a frame given up (ms)")
     ax.set_ylabel("Late commands per 2 ms")
     ax.set_xlim(80, 140)
     ax.set_title("(c) When the late commands arrive", loc="left")

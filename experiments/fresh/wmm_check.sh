@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Does DSCP EF get small packets ahead of a bulk download on the real Wi-Fi? (paper 2, the F6
-# check in paper_aoi_paper_2/PLAN.md: does the laptop's Wi-Fi driver, and the access point,
-# serve EF from the WMM voice or video queue?)
+# Does DSCP EF get small packets ahead of a bulk download on the real Wi-Fi? (Before F6: do the
+# laptop's Wi-Fi driver and the access point serve EF from the WMM voice or video queue?)
 #
 # Pings two Pis at 20 Hz, unmarked and EF-marked side by side (so both see the same moments),
 # first on the quiet network, then while a bulk TCP download runs from this host to a third Pi

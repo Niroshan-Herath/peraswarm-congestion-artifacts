@@ -1,0 +1,2390 @@
+{
+ "weakDbm": -70,
+ "quantiles": [
+  5,
+  25,
+  50,
+  75,
+  95
+ ],
+ "settings": {
+  "efpsoff-quiet": {
+   "esp0": {
+    "acked": 30544,
+    "given": 1502,
+    "bars": 1079,
+    "tries": 371,
+    "cts": 26364,
+    "strong": [
+     17198,
+     486
+    ],
+    "weak": [
+     13314,
+     1016
+    ],
+    "runs": 10,
+    "firstMs": [
+     1.254,
+     1.943,
+     2.669,
+     4.237,
+     9.872
+    ],
+    "barMs": [
+     1.649,
+     2.688,
+     4.306,
+     6.93,
+     12.381
+    ],
+    "silentMs": [
+     0.0,
+     0.178,
+     0.742,
+     1.99,
+     4.539
+    ]
+   },
+   "esp2": {
+    "acked": 34527,
+    "given": 341,
+    "bars": 339,
+    "tries": 153,
+    "cts": 32376,
+    "strong": [
+     34515,
+     341
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "runs": 10,
+    "firstMs": [
+     1.448,
+     2.165,
+     2.943,
+     4.537,
+     9.505
+    ],
+    "barMs": [
+     2.164,
+     4.01,
+     5.958,
+     8.013,
+     13.813
+    ],
+    "silentMs": [
+     0.049,
+     0.773,
+     1.696,
+     3.08,
+     5.251
+    ]
+   }
+  },
+  "q0wired-quiet": {
+   "esp0": {
+    "acked": 35347,
+    "given": 434,
+    "bars": 224,
+    "tries": 138,
+    "cts": 32808,
+    "strong": [
+     16916,
+     57
+    ],
+    "weak": [
+     18431,
+     377
+    ],
+    "runs": 10,
+    "firstMs": [
+     0.968,
+     1.631,
+     2.298,
+     4.075,
+     11.603
+    ],
+    "barMs": [
+     0.958,
+     3.215,
+     5.71,
+     10.75,
+     15.161
+    ],
+    "silentMs": [
+     0.246,
+     1.115,
+     2.633,
+     4.379,
+     6.164
+    ]
+   },
+   "esp2": {
+    "acked": 36230,
+    "given": 181,
+    "bars": 180,
+    "tries": 181,
+    "cts": 32861,
+    "strong": [
+     36230,
+     181
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "runs": 10,
+    "firstMs": [
+     1.215,
+     1.917,
+     2.657,
+     4.816,
+     11.942
+    ],
+    "barMs": [
+     0.36,
+     7.163,
+     10.061,
+     12.838,
+     15.015
+    ],
+    "silentMs": [
+     0.148,
+     1.327,
+     3.335,
+     4.687,
+     6.274
+    ]
+   }
+  },
+  "q0-quiet": {
+   "esp0": {
+    "acked": 34705,
+    "given": 567,
+    "bars": 208,
+    "tries": 140,
+    "cts": 29357,
+    "strong": [
+     21492,
+     119
+    ],
+    "weak": [
+     13213,
+     448
+    ],
+    "runs": 10,
+    "firstMs": [
+     1.189,
+     1.915,
+     2.648,
+     4.743,
+     12.223
+    ],
+    "barMs": [
+     1.035,
+     4.315,
+     8.09,
+     11.622,
+     15.045
+    ],
+    "silentMs": [
+     0.0,
+     0.834,
+     2.545,
+     4.141,
+     6.044
+    ]
+   },
+   "esp2": {
+    "acked": 36145,
+    "given": 171,
+    "bars": 170,
+    "tries": 107,
+    "cts": 30934,
+    "strong": [
+     36145,
+     171
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "runs": 10,
+    "firstMs": [
+     1.458,
+     2.306,
+     3.048,
+     4.899,
+     12.604
+    ],
+    "barMs": [
+     0.422,
+     3.993,
+     8.818,
+     12.616,
+     15.998
+    ],
+    "silentMs": [
+     0.0,
+     0.818,
+     2.623,
+     4.507,
+     6.165
+    ]
+   }
+  },
+  "ef-quiet": {
+   "esp0": {
+    "acked": 30655,
+    "given": 1622,
+    "bars": 1095,
+    "tries": 348,
+    "cts": 26383,
+    "strong": [
+     21697,
+     679
+    ],
+    "weak": [
+     8958,
+     943
+    ],
+    "runs": 10,
+    "firstMs": [
+     1.41,
+     2.075,
+     2.761,
+     4.662,
+     10.699
+    ],
+    "barMs": [
+     1.898,
+     2.744,
+     4.197,
+     7.599,
+     12.589
+    ],
+    "silentMs": [
+     0.0,
+     0.17,
+     0.714,
+     2.055,
+     4.618
+    ]
+   },
+   "esp2": {
+    "acked": 34877,
+    "given": 340,
+    "bars": 335,
+    "tries": 141,
+    "cts": 32795,
+    "strong": [
+     34877,
+     340
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "runs": 10,
+    "firstMs": [
+     1.595,
+     2.309,
+     3.052,
+     4.914,
+     10.558
+    ],
+    "barMs": [
+     2.276,
+     4.409,
+     6.629,
+     9.488,
+     13.608
+    ],
+    "silentMs": [
+     0.062,
+     0.901,
+     2.01,
+     3.319,
+     5.675
+    ]
+   }
+  },
+  "psoff-quiet": {
+   "esp0": {
+    "acked": 34527,
+    "given": 1135,
+    "bars": 341,
+    "tries": 216,
+    "cts": 29657,
+    "strong": [
+     14405,
+     107
+    ],
+    "weak": [
+     20122,
+     1028
+    ],
+    "runs": 10,
+    "firstMs": [
+     1.311,
+     2.186,
+     2.982,
+     5.226,
+     12.618
+    ],
+    "barMs": [
+     0.769,
+     4.622,
+     8.423,
+     11.749,
+     15.433
+    ],
+    "silentMs": [
+     0.051,
+     0.819,
+     2.296,
+     4.101,
+     6.127
+    ]
+   },
+   "esp2": {
+    "acked": 35800,
+    "given": 230,
+    "bars": 226,
+    "tries": 171,
+    "cts": 29998,
+    "strong": [
+     35800,
+     230
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "runs": 10,
+    "firstMs": [
+     1.623,
+     2.538,
+     3.39,
+     5.476,
+     12.885
+    ],
+    "barMs": [
+     0.857,
+     4.895,
+     9.177,
+     12.131,
+     15.23
+    ],
+    "silentMs": [
+     0.053,
+     0.741,
+     2.391,
+     4.13,
+     6.168
+    ]
+   }
+  },
+  "efwired-quiet": {
+   "esp0": {
+    "acked": 31008,
+    "given": 1746,
+    "bars": 878,
+    "tries": 502,
+    "cts": 30561,
+    "strong": [
+     14834,
+     298
+    ],
+    "weak": [
+     16160,
+     1447
+    ],
+    "runs": 10,
+    "firstMs": [
+     0.954,
+     1.606,
+     2.147,
+     2.966,
+     6.37
+    ],
+    "barMs": [
+     1.164,
+     2.268,
+     3.222,
+     4.672,
+     12.676
+    ],
+    "silentMs": [
+     0.231,
+     1.39,
+     2.323,
+     3.238,
+     5.032
+    ]
+   },
+   "esp2": {
+    "acked": 35261,
+    "given": 219,
+    "bars": 219,
+    "tries": 76,
+    "cts": 35102,
+    "strong": [
+     35195,
+     217
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "runs": 10,
+    "firstMs": [
+     1.13,
+     1.804,
+     2.397,
+     3.278,
+     6.141
+    ],
+    "barMs": [
+     1.344,
+     2.259,
+     3.07,
+     4.723,
+     11.839
+    ],
+    "silentMs": [
+     0.32,
+     1.601,
+     2.402,
+     3.105,
+     4.912
+    ]
+   }
+  }
+ },
+ "runs": {
+  "efpsoff-quiet-r1": {
+   "esp0": {
+    "acked": 3233,
+    "given": 164,
+    "strong": [
+     0,
+     0
+    ],
+    "weak": [
+     3233,
+     164
+    ],
+    "bars": 90,
+    "tries": 36,
+    "cts": 2656
+   },
+   "esp2": {
+    "acked": 3483,
+    "given": 32,
+    "strong": [
+     3483,
+     32
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 32,
+    "tries": 14,
+    "cts": 3129
+   }
+  },
+  "q0wired-quiet-r10": {
+   "esp0": {
+    "acked": 3105,
+    "given": 207,
+    "strong": [
+     0,
+     0
+    ],
+    "weak": [
+     3105,
+     207
+    ],
+    "bars": 104,
+    "tries": 73,
+    "cts": 2924
+   },
+   "esp2": {
+    "acked": 3594,
+    "given": 23,
+    "strong": [
+     3594,
+     23
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 23,
+    "tries": 24,
+    "cts": 3368
+   }
+  },
+  "q0-quiet-r10": {
+   "esp0": {
+    "acked": 3400,
+    "given": 128,
+    "strong": [
+     800,
+     3
+    ],
+    "weak": [
+     2600,
+     125
+    ],
+    "bars": 44,
+    "tries": 56,
+    "cts": 3011
+   },
+   "esp2": {
+    "acked": 3614,
+    "given": 22,
+    "strong": [
+     3614,
+     22
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 22,
+    "tries": 17,
+    "cts": 3257
+   }
+  },
+  "ef-quiet-r10": {
+   "esp0": {
+    "acked": 3024,
+    "given": 101,
+    "strong": [
+     3024,
+     101
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 100,
+    "tries": 17,
+    "cts": 2581
+   },
+   "esp2": {
+    "acked": 3529,
+    "given": 31,
+    "strong": [
+     3529,
+     31
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 30,
+    "tries": 18,
+    "cts": 3374
+   }
+  },
+  "psoff-quiet-r10": {
+   "esp0": {
+    "acked": 3449,
+    "given": 57,
+    "strong": [
+     1821,
+     13
+    ],
+    "weak": [
+     1628,
+     44
+    ],
+    "bars": 30,
+    "tries": 21,
+    "cts": 3011
+   },
+   "esp2": {
+    "acked": 3390,
+    "given": 49,
+    "strong": [
+     3390,
+     49
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 49,
+    "tries": 43,
+    "cts": 2849
+   }
+  },
+  "efpsoff-quiet-r10": {
+   "esp0": {
+    "acked": 2722,
+    "given": 319,
+    "strong": [
+     0,
+     0
+    ],
+    "weak": [
+     2722,
+     319
+    ],
+    "bars": 211,
+    "tries": 103,
+    "cts": 2340
+   },
+   "esp2": {
+    "acked": 3288,
+    "given": 45,
+    "strong": [
+     3282,
+     45
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 44,
+    "tries": 28,
+    "cts": 3071
+   }
+  },
+  "efwired-quiet-r10": {
+   "esp0": {
+    "acked": 3218,
+    "given": 89,
+    "strong": [
+     3218,
+     89
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 89,
+    "tries": 23,
+    "cts": 3209
+   },
+   "esp2": {
+    "acked": 3585,
+    "given": 25,
+    "strong": [
+     3585,
+     25
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 24,
+    "tries": 1,
+    "cts": 3574
+   }
+  },
+  "q0wired-quiet-r1": {
+   "esp0": {
+    "acked": 3657,
+    "given": 4,
+    "strong": [
+     593,
+     0
+    ],
+    "weak": [
+     3064,
+     4
+    ],
+    "bars": 2,
+    "tries": 1,
+    "cts": 3634
+   },
+   "esp2": {
+    "acked": 3662,
+    "given": 5,
+    "strong": [
+     3662,
+     5
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 5,
+    "tries": 5,
+    "cts": 3630
+   }
+  },
+  "psoff-quiet-r1": {
+   "esp0": {
+    "acked": 3418,
+    "given": 16,
+    "strong": [
+     3418,
+     16
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 15,
+    "tries": 2,
+    "cts": 3055
+   },
+   "esp2": {
+    "acked": 3662,
+    "given": 3,
+    "strong": [
+     3662,
+     3
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 3,
+    "tries": 5,
+    "cts": 3379
+   }
+  },
+  "efwired-quiet-r1": {
+   "esp0": {
+    "acked": 3626,
+    "given": 9,
+    "strong": [
+     2481,
+     7
+    ],
+    "weak": [
+     1145,
+     2
+    ],
+    "bars": 9,
+    "tries": 2,
+    "cts": 3619
+   },
+   "esp2": {
+    "acked": 3623,
+    "given": 7,
+    "strong": [
+     3623,
+     7
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 7,
+    "tries": 1,
+    "cts": 3611
+   }
+  },
+  "q0-quiet-r1": {
+   "esp0": {
+    "acked": 2639,
+    "given": 207,
+    "strong": [
+     0,
+     0
+    ],
+    "weak": [
+     2639,
+     207
+    ],
+    "bars": 2,
+    "tries": 3,
+    "cts": 2422
+   },
+   "esp2": {
+    "acked": 3668,
+    "given": 3,
+    "strong": [
+     3668,
+     3
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 3,
+    "tries": 3,
+    "cts": 3493
+   }
+  },
+  "ef-quiet-r1": {
+   "esp0": {
+    "acked": 3323,
+    "given": 78,
+    "strong": [
+     3323,
+     78
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 77,
+    "tries": 19,
+    "cts": 2866
+   },
+   "esp2": {
+    "acked": 3632,
+    "given": 14,
+    "strong": [
+     3632,
+     14
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 13,
+    "tries": 8,
+    "cts": 3481
+   }
+  },
+  "efpsoff-quiet-r2": {
+   "esp0": {
+    "acked": 3295,
+    "given": 85,
+    "strong": [
+     2374,
+     45
+    ],
+    "weak": [
+     921,
+     40
+    ],
+    "bars": 65,
+    "tries": 31,
+    "cts": 2767
+   },
+   "esp2": {
+    "acked": 3579,
+    "given": 17,
+    "strong": [
+     3579,
+     17
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 17,
+    "tries": 14,
+    "cts": 3310
+   }
+  },
+  "efwired-quiet-r2": {
+   "esp0": {
+    "acked": 2752,
+    "given": 383,
+    "strong": [
+     211,
+     29
+    ],
+    "weak": [
+     2541,
+     354
+    ],
+    "bars": 127,
+    "tries": 95,
+    "cts": 2708
+   },
+   "esp2": {
+    "acked": 3475,
+    "given": 13,
+    "strong": [
+     3475,
+     13
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 13,
+    "tries": 2,
+    "cts": 3466
+   }
+  },
+  "q0-quiet-r2": {
+   "esp0": {
+    "acked": 3652,
+    "given": 14,
+    "strong": [
+     3652,
+     14
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 14,
+    "tries": 6,
+    "cts": 3209
+   },
+   "esp2": {
+    "acked": 3631,
+    "given": 17,
+    "strong": [
+     3631,
+     17
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 17,
+    "tries": 15,
+    "cts": 3248
+   }
+  },
+  "q0wired-quiet-r2": {
+   "esp0": {
+    "acked": 3655,
+    "given": 11,
+    "strong": [
+     1497,
+     0
+    ],
+    "weak": [
+     2158,
+     11
+    ],
+    "bars": 8,
+    "tries": 5,
+    "cts": 3413
+   },
+   "esp2": {
+    "acked": 3672,
+    "given": 8,
+    "strong": [
+     3672,
+     8
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 8,
+    "tries": 10,
+    "cts": 3348
+   }
+  },
+  "ef-quiet-r2": {
+   "esp0": {
+    "acked": 3226,
+    "given": 143,
+    "strong": [
+     2744,
+     49
+    ],
+    "weak": [
+     482,
+     94
+    ],
+    "bars": 61,
+    "tries": 13,
+    "cts": 2781
+   },
+   "esp2": {
+    "acked": 3613,
+    "given": 5,
+    "strong": [
+     3613,
+     5
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 5,
+    "tries": 1,
+    "cts": 3434
+   }
+  },
+  "psoff-quiet-r2": {
+   "esp0": {
+    "acked": 3664,
+    "given": 0,
+    "strong": [
+     3664,
+     0
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 0,
+    "tries": 0,
+    "cts": 3307
+   },
+   "esp2": {
+    "acked": 3676,
+    "given": 0,
+    "strong": [
+     3676,
+     0
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 0,
+    "tries": 0,
+    "cts": 3448
+   }
+  },
+  "efwired-quiet-r3": {
+   "esp0": {
+    "acked": 3650,
+    "given": 13,
+    "strong": [
+     854,
+     6
+    ],
+    "weak": [
+     2796,
+     7
+    ],
+    "bars": 1,
+    "tries": 3,
+    "cts": 3644
+   },
+   "esp2": {
+    "acked": 3663,
+    "given": 0,
+    "strong": [
+     3663,
+     0
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 0,
+    "tries": 0,
+    "cts": 3662
+   }
+  },
+  "ef-quiet-r3": {
+   "esp0": {
+    "acked": 3423,
+    "given": 65,
+    "strong": [
+     3423,
+     65
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 64,
+    "tries": 4,
+    "cts": 2922
+   },
+   "esp2": {
+    "acked": 3664,
+    "given": 4,
+    "strong": [
+     3664,
+     4
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 4,
+    "tries": 2,
+    "cts": 3470
+   }
+  },
+  "q0wired-quiet-r3": {
+   "esp0": {
+    "acked": 3656,
+    "given": 13,
+    "strong": [
+     1002,
+     0
+    ],
+    "weak": [
+     2654,
+     13
+    ],
+    "bars": 11,
+    "tries": 4,
+    "cts": 3439
+   },
+   "esp2": {
+    "acked": 3674,
+    "given": 9,
+    "strong": [
+     3674,
+     9
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 9,
+    "tries": 5,
+    "cts": 3362
+   }
+  },
+  "psoff-quiet-r3": {
+   "esp0": {
+    "acked": 3548,
+    "given": 39,
+    "strong": [
+     0,
+     0
+    ],
+    "weak": [
+     3548,
+     39
+    ],
+    "bars": 25,
+    "tries": 9,
+    "cts": 2965
+   },
+   "esp2": {
+    "acked": 3559,
+    "given": 16,
+    "strong": [
+     3559,
+     16
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 16,
+    "tries": 14,
+    "cts": 2901
+   }
+  },
+  "efpsoff-quiet-r3": {
+   "esp0": {
+    "acked": 3039,
+    "given": 175,
+    "strong": [
+     2094,
+     46
+    ],
+    "weak": [
+     945,
+     129
+    ],
+    "bars": 105,
+    "tries": 41,
+    "cts": 2599
+   },
+   "esp2": {
+    "acked": 3498,
+    "given": 29,
+    "strong": [
+     3498,
+     29
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 29,
+    "tries": 12,
+    "cts": 3308
+   }
+  },
+  "q0-quiet-r3": {
+   "esp0": {
+    "acked": 3638,
+    "given": 5,
+    "strong": [
+     3638,
+     5
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 5,
+    "tries": 0,
+    "cts": 3121
+   },
+   "esp2": {
+    "acked": 3604,
+    "given": 10,
+    "strong": [
+     3604,
+     10
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 10,
+    "tries": 5,
+    "cts": 3112
+   }
+  },
+  "q0-quiet-r4": {
+   "esp0": {
+    "acked": 3648,
+    "given": 22,
+    "strong": [
+     416,
+     0
+    ],
+    "weak": [
+     3232,
+     22
+    ],
+    "bars": 14,
+    "tries": 5,
+    "cts": 3162
+   },
+   "esp2": {
+    "acked": 3620,
+    "given": 17,
+    "strong": [
+     3620,
+     17
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 17,
+    "tries": 11,
+    "cts": 3081
+   }
+  },
+  "q0wired-quiet-r4": {
+   "esp0": {
+    "acked": 3343,
+    "given": 98,
+    "strong": [
+     2257,
+     5
+    ],
+    "weak": [
+     1086,
+     93
+    ],
+    "bars": 17,
+    "tries": 6,
+    "cts": 3067
+   },
+   "esp2": {
+    "acked": 3604,
+    "given": 15,
+    "strong": [
+     3604,
+     15
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 15,
+    "tries": 15,
+    "cts": 3175
+   }
+  },
+  "efpsoff-quiet-r4": {
+   "esp0": {
+    "acked": 3134,
+    "given": 92,
+    "strong": [
+     3134,
+     92
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 92,
+    "tries": 24,
+    "cts": 2726
+   },
+   "esp2": {
+    "acked": 3460,
+    "given": 47,
+    "strong": [
+     3460,
+     47
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 47,
+    "tries": 15,
+    "cts": 3257
+   }
+  },
+  "efwired-quiet-r4": {
+   "esp0": {
+    "acked": 3339,
+    "given": 170,
+    "strong": [
+     426,
+     18
+    ],
+    "weak": [
+     2913,
+     152
+    ],
+    "bars": 74,
+    "tries": 30,
+    "cts": 3321
+   },
+   "esp2": {
+    "acked": 3621,
+    "given": 18,
+    "strong": [
+     3621,
+     18
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 18,
+    "tries": 8,
+    "cts": 3617
+   }
+  },
+  "psoff-quiet-r4": {
+   "esp0": {
+    "acked": 3506,
+    "given": 105,
+    "strong": [
+     0,
+     0
+    ],
+    "weak": [
+     3506,
+     105
+    ],
+    "bars": 44,
+    "tries": 37,
+    "cts": 2845
+   },
+   "esp2": {
+    "acked": 3636,
+    "given": 18,
+    "strong": [
+     3636,
+     18
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 17,
+    "tries": 15,
+    "cts": 2804
+   }
+  },
+  "ef-quiet-r4": {
+   "esp0": {
+    "acked": 2859,
+    "given": 123,
+    "strong": [
+     2859,
+     123
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 121,
+    "tries": 35,
+    "cts": 2417
+   },
+   "esp2": {
+    "acked": 3363,
+    "given": 58,
+    "strong": [
+     3363,
+     58
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 58,
+    "tries": 16,
+    "cts": 3168
+   }
+  },
+  "efpsoff-quiet-r5": {
+   "esp0": {
+    "acked": 3288,
+    "given": 99,
+    "strong": [
+     3213,
+     98
+    ],
+    "weak": [
+     75,
+     1
+    ],
+    "bars": 99,
+    "tries": 22,
+    "cts": 2899
+   },
+   "esp2": {
+    "acked": 3608,
+    "given": 28,
+    "strong": [
+     3608,
+     28
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 28,
+    "tries": 12,
+    "cts": 3482
+   }
+  },
+  "q0wired-quiet-r5": {
+   "esp0": {
+    "acked": 3636,
+    "given": 32,
+    "strong": [
+     0,
+     0
+    ],
+    "weak": [
+     3636,
+     32
+    ],
+    "bars": 21,
+    "tries": 6,
+    "cts": 3235
+   },
+   "esp2": {
+    "acked": 3667,
+    "given": 14,
+    "strong": [
+     3667,
+     14
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 14,
+    "tries": 15,
+    "cts": 3106
+   }
+  },
+  "psoff-quiet-r5": {
+   "esp0": {
+    "acked": 3424,
+    "given": 162,
+    "strong": [
+     1972,
+     4
+    ],
+    "weak": [
+     1452,
+     158
+    ],
+    "bars": 19,
+    "tries": 14,
+    "cts": 3004
+   },
+   "esp2": {
+    "acked": 3602,
+    "given": 11,
+    "strong": [
+     3602,
+     11
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 11,
+    "tries": 9,
+    "cts": 3006
+   }
+  },
+  "efwired-quiet-r5": {
+   "esp0": {
+    "acked": 3475,
+    "given": 43,
+    "strong": [
+     3475,
+     43
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 40,
+    "tries": 13,
+    "cts": 3444
+   },
+   "esp2": {
+    "acked": 3563,
+    "given": 9,
+    "strong": [
+     3563,
+     9
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 9,
+    "tries": 5,
+    "cts": 3546
+   }
+  },
+  "q0-quiet-r5": {
+   "esp0": {
+    "acked": 3517,
+    "given": 39,
+    "strong": [
+     171,
+     0
+    ],
+    "weak": [
+     3346,
+     39
+    ],
+    "bars": 21,
+    "tries": 10,
+    "cts": 2759
+   },
+   "esp2": {
+    "acked": 3593,
+    "given": 13,
+    "strong": [
+     3593,
+     13
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 13,
+    "tries": 8,
+    "cts": 2778
+   }
+  },
+  "ef-quiet-r5": {
+   "esp0": {
+    "acked": 2652,
+    "given": 329,
+    "strong": [
+     1331,
+     90
+    ],
+    "weak": [
+     1321,
+     239
+    ],
+    "bars": 201,
+    "tries": 68,
+    "cts": 2307
+   },
+   "esp2": {
+    "acked": 3222,
+    "given": 70,
+    "strong": [
+     3222,
+     70
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 68,
+    "tries": 28,
+    "cts": 3063
+   }
+  },
+  "ef-quiet-r6": {
+   "esp0": {
+    "acked": 3278,
+    "given": 104,
+    "strong": [
+     3278,
+     104
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 102,
+    "tries": 33,
+    "cts": 2857
+   },
+   "esp2": {
+    "acked": 3459,
+    "given": 35,
+    "strong": [
+     3459,
+     35
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 35,
+    "tries": 23,
+    "cts": 3276
+   }
+  },
+  "efpsoff-quiet-r6": {
+   "esp0": {
+    "acked": 3011,
+    "given": 183,
+    "strong": [
+     407,
+     18
+    ],
+    "weak": [
+     2604,
+     165
+    ],
+    "bars": 118,
+    "tries": 39,
+    "cts": 2575
+   },
+   "esp2": {
+    "acked": 3464,
+    "given": 31,
+    "strong": [
+     3464,
+     31
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 30,
+    "tries": 17,
+    "cts": 3183
+   }
+  },
+  "psoff-quiet-r6": {
+   "esp0": {
+    "acked": 3196,
+    "given": 363,
+    "strong": [
+     0,
+     0
+    ],
+    "weak": [
+     3196,
+     363
+    ],
+    "bars": 82,
+    "tries": 43,
+    "cts": 2850
+   },
+   "esp2": {
+    "acked": 3579,
+    "given": 34,
+    "strong": [
+     3579,
+     34
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 34,
+    "tries": 19,
+    "cts": 2891
+   }
+  },
+  "q0-quiet-r6": {
+   "esp0": {
+    "acked": 3455,
+    "given": 80,
+    "strong": [
+     3215,
+     30
+    ],
+    "weak": [
+     240,
+     50
+    ],
+    "bars": 39,
+    "tries": 33,
+    "cts": 2856
+   },
+   "esp2": {
+    "acked": 3559,
+    "given": 29,
+    "strong": [
+     3559,
+     29
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 29,
+    "tries": 9,
+    "cts": 2891
+   }
+  },
+  "q0wired-quiet-r6": {
+   "esp0": {
+    "acked": 3612,
+    "given": 10,
+    "strong": [
+     2819,
+     9
+    ],
+    "weak": [
+     793,
+     1
+    ],
+    "bars": 9,
+    "tries": 11,
+    "cts": 3327
+   },
+   "esp2": {
+    "acked": 3588,
+    "given": 13,
+    "strong": [
+     3588,
+     13
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 13,
+    "tries": 10,
+    "cts": 3248
+   }
+  },
+  "efwired-quiet-r6": {
+   "esp0": {
+    "acked": 2932,
+    "given": 199,
+    "strong": [
+     1025,
+     24
+    ],
+    "weak": [
+     1893,
+     174
+    ],
+    "bars": 109,
+    "tries": 75,
+    "cts": 2858
+   },
+   "esp2": {
+    "acked": 3592,
+    "given": 24,
+    "strong": [
+     3592,
+     24
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 24,
+    "tries": 11,
+    "cts": 3575
+   }
+  },
+  "q0-quiet-r7": {
+   "esp0": {
+    "acked": 3623,
+    "given": 22,
+    "strong": [
+     3623,
+     22
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 22,
+    "tries": 13,
+    "cts": 2993
+   },
+   "esp2": {
+    "acked": 3649,
+    "given": 15,
+    "strong": [
+     3649,
+     15
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 15,
+    "tries": 10,
+    "cts": 3076
+   }
+  },
+  "efpsoff-quiet-r7": {
+   "esp0": {
+    "acked": 3119,
+    "given": 177,
+    "strong": [
+     1606,
+     83
+    ],
+    "weak": [
+     1513,
+     94
+    ],
+    "bars": 154,
+    "tries": 31,
+    "cts": 2679
+   },
+   "esp2": {
+    "acked": 3538,
+    "given": 33,
+    "strong": [
+     3538,
+     33
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 33,
+    "tries": 15,
+    "cts": 3348
+   }
+  },
+  "ef-quiet-r7": {
+   "esp0": {
+    "acked": 2766,
+    "given": 297,
+    "strong": [
+     1253,
+     50
+    ],
+    "weak": [
+     1513,
+     247
+    ],
+    "bars": 164,
+    "tries": 55,
+    "cts": 2275
+   },
+   "esp2": {
+    "acked": 3506,
+    "given": 38,
+    "strong": [
+     3506,
+     38
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 38,
+    "tries": 21,
+    "cts": 3196
+   }
+  },
+  "q0wired-quiet-r7": {
+   "esp0": {
+    "acked": 3635,
+    "given": 16,
+    "strong": [
+     3635,
+     16
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 16,
+    "tries": 13,
+    "cts": 3339
+   },
+   "esp2": {
+    "acked": 3620,
+    "given": 30,
+    "strong": [
+     3620,
+     30
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 30,
+    "tries": 38,
+    "cts": 3302
+   }
+  },
+  "efwired-quiet-r7": {
+   "esp0": {
+    "acked": 3066,
+    "given": 213,
+    "strong": [
+     0,
+     0
+    ],
+    "weak": [
+     3066,
+     213
+    ],
+    "bars": 89,
+    "tries": 28,
+    "cts": 3043
+   },
+   "esp2": {
+    "acked": 3542,
+    "given": 21,
+    "strong": [
+     3542,
+     21
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 21,
+    "tries": 6,
+    "cts": 3526
+   }
+  },
+  "psoff-quiet-r7": {
+   "esp0": {
+    "acked": 3365,
+    "given": 219,
+    "strong": [
+     277,
+     46
+    ],
+    "weak": [
+     3088,
+     173
+    ],
+    "bars": 50,
+    "tries": 28,
+    "cts": 2586
+   },
+   "esp2": {
+    "acked": 3563,
+    "given": 32,
+    "strong": [
+     3563,
+     32
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 31,
+    "tries": 12,
+    "cts": 2527
+   }
+  },
+  "efpsoff-quiet-r8": {
+   "esp0": {
+    "acked": 2600,
+    "given": 52,
+    "strong": [
+     2568,
+     52
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 51,
+    "tries": 8,
+    "cts": 2278
+   },
+   "esp2": {
+    "acked": 3322,
+    "given": 37,
+    "strong": [
+     3322,
+     37
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 37,
+    "tries": 6,
+    "cts": 3137
+   }
+  },
+  "q0-quiet-r8": {
+   "esp0": {
+    "acked": 3603,
+    "given": 8,
+    "strong": [
+     2447,
+     3
+    ],
+    "weak": [
+     1156,
+     5
+    ],
+    "bars": 6,
+    "tries": 0,
+    "cts": 2835
+   },
+   "esp2": {
+    "acked": 3642,
+    "given": 11,
+    "strong": [
+     3642,
+     11
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 11,
+    "tries": 3,
+    "cts": 2953
+   }
+  },
+  "ef-quiet-r8": {
+   "esp0": {
+    "acked": 3101,
+    "given": 200,
+    "strong": [
+     414,
+     17
+    ],
+    "weak": [
+     2687,
+     183
+    ],
+    "bars": 99,
+    "tries": 66,
+    "cts": 2677
+   },
+   "esp2": {
+    "acked": 3438,
+    "given": 35,
+    "strong": [
+     3438,
+     35
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 35,
+    "tries": 8,
+    "cts": 3057
+   }
+  },
+  "efwired-quiet-r8": {
+   "esp0": {
+    "acked": 3144,
+    "given": 82,
+    "strong": [
+     3144,
+     82
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 82,
+    "tries": 33,
+    "cts": 3101
+   },
+   "esp2": {
+    "acked": 3418,
+    "given": 31,
+    "strong": [
+     3354,
+     31
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 31,
+    "tries": 16,
+    "cts": 3394
+   }
+  },
+  "q0wired-quiet-r8": {
+   "esp0": {
+    "acked": 3569,
+    "given": 28,
+    "strong": [
+     1647,
+     12
+    ],
+    "weak": [
+     1922,
+     16
+    ],
+    "bars": 21,
+    "tries": 11,
+    "cts": 3301
+   },
+   "esp2": {
+    "acked": 3614,
+    "given": 30,
+    "strong": [
+     3614,
+     30
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 30,
+    "tries": 30,
+    "cts": 3247
+   }
+  },
+  "psoff-quiet-r8": {
+   "esp0": {
+    "acked": 3598,
+    "given": 56,
+    "strong": [
+     0,
+     0
+    ],
+    "weak": [
+     3598,
+     56
+    ],
+    "bars": 45,
+    "tries": 53,
+    "cts": 3189
+   },
+   "esp2": {
+    "acked": 3598,
+    "given": 26,
+    "strong": [
+     3598,
+     26
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 25,
+    "tries": 25,
+    "cts": 3225
+   }
+  },
+  "psoff-quiet-r9": {
+   "esp0": {
+    "acked": 3359,
+    "given": 118,
+    "strong": [
+     3253,
+     28
+    ],
+    "weak": [
+     106,
+     90
+    ],
+    "bars": 31,
+    "tries": 9,
+    "cts": 2845
+   },
+   "esp2": {
+    "acked": 3535,
+    "given": 41,
+    "strong": [
+     3535,
+     41
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 40,
+    "tries": 29,
+    "cts": 2968
+   }
+  },
+  "q0wired-quiet-r9": {
+   "esp0": {
+    "acked": 3479,
+    "given": 15,
+    "strong": [
+     3466,
+     15
+    ],
+    "weak": [
+     13,
+     0
+    ],
+    "bars": 15,
+    "tries": 8,
+    "cts": 3129
+   },
+   "esp2": {
+    "acked": 3535,
+    "given": 34,
+    "strong": [
+     3535,
+     34
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 33,
+    "tries": 29,
+    "cts": 3075
+   }
+  },
+  "ef-quiet-r9": {
+   "esp0": {
+    "acked": 3003,
+    "given": 182,
+    "strong": [
+     48,
+     2
+    ],
+    "weak": [
+     2955,
+     180
+    ],
+    "bars": 106,
+    "tries": 38,
+    "cts": 2700
+   },
+   "esp2": {
+    "acked": 3451,
+    "given": 50,
+    "strong": [
+     3451,
+     50
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 49,
+    "tries": 16,
+    "cts": 3276
+   }
+  },
+  "efwired-quiet-r9": {
+   "esp0": {
+    "acked": 1806,
+    "given": 545,
+    "strong": [
+     0,
+     0
+    ],
+    "weak": [
+     1806,
+     545
+    ],
+    "bars": 258,
+    "tries": 200,
+    "cts": 1614
+   },
+   "esp2": {
+    "acked": 3179,
+    "given": 71,
+    "strong": [
+     3177,
+     69
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 72,
+    "tries": 26,
+    "cts": 3131
+   }
+  },
+  "q0-quiet-r9": {
+   "esp0": {
+    "acked": 3530,
+    "given": 42,
+    "strong": [
+     3530,
+     42
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 41,
+    "tries": 14,
+    "cts": 2989
+   },
+   "esp2": {
+    "acked": 3565,
+    "given": 34,
+    "strong": [
+     3565,
+     34
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 33,
+    "tries": 26,
+    "cts": 3045
+   }
+  },
+  "efpsoff-quiet-r9": {
+   "esp0": {
+    "acked": 3103,
+    "given": 156,
+    "strong": [
+     1802,
+     52
+    ],
+    "weak": [
+     1301,
+     104
+    ],
+    "bars": 94,
+    "tries": 36,
+    "cts": 2845
+   },
+   "esp2": {
+    "acked": 3287,
+    "given": 42,
+    "strong": [
+     3281,
+     42
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "bars": 42,
+    "tries": 20,
+    "cts": 3151
+   }
+  }
+ }
+}

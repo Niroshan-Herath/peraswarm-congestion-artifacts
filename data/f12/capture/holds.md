@@ -60,19 +60,37 @@ The access point's BARs: per setting, device kind and TID, how many; the RTS to 
 
 ## 3. The Pis' late commands against the skipped frames
 
-Each run's clocks aligned by the laptop's uplink of each tick: ef-quiet-r1: 2469/3600 ticks, spread 2.5 ms, drift 71 ppm; ef-nagle-quiet-r1: 1536/3600 ticks, spread 3.6 ms, drift 57 ppm; ef-quiet-r2: 2254/3600 ticks, spread 2.6 ms, drift 78 ppm; ef-nagle-quiet-r2: 1474/3600 ticks, spread 3.4 ms, drift 70 ppm; ef-nagle-quiet-r3: 1462/3600 ticks, spread 3.5 ms, drift 68 ppm; ef-quiet-r3: 2442/3600 ticks, spread 2.5 ms, drift 74 ppm; ef-nagle-quiet-r4: 1425/3600 ticks, spread 4.3 ms, drift 56 ppm; ef-quiet-r4: 2253/3600 ticks, spread 2.8 ms, drift 75 ppm; ef-nagle-quiet-r5: 1435/3600 ticks, spread 3.2 ms, drift 77 ppm; ef-quiet-r5: 2312/3600 ticks, spread 2.7 ms, drift 75 ppm.
+The clocks of 20 runs aligned by the capture's own records; the sniffer's drifts 83 to 85 ppm against the host's.
+
+A check, not used for it: in the 10 q0 and ef runs on the quiet network sent by the Wi-Fi, the laptop's first acknowledged uplink came 1.5 to 1.7 ms after a tick's send time (each run's 5th percentile; median 1.6).
 
 Per setting: of the commands over 60 ms late at a Pi's receivers (and of all its commands), the share that arrived 95-125 ms after a frame the access point skipped for that Pi, against the same with the skips moved 25 ms; the share of skips followed 95-125 ms later by a late command at the Pi.
 
 | Setting | Late commands | After a skip | Skips moved | All commands | After a skip | Skips moved | Skips followed by a late command |
 |---|---|---|---|---|---|---|---|
-| ef-quiet | 35223 | 0.462 | 0.051 | 144000 | 0.193 | 0.046 | 0.717 (2572) |
-| ef-nagle-quiet | 21510 | 0.447 | 0.186 | 144000 | 0.095 | 0.056 | 0.629 (1375) |
+| ef-quiet | 35223 | 0.465 | 0.044 | 144000 | 0.196 | 0.044 | 0.715 (2572) |
+| ef-nagle-quiet | 21510 | 0.705 | 0.072 | 144000 | 0.157 | 0.037 | 0.868 (1375) |
 
 The late commands' arrival less every skip on their Pi in the 300 ms before it, in 2 ms bins from 80 ms (count; with the skips moved in brackets):
 
-- ef-quiet: 80: 61 (2957), 82: 47 (4828), 84: 44 (2981), 86: 56 (1823), 88: 183 (1197), 90: 184 (754), 92: 136 (476), 94: 124 (347), 96: 74 (232), 98: 87 (133), 100: 84 (133), 102: 132 (121), 104: 1303 (125), 106: 4208 (86), 108: 4273 (90), 110: 2140 (54), 112: 1531 (28), 114: 952 (42), 116: 600 (67), 118: 395 (122), 120: 295 (192), 122: 173 (148), 124: 128 (128), 126: 128 (106), 128: 106 (76), 130: 122 (64), 132: 87 (94), 134: 78 (180), 136: 36 (320), 138: 29 (338)
-- ef-nagle-quiet: 80: 152 (748), 82: 129 (2111), 84: 102 (2197), 86: 60 (1406), 88: 36 (886), 90: 31 (589), 92: 16 (367), 94: 24 (250), 96: 21 (284), 98: 18 (673), 100: 12 (779), 102: 23 (500), 104: 223 (377), 106: 1479 (277), 108: 2362 (188), 110: 1821 (129), 112: 1087 (111), 114: 744 (99), 116: 454 (106), 118: 307 (107), 120: 203 (105), 122: 485 (104), 124: 789 (93), 126: 646 (72), 128: 432 (53), 130: 319 (46), 132: 226 (46), 134: 151 (56), 136: 115 (71), 138: 110 (62)
+- ef-quiet: 80: 38 (3560), 82: 58 (1903), 84: 143 (1307), 86: 193 (830), 88: 152 (524), 90: 132 (365), 92: 84 (262), 94: 86 (146), 96: 81 (124), 98: 129 (123), 100: 713 (117), 102: 3857 (108), 104: 4620 (83), 106: 2406 (68), 108: 1634 (29), 110: 1044 (34), 112: 656 (56), 114: 419 (115), 116: 326 (182), 118: 194 (163), 120: 120 (133), 122: 128 (111), 124: 114 (81), 126: 126 (63), 128: 85 (79), 130: 84 (151), 132: 44 (316), 134: 27 (345), 136: 43 (262), 138: 79 (149)
+- ef-nagle-quiet: 80: 27 (3504), 82: 29 (2003), 84: 23 (1417), 86: 31 (883), 88: 24 (567), 90: 23 (394), 92: 33 (246), 94: 22 (188), 96: 20 (171), 98: 30 (173), 100: 502 (158), 102: 2963 (135), 104: 4066 (98), 106: 2651 (67), 108: 1647 (80), 110: 1158 (51), 112: 704 (72), 114: 478 (73), 116: 299 (94), 118: 215 (106), 120: 181 (105), 122: 164 (61), 124: 172 (43), 126: 154 (26), 128: 112 (44), 130: 78 (75), 132: 67 (106), 134: 69 (92), 136: 62 (84), 138: 73 (86)
+
+The driver's logic replayed on the frames each Pi acknowledged (a window of 64 frames, a timeout of 104 ms), in the TID that carried its commands. Of the commands over 60 ms late at the Pis' receivers, the share that arrived -4 to +20 ms from a moment at which it let held frames go, and at a timeout; the same with those moments moved; the range over the runs with 100 late commands or more; how often it let frames go, by the reason; and the timeouts followed by a late command within 20 ms, by their number in a row. Settings with fewer than 100 late commands are left out.
+
+| Setting | Late commands | At a release | At a timeout | Moved 25 ms | Moved 50 ms | Per run | Timeouts | Filled | Window | 1st followed | 2nd | 3rd | later |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| q0-quiet | 1424 | 0.621 | 0.619 | 0.027 | 0.000 | 0.378-0.914 (4) | 86 | 336 | 0 | 1.000 (82) | 1.000 (3) | 1.000 (1) | – |
+| ef-quiet | 35223 | 0.954 | 0.953 | 0.015 | 0.002 | 0.943-0.973 (5) | 2565 | 399 | 0 | 0.994 (1738) | 0.976 (576) | 0.962 (182) | 0.986 (69) |
+| q0-nagle-quiet | 1087 | 0.617 | 0.582 | 0.034 | 0.002 | 0.435-0.780 (4) | 49 | 600 | 0 | 0.957 (46) | 1.000 (3) | – | – |
+| ef-nagle-quiet | 21510 | 0.924 | 0.920 | 0.021 | 0.003 | 0.890-0.954 (5) | 1373 | 570 | 1 | 0.992 (1159) | 0.964 (165) | 0.949 (39) | 1.000 (10) |
+
+The share at a release with the replay's window (frames) or timeout (ms) changed, over the Pis with 100 late commands or more in a run, on the quiet network:
+
+| Setting | Late commands | 16, 104 ms | 32, 104 ms | 48, 104 ms | 96, 104 ms | 128, 104 ms | 64, 96 ms | 64, 100 ms | 64, 108 ms | 64, 112 ms |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ef-quiet | 35223 | 0.794 | 0.953 | 0.954 | 0.954 | 0.954 | 0.590 | 0.825 | 0.501 | 0.119 |
+| ef-nagle-quiet | 21510 | 0.589 | 0.922 | 0.924 | 0.924 | 0.924 | 0.752 | 0.866 | 0.623 | 0.223 |
 
 ## 4. Over the air: pauses in the frames newly acknowledged
 
@@ -107,7 +125,7 @@ A CF-End ends a TXOP early and resets the NAV of every station that hears it. Pe
 
 ## 7. The devices' NAV, modelled
 
-Per setting and device kind: the share of the access point's RTS answered (in brackets: how many), for first attempts and retries, when the device's NAV as modelled from the kept frames was idle in both models, idle only because a CF-End reset it (freed by a CF-End), and busy in both. CTS frames are kept without their Duration and frames the sniffer cannot decode are missing, so the model sets the NAV less than the devices may.
+Per setting and device kind: the share of the access point's RTS answered (in brackets: how many), for first attempts and retries, when the device's NAV as modelled from the kept frames was idle in both models, idle only because a CF-End reset it (freed by a CF-End), and busy in both. Frames the sniffer cannot decode are missing (and the captures of F9-F12 keep CTS and ACK frames without their Duration), so the model sets the NAV less than the devices may.
 
 | Setting | Devices | Attempt | Idle in both | Freed by a CF-End | Busy in both |
 |---|---|---|---|---|---|

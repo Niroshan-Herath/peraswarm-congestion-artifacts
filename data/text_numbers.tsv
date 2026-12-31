@@ -1,0 +1,923 @@
+file	rule	value
+figures/chain.tex	RTS-DUR	2{,}978
+figures/chain.tex	BA-DUR	2{,}772
+sections/abstract.tex	E("aoi_mean",("q0","q1"),"bw05",per=1000)	12
+sections/abstract.tex	E("aoi_mean","newest","bw05")	50
+sections/abstract.tex	WORD(R("ef","quiet","opi14",0))+"fold"	sixfold
+sections/abstract.tex	As("ef","quiet",("opi14",),1)	0.1
+sections/conclusion.tex	fnum(max([ev("aoi_mean",m,l,b) for m in ("newest-fqcodel","newest-prio") for l in ("bw1","bw05","bulk2","bulk10") for b in ("walk","flock")]))	51
+sections/discussion.tex	STOPSUM("newest","quiet",ROB,1000,("f13",))	11 of 20
+sections/discussion.tex	A("efwired","quiet",PI,0,("f14",))	17
+sections/discussion.tex	A("q0wired","quiet",PI,0,("f14",))	19
+sections/discussion.tex	WAY("efwired",devs="robot 0",nd=1)	1.9
+sections/discussion.tex	fnum(min([float(Amed("q0",l,(d,),3,per=1000))-float(Amed(c,l,(d,),3,per=1000)) for c in ("ef*","cs6*") for l in BOTH for d in ALL]),1)	0.2
+sections/discussion.tex	fnum(max([float(As(c,"quiet",(d,),3))-float(As("q0","quiet",(d,),3)) for c in ("ef","ef~","cs4","cs6","cs6~","cs7~") for d in ALL]),1)	0.1
+sections/discussion.tex	STOPSUM("q0",BOTH,PI,1000,("f13",))	33 of 60
+sections/discussion.tex	STOPSUM("sn",BOTH,PI,1000,("f13",))	7 of 60
+sections/discussion.tex	WORD(GAVEUP("in"))	three
+sections/discussion.tex	WORD(GAVEUP("runs"))	ten
+sections/discussion.tex	As("q1","bulk",ALL,0)	9--13
+sections/discussion.tex	fnum(max([F7("bulk",c,"0","loop") for c in ("q0","ef")])/1000,1)	2.7
+sections/discussion.tex	A("sfifo","bulk",ALL)	31--48
+sections/discussion.tex	ALIEN("share")	5
+sections/discussion.tex	ALIEN("share",("f9",))	21
+sections/discussion.tex	APART("stars")	four
+sections/discussion.tex	R(("ef*","cs6*"),BOTH,"opi14")	0.10--0.19
+sections/discussion.tex	fnum(100*len([r for r in table("runs.csv") if r["link"] in ("base","d100","bw1") and r["stale_s"]=="0.0"])/len(table("runs.csv")))	39
+sections/discussion.tex	SAVED("efwired","q0wired")	1.3--2.6
+sections/discussion.tex	CLOCK("computers")	1.9
+sections/introduction.tex	fnum(len([r for r in table("runs.csv") if r["exp"]=="f1" and r["link"] in ("base","bw1","bw05","d100","l5")]))	200
+sections/introduction.tex	COUNT("emu")	1{,}382
+sections/introduction.tex	COUNT("emu")	1{,}382
+sections/introduction.tex	COUNT("f6","f7","f8","f8b","f8c","f8d","f8e","f9","f10","f11","f12","f13","f14","f15","f16","f17","f18")	1{,}062
+sections/introduction.tex	COUNT("f6","f7","f8","f8b","f8c","f8d","f8e","f9","f10","f11","f12")	430
+sections/introduction.tex	COUNT("f7","f15")	60
+sections/introduction.tex	E("aoi_mean","newest",("bw1","bw05"))	26--50
+sections/introduction.tex	E("aoi_mean","q0","bw1",nd=1,per=1000)+"--"+E("aoi_mean",("q0","q1"),"bw05",per=1000)	0.4--12
+sections/introduction.tex	E("aoi_mean",("fqcodel","prio"),("bulk2","bulk10"))	16--19
+sections/introduction.tex	fnum(max([ev("aoi_mean",m,l,b) for m in ("newest-fqcodel","newest-prio") for l in ("bw1","bw05","bulk2","bulk10") for b in ("walk","flock")]))	51
+sections/introduction.tex	R(("ef*","cs6*"),BOTH,PI)	0.10--0.19
+sections/introduction.tex	R(("ef*","cs6*"),BOTH,ROB)	0.09--0.27
+sections/introduction.tex	R(("ef","ef~","cs4","cs6","cs6~","cs7~"),"quiet","robot 0",1)	1.5--3.1
+sections/introduction.tex	WORD(R("ef","quiet","opi14",0))	six
+sections/introduction.tex	A("ef","quiet",("opi14",))	108
+sections/introduction.tex	A("q0","quiet",("opi14",))	19
+sections/method.tex	fnum(204*8*10*1000/rv("gap_mean","q0","base")/1e6,2)	1.01
+sections/method.tex	fnum(1000/rv("gap_mean","q0","base"))	62
+sections/method.tex	RUNS("gap_mean","q0","base",nd=1)	16.1
+sections/method.tex	fnum(3600*rv("gap_mean","q0","base")/1000)	58
+sections/method.tex	CLOCK("computers")	1.9
+sections/method.tex	CLOCK("robots")	4.5
+sections/method.tex	CLOCK("computers",95)	2.4
+sections/method.tex	CLOCK("robots",95)	6.2
+sections/method.tex	CLOCK("computers",100)	9.7
+sections/method.tex	CLOCK("robots",100)	23.3
+sections/method.tex	LINK(5,"tx",load=None)	72
+sections/method.tex	LINK(95,"tx",load=None)	144
+sections/method.tex	LINK(5,"rx",load=None)	65
+sections/method.tex	LINK(95,"rx",load=None)	144
+sections/method.tex	SIGNAL("robot 2",("f15",))	$-$43
+sections/method.tex	SIGNAL(PI,("f13",)).split(" to ")[1]	$-$34
+sections/method.tex	T("q0","bulk",0)	25
+sections/method.tex	T("q0","pibulk",0)	24
+sections/method.tex	fnum(sum([r["exp"]=="f3" and r["mech"]=="q0" for r in table("runs.csv")]))	42
+sections/method.tex	ASIDE("n")	25
+sections/method.tex	ASIDE("cs6")	0.27
+sections/method.tex	R("cs6*","bulk","robot 0")	0.20
+sections/method.tex	FRAMES	144
+sections/method.tex	DROPS	207{,}618
+sections/method.tex	COUNT("emu:f1")	280
+sections/method.tex	COUNT("emu:f2")	280
+sections/method.tex	COUNT("emu:f3")	342
+sections/method.tex	COUNT("emu:f4")	160
+sections/method.tex	COUNT("emu:f5")	280
+sections/method.tex	COUNT("emu:observer")	40
+sections/method.tex	COUNT("f13")	320
+sections/method.tex	COUNT("f14")	60
+sections/method.tex	COUNT("f15")	40
+sections/method.tex	COUNT("f16")	20
+sections/method.tex	COUNT("f17")	142
+sections/method.tex	COUNT("f18")	50
+sections/method.tex	COUNT("f6","f7","f8","f8b","f8c","f8d","f8e","f9","f10","f11","f12")	430
+sections/results.tex	E("q_qdisc_mean","q0","bw1",per=1000,to=10)	50
+sections/results.tex	E("q_qdisc_mean","q0","bw05",nd=1,per=1e6)	0.8
+sections/results.tex	E("q_notsent_mean","q0","bw05",nd=1,per=1e6)	0.1
+sections/results.tex	E("q_qdisc_mean","q0",("bulk2","bulk10"),nd=1,per=1e6)	0.8--1.3
+sections/results.tex	fnum(100*ev("q_unacked_mean","q0","bulk2")/ev("q_qdisc_mean","q0","bulk2"))	37
+sections/results.tex	fnum(100*ev("q_unacked_mean","q0","bulk10")/ev("q_qdisc_mean","q0","bulk10"))	7
+sections/results.tex	E("q_notsent_mean","q0","bulk2",nd=1,per=1e6)	0.6
+sections/results.tex	E("q_queued_mean","q1",("bw05","bulk2","bulk10"),to=100)	5{,}100--7{,}200
+sections/results.tex	E(("q_queued_mean","q_inflight_mean"),"newest",("bw1","bw05","bulk2","bulk10"))	11--17
+sections/results.tex	E("q_qdisc_mean","sn","bw05",nd=1,per=1e6)	0.1
+sections/results.tex	E("q_qdisc_mean","sn",("bulk2","bulk10"),nd=1,per=1e6)	0.4--0.8
+sections/results.tex	ATAP("n")	416
+sections/results.tex	E("aoi_mean","fqcodel","bw1")	57
+sections/results.tex	E("aoi_t10","q0","bw1",nd=2,per=1000)	0.08
+sections/results.tex	E("aoi_t60","q0","bw1",nd=2,per=1000)	0.79
+sections/results.tex	E("aoi_t60","q0","bw05",per=1000)	20
+sections/results.tex	fnum(min([t for t,m in ((0,"aoi_t10"),(10,"aoi_t20"),(20,"aoi_t30"),(30,"aoi_t40"),(40,"aoi_t50"),(50,"aoi_t60")) if fnum(ev(m,"q0","bw05")/1000)==fnum(ev("aoi_t60","q0","bw05")/1000)]))	40
+sections/results.tex	E("aoi_mean","newest","bw1")	26
+sections/results.tex	E("aoi_mean","newest","bw05")	50
+sections/results.tex	E("aoi_mean","q0","bw1",nd=1,per=1000)	0.4
+sections/results.tex	E("aoi_mean",("q0","q1"),"bw05",per=1000)	12
+sections/results.tex	RUNS("received","newest","bulk2")	97
+sections/results.tex	RUNS("sent","newest","bulk2")	36{,}010
+sections/results.tex	E("aoi_mean","newest","bulk2",nd=1,per=1000)	8.8
+sections/results.tex	E("aoi_mean","newest","bulk10",nd=1,per=1000)	1.6
+sections/results.tex	E("aoi_mean","newest","d100")	209
+sections/results.tex	E("aoi_mean","q0","d100")	113
+sections/results.tex	E("aoi_mean","newest","l5")	115
+sections/results.tex	E("aoi_mean","q0","l5")	38
+sections/results.tex	E("aoi_mean","expire","bw05",nd=1,per=1000)	1.1
+sections/results.tex	E("aoi_mean","expire","bulk2",nd=1,per=1000)	7.4
+sections/results.tex	E("aoi_t60","expire","bw1",nd=2,per=1000)	0.62
+sections/results.tex	E("aoi_mean","expire","bw1")	485
+sections/results.tex	E("aoi_mean","q0","bw1")	439
+sections/results.tex	E("aoi_t60","expire","bw1",nd=2,per=1000)	0.62
+sections/results.tex	E("aoi_t60","q0","bw1",nd=2,per=1000)	0.79
+sections/results.tex	E("aoi_mean","expire","bulk10",nd=2,per=1000)	0.98
+sections/results.tex	E("aoi_mean","q0","bulk10",nd=2,per=1000)	0.78
+sections/results.tex	E("aoi_mean","q0","l5")	38
+sections/results.tex	E("aoi_mean",("expire","q1"),"l5")	25
+sections/results.tex	E("aoi_mean",("fqcodel","prio"),("bulk2","bulk10"))	16--19
+sections/results.tex	RUNS("lat_p50",("fqcodel","prio"),"bulk2",("walk","flock"))	13
+sections/results.tex	RUNS("lat_p50",("fqcodel","prio"),"bulk10",("walk","flock"))	7
+sections/results.tex	RUNS("lat_p50","q0","base",("walk","flock"))	1
+sections/results.tex	fnum(max([100*(1-ev("aoi_mean","prio",l,b)/ev("aoi_mean","q0",l,b)) for l in ("bw1","bw05") for b in ("walk","flock")]))	3
+sections/results.tex	E("aoi_mean","fqcodel","bw1")	57
+sections/results.tex	E("aoi_mean","fqcodel","bw05",nd=1,per=1000)	8.7
+sections/results.tex	E("q_notsent_mean","fqcodel","bw05",nd=2,per=1e6)	0.36
+sections/results.tex	E("aoi_mean","sn","bw1")	16
+sections/results.tex	E("aoi_mean","sn","l5")	17
+sections/results.tex	E("delivery","sn","l5",per=0.01)	95
+sections/results.tex	E("aoi_mean","sn",("bw05","bulk2","bulk10"),nd=1,per=1000)	0.6--2.0
+sections/results.tex	E("aoi_mean",("newest-fqcodel","newest-prio"),("bw1","bw05","bulk2","bulk10"))	16--51
+sections/results.tex	E("aoi_mean","sn-fqcodel",("bw1","bulk2","bulk10"))	16--17
+sections/results.tex	E("aoi_mean","sn-fqcodel","bw05")	162
+sections/results.tex	RUNS("bulk_mbps","q0","bulk2",(("walk","flock"),),nd=1)	1.5
+sections/results.tex	RUNS("bulk_mbps",("fqcodel","prio","newest-fqcodel","newest-prio"),"bulk2",(("walk","flock"),),nd=2)	0.91--0.97
+sections/results.tex	RUNS("bulk_mbps",("sn-fqcodel","sn-prio"),"bulk2",(("walk","flock"),),nd=2)	1.29--1.31
+sections/results.tex	fnum(0.1,1) if max(ev("bulk_mbps","q0","bulk10",b)-ev("bulk_mbps",m,"bulk10",b) for m in ("fqcodel","prio","newest-fqcodel","newest-prio","sn-fqcodel","sn-prio") for b in ("walk","flock"))<0.1 else "more"	0.1
+sections/results.tex	E("tick_mean",("q1","newest","expire","newest-fqcodel","newest-prio"),("base","bw1","bw05","bulk2","bulk10","d100","l5"),("walk","flock"))	4--5
+sections/results.tex	UNDER(1,"tick_mean","q0",("base","bw1","bw05","bulk2","bulk10","d100","l5"),("walk","flock"))	1
+sections/results.tex	fnum(max(ev("ticks_skipped",m,l,b) for m in ("q1","newest","expire","newest-fqcodel","newest-prio") for l in ("base","bw1","bw05","bulk2","bulk10","d100","l5") for b in ("walk","flock")))	19
+sections/results.tex	FOLLOWS("obstacle_rate")	0.93
+sections/results.tex	FOLLOWS("polarization","flock")	$-$0.94
+sections/results.tex	E("obstacle_rate","q0","base",nd=1)	2.9
+sections/results.tex	E("polarization","q0","base","flock",nd=2)	0.72
+sections/results.tex	BASELINE("n","obstacle_rate","walk",0,38.5)	28
+sections/results.tex	WORD(len([r for r in table("cells.csv") if r["behaviour"]=="walk" and r["link"]=="base" and r["mech"]!="q0" and float(r["aoi_mean"])<=38.5]))	six
+sections/results.tex	BASELINE("mean","obstacle_rate","walk",0,38.5,1)	2.8--4.1
+sections/results.tex	BASELINE("differ","obstacle_rate","walk",0,38.5)	none
+sections/results.tex	BASELINE("low","obstacle_rate","walk",0,38.5,2)	0.06
+sections/results.tex	FRESH("aoi_mean",("walk","flock"),0)[-2:]	27
+sections/results.tex	E("obstacle_rate","q0",("bw1","bulk2","bulk10"))	13--78
+sections/results.tex	FRESH("obstacle_rate")	2.8--4.0
+sections/results.tex	E("polarization","q0",("bw1","bulk2","bulk10"),"flock",nd=2)	0.38--0.47
+sections/results.tex	FRESH("polarization","flock",2)	0.67--0.75
+sections/results.tex	E("robot_rate","q0",("bw1","bulk2","bulk10"),"flock")	17--45
+sections/results.tex	"none" if FRESH("robot_rate","flock")=="0.0" else "some"	none
+sections/results.tex	FRESH("p",("walk","flock"),2)	0.03
+sections/results.tex	E("obstacle_rate","fqcodel","bw1",nd=1)	8.4
+sections/results.tex	E("aoi_mean","fqcodel","bw1")	57
+sections/results.tex	E("obstacle_rate",("newest","newest-fqcodel","newest-prio"),"bw05")	10--12
+sections/results.tex	E("aoi_mean",("newest","newest-fqcodel","newest-prio"),"bw05")	50--51
+sections/results.tex	E("obstacle_rate","q0","bw05")	68
+sections/results.tex	E("obstacle_rate","q0","d100")	15
+sections/results.tex	E("aoi_mean","q0","d100")	113
+sections/results.tex	rng([ev("aoi_mean",*k) for k in (("fqcodel","bw1","flock"),*((m,"d100","flock") for m in ("q0","q1","expire","sn")))])	63--113
+sections/results.tex	rng([ev("polarization",*k) for k in (("fqcodel","bw1","flock"),*((m,"d100","flock") for m in ("q0","q1","expire","sn")))],2)	0.58--0.67
+sections/results.tex	BASELINE("differ","polarization","flock",60,113.5)	three
+sections/results.tex	WORD(BASELINE("n","polarization","flock",60,113.5))	five
+sections/results.tex	AGED("aoi_mean",380,1,per=1000)[:3]	0.4
+sections/results.tex	AGED("polarization",380,2)	0.26--0.51
+sections/results.tex	E("aoi_mean","sn","bulk2",nd=1,per=1000)	1.7
+sections/results.tex	E("aoi_mean","q0","bulk2",nd=1,per=1000)	16.8
+sections/results.tex	E("obstacle_rate","sn","bulk2")	39
+sections/results.tex	E("obstacle_rate","q0","bulk2")	78
+sections/results.tex	E("robot_rate","sn","bulk2","flock")	47
+sections/results.tex	E("robot_rate","q0","bulk2","flock")	45
+sections/results.tex	E("aoi_mean","expire","bulk2",nd=1,per=1000)	7.4
+sections/results.tex	E("obstacle_rate","expire","bulk2")	12
+sections/results.tex	fnum(600-rv("stale_s","expire","bulk2","walk")-rv("wait_s","expire","bulk2","walk"))	105
+sections/results.tex	E("obstacle_rate","newest","bulk2")	144
+sections/results.tex	E("obstacle_rate","q0","bulk2")	78
+sections/results.tex	E("obstacle_rate","q1","bulk10")	132
+sections/results.tex	E("obstacle_rate","q0","bulk10")	20
+sections/results.tex	E("obstacle_rate","newest","l5")	13
+sections/results.tex	E("obstacle_rate","q0","l5")	4
+sections/results.tex	E("stale_s","q0","bulk2",("walk","flock"))	406--411
+sections/results.tex	E("wait_s","q0","bulk2",("walk","flock"))	60--70
+sections/results.tex	"none" if E("stale_s",("fqcodel","prio"),("bulk2","bulk10"))=="0" else "some"	none
+sections/results.tex	E("aoi_mean","q1","bw05",per=1000)	12
+sections/results.tex	E("obstacle_rate","q1","bw05")	36
+sections/results.tex	fnum(rv("received","newest","bulk2","walk"))	97
+sections/results.tex	fnum(rv("duplicates","newest","bulk2","walk"))	479
+sections/results.tex	E("coverage","q0",("bw1","bulk10"),per=0.01)	45
+sections/results.tex	E("coverage","q0","base",per=0.01)	42
+sections/results.tex	E("coverage","q0","bulk2",per=0.01)	16
+sections/results.tex	FRESH("coverage","walk",2).replace("0.","")	41--42
+sections/results.tex	A("q0","quiet",ALL,0,("f13",))	17--18
+sections/results.tex	E("aoi_mean","q0","base")	16
+sections/results.tex	A("q0","quiet",PI,1,("f13",),"delayP50")	5.0--6.0
+sections/results.tex	A("q0","quiet",ROB,1,("f13",),"delayP50")	7.9--8.3
+sections/results.tex	A(("q1","expire","sn"),"quiet",PI)	17--19
+sections/results.tex	DL("newest","quiet")	96
+sections/results.tex	A("newest","quiet",PI)	20--22
+sections/results.tex	STOPSUM("newest","quiet",ROB,1000,("f13",))	11 of 20
+sections/results.tex	STOPSUM("q1","quiet",ROB,1000,("f13",))	6 of 20
+sections/results.tex	STOPSUM("expire","quiet",ROB,1000,("f13",))	3 of 20
+sections/results.tex	STOPSUM("q0","quiet",ROB,1000,("f13",)).replace("0 of","none of")	none of 20
+sections/results.tex	A(("q1","newest","expire"),"quiet",ROB)	45--133
+sections/results.tex	R(("q1","newest","expire"),"quiet",ROB,1)	1.6--3.4
+sections/results.tex	OVERALL_R(("q1","newest","expire"),"robots",nd=1,exps=("f13",))	2.6
+sections/results.tex	OVERALL_R(("q1","newest","expire"),"robots",part="ci",nd=1,exps=("f13",))	1.3--5.1
+sections/results.tex	As("q0","bulk",PI,1,("f13",))	0.3--0.4
+sections/results.tex	As("q0","bulk",ROB,1,("f13",))	1.1--1.5
+sections/results.tex	As("q1","bulk",ALL,0)	9--13
+sections/results.tex	LOST("q1","bulk","robots")	29--33
+sections/results.tex	LOST("q1","bulk","computers")	8--16
+sections/results.tex	DL("newest","bulk",ALL)	2--4
+sections/results.tex	LOST("expire","bulk",ALL)	39--53
+sections/results.tex	R("newest","bulk",PI,1)	1.8--2.7
+sections/results.tex	R("expire","bulk",PI,1)	1.2--1.4
+sections/results.tex	R(("newest","expire"),"bulk",ROB)	0.64--0.79
+sections/results.tex	As(("newest","expire"),"bulk",ROB)	0.7--0.8
+sections/results.tex	A("sn","bulk",PI)	235--250
+sections/results.tex	R("sn","bulk",PI)	0.67--0.86
+sections/results.tex	A("ef*","bulk",PI)	34--40
+sections/results.tex	A("cs6*","bulk",PI)	41--63
+sections/results.tex	R(("ef*","cs6*"),"bulk",PI)	0.11--0.19
+sections/results.tex	LOST("sncs6*","bulk",PI,1)	0.5--1.2
+sections/results.tex	A("sncs6*","bulk",PI)	33--34
+sections/results.tex	DL("newest-ef*","bulk",PI)	11--12
+sections/results.tex	A("newest-ef*","bulk",PI)	143--153
+sections/results.tex	R("newest-ef","quiet",("robot 0",),1,("f17",))	3.9
+sections/results.tex	R("newest-ef","quiet",("robot 2",),1,("f17",))	2.3
+sections/results.tex	R("ef","quiet",("robot 0",),1,("f17",))	2.1
+sections/results.tex	R("ef","quiet",("robot 2",),1,("f17",))	1.0
+sections/results.tex	As("q0","pibulk",PI,1,LOADED)	0.3--0.7
+sections/results.tex	As("q0","pibulk",ROB,1,LOADED)	1.3--1.7
+sections/results.tex	As("q0","bulk",PI,1,LOADED)	0.3
+sections/results.tex	As("q0","bulk",ROB,1,LOADED)	0.8--1.1
+sections/results.tex	R("fq","pibulk",ALL)	0.77--0.97
+sections/results.tex	A("sn","pibulk",PI)	260--263
+sections/results.tex	R("sn","pibulk",PI)	0.58--0.76
+sections/results.tex	R(("ef*","cs6*"),"pibulk",PI)	0.10--0.15
+sections/results.tex	R(("ef*","cs6*"),"bulk",ROB)	0.10--0.20
+sections/results.tex	R(("ef*","cs6*"),"pibulk",ROB)	0.09--0.27
+sections/results.tex	EVERY("n")	80
+sections/results.tex	EVERY("median")	0.13
+sections/results.tex	EVERY("median",group="computers")	0.12
+sections/results.tex	EVERY("above")	11
+sections/results.tex	As("cs6*","pibulk",("robot 0",),1,LOADED)	2.0
+sections/results.tex	As("q0","pibulk",("robot 0",),1,LOADED)	1.7
+sections/results.tex	As("cs6*","pibulk",("robot 0",),1,KEPT)	0.8
+sections/results.tex	As("q0","pibulk",("robot 0",),1,KEPT)	1.2
+sections/results.tex	STOPSUM("q0")	77 of 80
+sections/results.tex	HELD("s")	2
+sections/results.tex	STOPSUM(("ef*","cs6*"))	72 of 160
+sections/results.tex	STOPSUM("q0",BOTH,PI)	64 of 120
+sections/results.tex	LONGEST("q0",BOTH,PI)	27.7
+sections/results.tex	STOPSUM(("ef*","cs6*"),BOTH,PI)	41 of 240
+sections/results.tex	LONGEST(("ef*","cs6*"),BOTH,PI)	4.1
+sections/results.tex	WHY("n",BOTH,least=1000)	297
+sections/results.tex	WHY("of",BOTH,least=1000)	254
+sections/results.tex	WHY("of",BOTH,("ef","cs6","sncs6"),1000)	145
+sections/results.tex	WHY("n",BOTH,("ef","cs6","sncs6"),1000)	174
+sections/results.tex	TIMER("n")	207
+sections/results.tex	TIMER("since")	1.0
+sections/results.tex	TIMER("again")	14
+sections/results.tex	WHY("wait",BOTH,least=1000)	9
+sections/results.tex	rng([float(LONGEST(c,"pibulk",d)) for c,d in (("q0","robot 0"),("q0","robot 2"),("ef*","robot 2"),("cs6*","robot 0"))])	25--38
+sections/results.tex	SILENT("n")	12
+sections/results.tex	SILENT("of")	100
+sections/results.tex	SILENT("s")	1.2--5.3
+sections/results.tex	SILENT("laptop")	63--97
+sections/results.tex	TCPK("again","robots")	10--12
+sections/results.tex	TCPK("again","computers")	3
+sections/results.tex	A("sfifo","bulk",ALL)	31--48
+sections/results.tex	A("fq","bulk",ALL)	25--28
+sections/results.tex	R("fq*","bulk",("robots",),2,("f13",),"ageMean","ef")	0.24
+sections/results.tex	CI("fq*","bulk","robots",2,("f13",),"ageMean","ef")	0.11--0.49
+sections/results.tex	R("fq*","bulk",("robots",),2,("f13",),"ageMean","cs6")	0.20
+sections/results.tex	CI("fq*","bulk","robots",2,("f13",),"ageMean","cs6")	0.10--0.43
+sections/results.tex	R("sfifo*","bulk",("robots",),2,("f13",),"ageMean","ef")	0.33
+sections/results.tex	CI("sfifo*","bulk","robots",2,("f13",),"ageMean","ef")	0.15--0.76
+sections/results.tex	R("sfifo*","bulk",("robots",),2,("f13",),"ageMean","cs6")	0.29
+sections/results.tex	CI("sfifo*","bulk","robots",2,("f13",),"ageMean","cs6")	0.12--0.72
+sections/results.tex	STOPSUM("fq","bulk",ROB,1000,("f13",)).replace("0 of","none of")	none of 20
+sections/results.tex	STOPSUM("sfifo","bulk",ROB,1000,("f13",))	3 of 20
+sections/results.tex	STOPSUM(("ef*","cs6*"),"bulk",ROB,1000,("f13",))	15 of 40
+sections/results.tex	R("fq*","bulk",("computers",),2,("f13",),"ageMean","ef")	0.61
+sections/results.tex	CI("fq*","bulk","computers",2,("f13",),"ageMean","ef")	0.46--0.81
+sections/results.tex	R("sfifo*","bulk",("computers",),2,("f13",),"ageMean","ef")	0.77
+sections/results.tex	CI("sfifo*","bulk","computers",2,("f13",),"ageMean","ef")	0.53--1.13
+sections/results.tex	R("fqroot","bulk",ALL)	0.95--1.25
+sections/results.tex	COSTP(("fq","sfifo"),"bulk")	54
+sections/results.tex	COST("ef*",BOTH)	2.8--3.1
+sections/results.tex	COSTP("ef*",BOTH)	12--13
+sections/results.tex	T("q0",BOTH,0)	24--25
+sections/results.tex	COST("cs6*",BOTH)	3.5--4.6
+sections/results.tex	COSTP("cs6*",BOTH)	15--19
+sections/results.tex	X("q0",BOTH)	180--220
+sections/results.tex	X(("ef","cs6"),BOTH)	350--450
+sections/results.tex	X(("ef~","cs6~"),BOTH)	580--720
+sections/results.tex	ACT("range","bulk","q0",("0","2"))	413--721
+sections/results.tex	ACTDIFF("bulk","0")[0]	383
+sections/results.tex	ACTDIFF("bulk","2")[0]	387
+sections/results.tex	rng([ACT("aoiMean","bulk","ef",r) for r in ("0","2")])	95
+sections/results.tex	A("q0-nagle","quiet",ALL)	26--41
+sections/results.tex	R("q0-nagle","quiet",ALL,1)	1.5--2.3
+sections/results.tex	R(("ef","cs4"),"quiet",PI,1)	2.2--5.9
+sections/results.tex	A(("ef","cs4"),"quiet",PI)	49--108
+sections/results.tex	A("q0","quiet",PI)	19--24
+sections/results.tex	R("cs6","quiet",PI,1)	1.1--2.1
+sections/results.tex	A("cs6","quiet",PI)	25--42
+sections/results.tex	SIG(("ef","cs4","cs6"),"quiet",PI)	8 of 9
+sections/results.tex	Pm(("ef","cs4","cs6"),"quiet",PI)	129--439
+sections/results.tex	Pm("q0","quiet",PI)	32--34
+sections/results.tex	R(("ef~","cs6~"),"quiet",PI)	0.90--1.02
+sections/results.tex	R("cs7~","quiet",PI)	0.88--1.12
+sections/results.tex	R("cs4","quiet","opi14",2,("f18",),against="ef~")	4.63
+sections/results.tex	CI("cs4","quiet","opi14",2,("f18",),"ageMean","ef~")	4.11--5.21
+sections/results.tex	R("cs4","quiet","opi20",2,("f18",),against="ef~")	3.51
+sections/results.tex	CI("cs4","quiet","opi20",2,("f18",),"ageMean","ef~")	2.85--4.34
+sections/results.tex	R("cs4","quiet","opi21",2,("f18",),against="ef~")	1.80
+sections/results.tex	CI("cs4","quiet","opi21",2,("f18",),"ageMean","ef~")	1.01--3.21
+sections/results.tex	R("cs6","quiet","opi14",2,("f18",),against="cs7~")	1.43
+sections/results.tex	CI("cs6","quiet","opi14",2,("f18",),"ageMean","cs7~")	1.05--1.94
+sections/results.tex	R("cs6","quiet","opi20",2,("f18",),against="cs7~")	1.33
+sections/results.tex	CI("cs6","quiet","opi20",2,("f18",),"ageMean","cs7~")	1.03--1.72
+sections/results.tex	R("cs6","quiet","opi21",2,("f18",),against="cs7~")	0.68
+sections/results.tex	CI("cs6","quiet","opi21",2,("f18",),"ageMean","cs7~")	0.41--1.13
+sections/results.tex	LINK(50,"tx","f13")	144
+sections/results.tex	LINK(50,"tx","f18")	72
+sections/results.tex	R("ef","quiet",PI,1,exps=("f13",))	1.9--3.5
+sections/results.tex	R("cs6","quiet",PI,1,exps=("f13",))	1.7--3.0
+sections/results.tex	fnum((float(RESERVED("ef-quiet").replace("{,}","").replace(",",""))-float(REST("ef-quiet").replace("{,}","").replace(",",""))+19)/1000,1)	0.2
+sections/results.tex	fnum(float(RESERVED("ef-quiet").replace("{,}","").replace(",",""))/1000,1)	3.0
+sections/results.tex	TRIES("to_last","ef-quiet")	1.2
+sections/results.tex	WORD(N("ef","quiet",("f17",)))	ten
+sections/results.tex	RTS-DUR	2{,}978
+sections/results.tex	RTS-DUR-Q0	184
+sections/results.tex	BA-CFE	99.8
+sections/results.tex	WAITED	46
+sections/results.tex	ANS-WAITED	99
+sections/results.tex	SHARE(("hidden exchange","hidden first try","hidden try to a robot"),nd=0)	26
+sections/results.tex	HIDDEN	14
+sections/results.tex	ANS-HIDDEN	0.7
+sections/results.tex	UP-PER-MIN	376
+sections/results.tex	UP-PER-1000	58
+sections/results.tex	UP-REST	0.0--1.6
+sections/results.tex	CHAINS(("hidden exchange","hidden first try","hidden try to a robot"),nd=0)	73
+sections/results.tex	CHAIN-WAITED	0.2
+sections/results.tex	LATE-AT	97
+sections/results.tex	LATE-MOVED	1
+sections/results.tex	REPLAYR(("ef","cs4","cs6","efpsoff","ef-r2first"),"quiet",("f13","f14","f16","f17","f18"))	82--98
+sections/results.tex	RESERVED("cs6-quiet","f13")	1{,}474
+sections/results.tex	WAY("efwired")	0.87--0.93
+sections/results.tex	WAY("ef")	1.59--4.62
+sections/results.tex	R("ef","quiet","opi14",1,("f16",))	6.0
+sections/results.tex	ANS("hidden exchange","f16",devs="opi14",nd=1)	0.7
+sections/results.tex	ASLEEP()	0.6
+sections/results.tex	WAY("efpsoff")	1.84--4.54
+sections/results.tex	R("snef","quiet",PI,1)	2.2--7.0
+sections/results.tex	WORD(N("snef"))	four
+sections/results.tex	WORD(GAVEUP("n"))	four
+sections/results.tex	WORD(GAVEUP("in"))	three
+sections/results.tex	WORD(GAVEUP("runs"))	ten
+sections/results.tex	AGREED("pibulk")	1.44
+sections/results.tex	AGREED("pibulk","ci")	1.04--1.98
+sections/results.tex	AGREED("pibulk","p")	0.03
+sections/results.tex	AGREED("pibulk","ratio","ageP99",nd=1)	2.5
+sections/results.tex	AGREED("pibulk","ci","ageP99",nd=1)	1.2--4.9
+sections/results.tex	AGREED("bulk")	1.08
+sections/results.tex	AGREED("bulk","ci")	0.83--1.39
+sections/results.tex	AGREED("quiet")	2.92
+sections/results.tex	AGREED("quiet","ci")	2.51--3.40
+sections/results.tex	BARS(("ef","cs6"),BOTH)	18--31
+sections/results.tex	BARS(("ef","cs4","cs6"))	125--339
+sections/results.tex	R(("ef","ef~","cs4","cs6","cs6~","cs7~"),"quiet","robot 0",1)	1.5--3.1
+sections/results.tex	WAY("efwired",devs="robot 0",nd=1)	1.9
+sections/results.tex	rng([float(R("ef","quiet",("robot 0",),2,(x,))) for x in ("f6","f8c","f8d","f9","f10","f11","f12")],2)	0.95--1.30
+sections/results.tex	R(("ef","ef~","cs4","cs6","cs6~","cs7~"),"quiet","robot 2",1)	1.1--1.5
+sections/results.tex	OVERALL_R(("ef","ef~","cs4","cs6","cs6~","cs7~"),"robot 2")	1.15
+sections/results.tex	OVERALL_R(("ef","ef~","cs4","cs6","cs6~","cs7~"),"robot 2",part="ci")	1.06--1.24
+sections/results.tex	OVERALL_R(("ef","ef~","cs4","cs6","cs6~","cs7~"),"robot 2",part="older")	25 of 30
+sections/results.tex	R("ef-r2first","quiet","robot 2",1)	1.9
+sections/results.tex	R("ef-r2first","quiet","robot 0",1)	1.0
+sections/results.tex	RF("per","robot 0",("ef-quiet","efwired-quiet","efpsoff-quiet"),("f13","f14","f16","f17"),0)	20--56
+sections/results.tex	RF("per","robot 0",("q0-quiet","q0wired-quiet","psoff-quiet"),("f13","f14","f16","f17"),0)	1--33
+supplement.tex	SAMPLED("median")	9.1
+supplement.tex	SAMPLED("range")	8.0--10.5
+supplement.tex	START("median","bulk2")	17
+supplement.tex	START("range","bulk2")	14--28
+supplement.tex	START("median","bulk10")	6
+supplement.tex	START("range","bulk10")	4--6
+supplement.tex	OBSERVER("range","bulk2").split("--")[0]	13
+supplement.tex	OBSERVER("range","bulk2").split("--")[1]	34
+supplement.tex	OBSERVER("diff","bulk2")[0]	+3.8
+supplement.tex	OBSERVER("diff","bulk2")[1]	-3.6
+supplement.tex	OBSERVER("diff","bulk2")[2]	+11.2
+supplement.tex	fnum(sum([r["exp"]=="f3" and r["mech"]=="q0" for r in table("runs.csv")]))	42
+supplement.tex	fnum(len([r for r in table("effects.csv") if r["family"]=="platform check" and r["lo"]]))	158
+supplement.tex	fnum(len([r for r in table("effects.csv") if r["family"]=="platform check" and r["lo"] and float(r["lo"])==float(r["hi"])]))	35
+supplement.tex	fnum(len([r for r in table("effects.csv") if r["family"]=="platform check" and r["lo"] and (float(r["lo"])>0 or float(r["hi"])<0)]))	5
+supplement.tex	OBSERVER("off","bw1")	429\,ms
+supplement.tex	OBSERVER("on","bw1")	429\,ms
+supplement.tex	OBSERVER("off","bulk2")	18.0\,s
+supplement.tex	OBSERVER("on","bulk2")	21.8\,s
+supplement.tex	PLATFORM("base")	16\,ms & 16\,ms & 16\,ms & 16\,ms
+supplement.tex	PLATFORM("bw1")	422\,ms & 442\,ms & 394\,ms & 395\,ms
+supplement.tex	PLATFORM("bw05")	12.5\,s & 12.2\,s & 12.0\,s & 11.9\,s
+supplement.tex	PLATFORM("bulk2")	17.2\,s & 15.6\,s & 22.7\,s & 17.7\,s
+supplement.tex	PLATFORM("bulk10")	796\,ms & 746\,ms & 814\,ms & 777\,ms
+supplement.tex	PLATFORM("d100")	113\,ms & 113\,ms & 113\,ms & 113\,ms
+supplement.tex	PLATFORM("l5")	35\,ms & 40\,ms & 40\,ms & 33\,ms
+supplement.tex	ALIEN("median")	13--19
+supplement.tex	ALIEN("share")	5
+supplement.tex	ALIEN("share",("f9",))	21
+supplement.tex	LINK(5,"rx",load=None)	65
+supplement.tex	LINK(95,"rx",load=None)	144
+supplement.tex	LINK(5,"tx",load=None)	72
+supplement.tex	LINK(95,"tx",load=None)	144
+supplement.tex	SIGNAL(PI,('f13',))	$-$38 to $-$34
+supplement.tex	SIGNAL('robot 0',('f15',))	$-$37
+supplement.tex	SIGNAL('robot 2',('f15',))	$-$43
+supplement.tex	SAYS("checks-before/marks.txt","x (\\d+)")	20
+supplement.tex	LEFTOUT()	8
+supplement.tex	CLOCK("computers")	1.9
+supplement.tex	CLOCK("computers",95)	2.4
+supplement.tex	CLOCK("computers",100)	9.7
+supplement.tex	CLOCK("robots")	4.5
+supplement.tex	CLOCK("robots",95)	6.2
+supplement.tex	CLOCK("robots",100)	23.3
+supplement.tex	ECHO-BEST-F13	2.3
+supplement.tex	ECHO-MED-F13	3.1
+supplement.tex	ECHO-BEST-F14	2.4
+supplement.tex	ECHO-MED-F14	3.4
+supplement.tex	ECHO("f15")	6.9\,ms & 8.2\,ms
+supplement.tex	ECHO-BEST-F16	2.5
+supplement.tex	ECHO-MED-F16	3.0
+supplement.tex	ECHO-BEST-F17	2.4
+supplement.tex	ECHO-MED-F17	3.1
+supplement.tex	ECHO-BEST-F18	2.4
+supplement.tex	ECHO-MED-F18	3.2
+supplement.tex	ECHO("f7")	7.8\,ms & 8.6\,ms
+supplement.tex	ECHO("f6","f8","f8b","f8c","f8d","f8e","f9","f10","f11","f12")	2.3--3.1\,ms & 2.7--3.9\,ms
+supplement.tex	OTHER("most")	1.1
+supplement.tex	OTHER("over")	19
+supplement.tex	OTHER("n")	17{,}899
+supplement.tex	fnum(js("checks-before/pings.json")["downloadMbps"])	24
+supplement.tex	PINGS("rttMedianMs")	19--20
+supplement.tex	PINGS("rttMedianMs","0x00")	168--175
+supplement.tex	PINGS("rttMedianMs",load="quiet")	3
+supplement.tex	PINGS("lostPct")	23--24
+supplement.tex	PINGS("lostPct","0x00")	53--54
+supplement.tex	LISTENING("quiet","q0")	17--18\,ms & 32--50\,ms & 1.00 & 91\,ms
+supplement.tex	LISTENING("quiet","q1")	17--72\,ms & 33--1,605\,ms & 1.00 & 1.8\,s
+supplement.tex	LISTENING("quiet","newest")	18--23\,ms & 50--151\,ms & 0.91--0.96 & 263\,ms
+supplement.tex	LISTENING("quiet","newest0")	18--30\,ms & 50--600\,ms & 0.94--0.96 & 1.2\,s
+supplement.tex	LISTENING("bulk","q0")	76--291\,ms & 151--2,666\,ms & 1.00 & 1.7\,s
+supplement.tex	LISTENING("bulk","q1")	0.18--10.1\,s & 1.4--17.8\,s & 0.90--1.00 & 5.5\,s
+supplement.tex	LISTENING("bulk","newest")	123--209\,ms & 385--2,222\,ms & 0.16--0.18 & 1.0\,s
+supplement.tex	LISTENING("bulk","newest0")	126--253\,ms & 367--2,323\,ms & 0.13--0.17 & 2.7\,s
+supplement.tex	COUNT("f13")	320
+supplement.tex	ASIDE("n")	25
+supplement.tex	ASIDE("ratio")	0.80--1.37
+supplement.tex	ASIDE("age")	11.8
+supplement.tex	ASIDE("cs6")	0.27
+supplement.tex	R("cs6*","bulk","robot 0")	0.20
+supplement.tex	DROPPED("n")	58{,}443
+supplement.tex	DROPPED("pct")	98
+supplement.tex	STOPSUM("sn",BOTH,PI,1000,("f13",))	7 of 60
+supplement.tex	STOPSUM("q0",BOTH,PI,1000,("f13",))	33 of 60
+supplement.tex	STOPSUM("sncs6*",BOTH,PI)	11 of 120
+supplement.tex	LONGEST("sncs6*",BOTH,PI)	5.9
+supplement.tex	STOPSUM("cs6*",BOTH,PI)	23 of 120
+supplement.tex	SECONDS("all")	117
+supplement.tex	SECONDS("same")	114
+supplement.tex	RESENT("runs")	21
+supplement.tex	RESENT("all")	40
+supplement.tex	LONGEST(("q1","expire"),"quiet",nd=1,exps=("f13",))	4.2
+supplement.tex	RESENT("median")	29
+supplement.tex	RESENT("range")	5--63
+supplement.tex	RESENT("median",False)	5
+supplement.tex	RESENT("range",False)	2--11
+supplement.tex	WHY("n","quiet",("newest-ef",),least=950,most=1050)	69
+supplement.tex	WHY("n","quiet",("newest-ef",))	108
+supplement.tex	R("newest-ef","quiet","robot 0",1,exps=("f17",))	3.9
+supplement.tex	R("newest-ef","quiet","robot 2",1,exps=("f17",))	2.3
+supplement.tex	R("newest","quiet","robot 0",1)	3.1
+supplement.tex	R("newest","quiet","robot 2",1)	3.4
+supplement.tex	WHY("n","quiet",("ef","ef-r2first","cs4","cs6"))	65
+supplement.tex	WHY("of","quiet",("ef","ef-r2first","cs4","cs6"))	63
+supplement.tex	HEAD("again",("ef","cs4","cs6"),"quiet",robots="robot 0",nd=1)	1.8--4.6
+supplement.tex	HEAD("again","ef-r2first","quiet",robots="robot 2",nd=1)	2.6
+supplement.tex	HEAD("again","q0","quiet",nd=2)	0.03--0.05
+supplement.tex	WHY("n",BOTH,least=1000)	297
+supplement.tex	WHY("n",BOTH,("q0",),1000)	123
+supplement.tex	WHY("of",BOTH,least=1000)	254
+supplement.tex	WHY("of",BOTH,("q0",),1000)	109
+supplement.tex	WHY("of",BOTH,("ef","cs6","sncs6"),1000)	145
+supplement.tex	TIMER("n")	207
+supplement.tex	TIMER("heard")	189
+supplement.tex	TIMER("back",nd=1)	0.9
+supplement.tex	WHY("of",BOTH,least=1000,why=("held on the way",))	29
+supplement.tex	HEAD("rtt","q0",BOTH)	409--456
+supplement.tex	HEAD("rtt",("ef","cs6","sncs6"),BOTH)	179--338
+supplement.tex	WHY("of",BOTH,least=1000,why=("not read",))	14
+supplement.tex	TCPK("rtt","robots")	476--529
+supplement.tex	TCPK("rtt","computers")	407--432
+supplement.tex	TCPK("again","robots")	10--12
+supplement.tex	TCPK("again","computers")	3
+supplement.tex	TCPK("seg","robots")	565--659
+supplement.tex	TCPK("seg","computers")	937--946
+supplement.tex	HEAD("full","q0",BOTH,nd=1)	1.0--1.6
+supplement.tex	TR("q0","bulk")	14.6--28.7
+supplement.tex	QUEUE("q0","rtt")	463
+supplement.tex	QUEUE("sfifo","rtt")	38
+supplement.tex	QUEUE("fq","rtt")	33
+supplement.tex	QUEUE("sfifo","kB")	9
+supplement.tex	QUEUE("fq","kB")	5
+supplement.tex	QUEUE(("sfifo","fq"),"drops")	11
+supplement.tex	RETX("q0","quiet",PI)	0.07--0.08
+supplement.tex	RETX(("ef","cs4","cs6"),"quiet",PI)	1.2--5.3
+supplement.tex	RETX(("ef~","cs6~"),"quiet",PI)	0.1--0.5
+supplement.tex	RETX("cs7~","quiet",PI)	0.7--1.2
+supplement.tex	RETX(("ef*","cs4","cs6*","cs7~"),"quiet","robot 0")	1.9--3.9
+supplement.tex	RETX("q0","quiet","robot 0")	0.2
+supplement.tex	RETX(("ef*","cs4","cs6*","cs7~"),"quiet","robot 2")	0.6--2.0
+supplement.tex	RETX("q0","quiet","robot 2")	0.2
+supplement.tex	LOST("sn","quiet",PI,2)	0.04--0.05
+supplement.tex	LOST("snef~","quiet",PI,2)	0.02--0.06
+supplement.tex	LOST("snef","quiet","opi14",1,exps=("f13",))	4.1
+supplement.tex	LOST("snef","quiet","opi20",1,exps=("f13",))	1.3
+supplement.tex	LOST("snef","quiet","opi21",1,exps=("f13",))	0.9
+supplement.tex	UPK("snef-quiet","opi14","f13")	43
+supplement.tex	UPK("snef-quiet","opi20","f13")	13
+supplement.tex	UPK("snef-quiet","opi21","f13")	8
+supplement.tex	LOST("snef","quiet","opi14",1,exps=("f17",))	4.9
+supplement.tex	LOST("snef","quiet","opi20",1,exps=("f17",))	7.3
+supplement.tex	LOST("snef","quiet","opi21",1,exps=("f17",))	3.7
+supplement.tex	UPK("snef-quiet","opi14","f17")	111
+supplement.tex	UPK("snef-quiet","opi20","f17")	85
+supplement.tex	UPK("snef-quiet","opi21","f17")	38
+supplement.tex	LOST("sn",BOTH,PI,1)	0.6--2.6
+supplement.tex	SNROW("sn")	272
+supplement.tex	LOST("sncs6*",BOTH,PI,1)	0.1--1.4
+supplement.tex	fnum(len([r for r in lines("f17/results.jsonl") if r.get("error")]))	28
+supplement.tex	APART("n")	ten
+supplement.tex	APART("h")	1.6--7.7
+supplement.tex	APART("ratio")	0.08--0.24
+supplement.tex	R(("ef*","cs6*"),BOTH,ROB)	0.09--0.27
+supplement.tex	APART("stars")	four
+supplement.tex	LINK(50,"tx","f18")	72
+supplement.tex	LINK(50,"tx","f13")	144
+supplement.tex	A("q0","quiet",ALL,0,("f18",))	21--35
+supplement.tex	A("q0","quiet",ALL,0,("f13",))	17--18
+supplement.tex	COUNT("f14")	60
+supplement.tex	SAYS("f8c/idle_pings.txt","n=(\\d+)/")	100
+supplement.tex	IDLE(PI)	4.5--6.8
+supplement.tex	IDLE(("robot 0","robot 2"))	5.7--8.1
+supplement.tex	ASLEEP()	0.6
+supplement.tex	SNIFF("opi14")	$-$68
+supplement.tex	SNIFF("opi14","f16")	$-$48
+supplement.tex	SNIFF("laptop","f16")	$-$38
+supplement.tex	SNIFF("ap","f16")	$-$59
+supplement.tex	ENDED("ef-quiet","f16",1)	99.7
+supplement.tex	SIGNAL("opi14",("f16",))	$-$39
+supplement.tex	R("ef","quiet","opi14",2,("f16",))	5.98
+supplement.tex	R("ef","quiet","opi14",2,("f17",))	6.67
+supplement.tex	UPK("ef-quiet","opi14","f16")	58
+supplement.tex	UPK("ef-quiet","opi14")	72
+supplement.tex	ANS("hidden exchange","f16",devs="opi14",nd=1)	0.7
+supplement.tex	ANS("hidden exchange","f16",devs=("opi20","opi21"),nd=1)	0.5
+supplement.tex	ANS("hidden first try, to it","f16",devs="opi14",state=None)	17
+supplement.tex	ANS("hidden first try, to it",devs="opi14",state=None)	9
+supplement.tex	ANS("hidden try to a robot","f16",devs="opi14")	4
+supplement.tex	ANS("hidden try to a robot",devs="opi14")	2
+supplement.tex	ANS("late","f16",devs="opi14")	27
+supplement.tex	ANS("late",devs="opi14")	17
+supplement.tex	ANS("idle","f16",devs="opi14")	66
+supplement.tex	ANS("idle",devs="opi14")	41
+supplement.tex	WHOSE("with","opi14","f16")	309
+supplement.tex	WHOSE("after","opi14","f16")	240
+supplement.tex	WHOSE("with","opi14")	269
+supplement.tex	WHOSE("after","opi14")	270
+supplement.tex	WHOSE("with","opi21","f16")	3
+supplement.tex	WHOSE("after","opi21","f16")	88
+supplement.tex	WHOSE("with","opi20","f10")	26
+supplement.tex	WHOSE("after","opi20","f10")	183
+supplement.tex	SIGNAL("opi20",("f16",))	$-$43
+supplement.tex	SIGNAL("opi21",("f16",))	$-$40
+supplement.tex	ASTRAY("n")	16
+supplement.tex	ASTRAY("of")	744
+supplement.tex	ASTRAY("missed")	18--3{,}075
+supplement.tex	ASTRAY("all")	19{,}091
+supplement.tex	STRAY("lost")	15
+supplement.tex	ASTRAY("n")	16
+supplement.tex	R(("ef*","cs6*"),"bulk",ROB,exps=KEPT)	0.10--0.19
+supplement.tex	R(("ef*","cs6*"),"pibulk",ROB,exps=KEPT)	0.10--0.21
+supplement.tex	R(("ef*","cs6*"),"bulk",ROB)	0.10--0.20
+supplement.tex	R(("ef*","cs6*"),"pibulk",ROB)	0.09--0.27
+supplement.tex	LONGEST(("q0","ef*","cs6*"),BOTH,ROB,exps=KEPT)	16.4
+supplement.tex	LONGEST(("q0","ef*","cs6*"),BOTH,ROB)	37.5
+supplement.tex	STOPSUM("q0",BOTH,ROB,1000,KEPT)	74 of 77
+supplement.tex	STOPSUM(("ef*","cs6*"),BOTH,ROB,1000,KEPT)	67 of 155
+supplement.tex	JOINED("quick")	8
+supplement.tex	JOINED("last")	9--53
+supplement.tex	ASKEVERY("ef~",PI)	3.0
+supplement.tex	ASKED(("ef~","cs4","cs6~"),ROB,"s")	50--55
+supplement.tex	ASKED(("cs4","cs6~"),ROB,"s",exp="f17")	47--57
+supplement.tex	ASKED(("ef~","cs4"),ROB,"s",exp="f18")	42--46
+supplement.tex	ASKAIR(("ef~","cs4","cs6~"))	8--10
+supplement.tex	WORD(GAVEUP("n"))	four
+supplement.tex	WORD(GAVEUP("in"))	three
+supplement.tex	GAVEUP("over")	9--24
+supplement.tex	GAVEUP("rows")	57--60
+supplement.tex	GAVEUP("kept")	55
+supplement.tex	GAVEUP("sn")	9
+supplement.tex	GAVEUP("tcp")	23
+supplement.tex	GAVEUP("asked")	58--198
+supplement.tex	GAVEUP("mean:0",nd=1)	4.7--5.5
+supplement.tex	GAVEUP("mean:1")	284--500
+supplement.tex	GAVEUP("bars:1")	17--23
+supplement.tex	GAVEUP("mean:2")	31--95
+supplement.tex	GAVEUP("bars:2")	3--7
+supplement.tex	GAVEUP("mean:3")	14--20
+supplement.tex	GAVEUP("bars:3")	1--2
+supplement.tex	GAVEUP("answered:1")	3--54
+supplement.tex	GAVEUP("answered:2")	62--89
+supplement.tex	GAVEUP("answered:3")	96--98
+supplement.tex	ORDER("opi14")	109--449
+supplement.tex	ORDER("opi20")	78--408
+supplement.tex	ORDER("opi21")	36--274
+supplement.tex	GAVEUP("p99:3")	358
+supplement.tex	GAVEUP("window:3")	356
+supplement.tex	GAVEUP("p99:2")	542
+supplement.tex	GAVEUP("window:2")	533
+supplement.tex	GAVEUP("last")	64--127
+supplement.tex	GAVEUP("sent")	787--807
+supplement.tex	SAYS("driver-fault/gaveup.md","quiet-r1 \\| ([\\d.]+) \\| 59",0,0)	18
+supplement.tex	SAYS("driver-fault/gaveup.md","quiet-r1 \\| (\\d+) \\| 10")	60
+supplement.tex	SAYS("driver-fault/gaveup.md","\\| 3\\.0 \\| (\\d+) \\|")	28
+supplement.tex	fnum(60-float(SAYS("driver-fault/gaveup.md","quiet-r1 \\| ([\\d.]+) \\| 59")))	42
+supplement.tex	WORD(fnum(float(SAYS("driver-fault/opi14.txt","11:(\\d+):\\d+\\+0530 kernel: .*buf_list_alloc"))-float(SAYS("driver-fault/opi14.txt","11:(\\d+):\\d+\\+0530 kernel: Unable"))))	seven
+supplement.tex	fnum(float(SAYS("driver-fault/opi14.txt","11:37:23 .* tx (\\d+)"))-float(SAYS("driver-fault/opi14.txt","11:30:18 .* tx (\\d+)")))	793
+supplement.tex	fnum(float(SAYS("driver-fault/opi14.txt","11:37:28 .* tx (\\d+)"))-float(SAYS("driver-fault/opi14.txt","11:30:13 .* tx (\\d+)")))	805
+supplement.tex	COUNT("f6","f7","f8","f8b","f8c","f8d","f8e","f9","f10","f11","f12")	430
+supplement.tex	COUNT("f13","f14","f15","f16","f17","f18")	632
+supplement.tex	OLDER("q0-nagle","f11")	6--19
+supplement.tex	T("q0","bulk",0)	25
+supplement.tex	T("q0","bulk",0,("f6","f8"))	31
+supplement.tex	R("snef","quiet","computers",1)	5.4
+supplement.tex	R("snef","quiet","computers",1,exps=("f9",))	1.8
+supplement.tex	R(("ef*","cs4","cs6*"),"quiet",("robots",),2)	1.28--1.77
+supplement.tex	rng([float(R("ef","quiet",("robots",),2,(x,))) for x in ("f6","f8","f8c","f8d","f9","f10","f11","f12")]+[float(R(c,"quiet",("robots",),2,("f8d",))) for c in ("cs4","cs6")],2)	0.96--1.13
+supplement.tex	rng([float(R("ef*","quiet","robot 0",2,(x,))) for x in ("f13","f14","f16","f17","f18")],2)	1.92--2.14
+supplement.tex	R("ef","quiet","robot 0",2,("f8c",))	0.95
+supplement.tex	R("ef","quiet","robot 0",2,("f6",))	1.06
+supplement.tex	R("ef-nagle*","quiet","robot 0",2,("f13",),against="q0-nagle")	1.03
+supplement.tex	CI("ef-nagle*","quiet","robot 0",2,("f13",),"ageMean","q0-nagle")	0.95--1.12
+supplement.tex	R("ef","quiet","robot 0",2,("f11",))	1.15
+supplement.tex	CI("ef","quiet","robot 0",2,("f11",))	0.95--1.40
+supplement.tex	R("ef","quiet","robot 0",2,("f12",))	1.30
+supplement.tex	CI("ef","quiet","robot 0",2,("f12",))	0.61--2.74
+supplement.tex	COUNT("f6")	60
+supplement.tex	COUNT("f7")	20
+supplement.tex	COUNT("f8")	45
+supplement.tex	COUNT("f8b")	20
+supplement.tex	COUNT("f8c")	20
+supplement.tex	COUNT("f8d")	25
+supplement.tex	COUNT("f8e")	30
+supplement.tex	COUNT("f9")	70
+supplement.tex	COUNT("f10")	20
+supplement.tex	COUNT("f11")	100
+supplement.tex	COUNT("f12")	20
+supplement.tex	R("q0-nagle","bulk",ALL,2,("f11",))	0.86--1.17
+supplement.tex	SPREAD("f6","ef","bulk","robot 0","maxGapMs",1,1000).split("--")[1]	6.9
+supplement.tex	LEVELS("q0")	32.3 (17--84) & 22.8 (18--28) & 17.6 (17--19) & 17.8 (17--19) & 19.2 (17--21)
+supplement.tex	LEVELS("q0-nagle")	31.5 (28--36) & 55.5 (28--103) & 27.8 (28--28) & 33.2 (33--34) & 38.5 (38--39)
+supplement.tex	LEVELS("ef")	34.4 (24--43) & 22.9 (18--28) & 62.6 (51--82) & 51.2 (38--61) & 32.6 (28--40)
+supplement.tex	LEVELS("ef-nagle")	44.4 (28--103) & 392 (26--1,844) & 42.3 (37--49) & 49.9 (45--52) & 50.1 (47--55)
+supplement.tex	LEVELS("q0",m="ageP99")	434 & 150 & 41 & 46 & 83
+supplement.tex	LEVELS("q0-nagle",m="ageP99")	154 & 757 & 56 & 55 & 68
+supplement.tex	LEVELS("ef",m="ageP99")	330 & 153 & 321 & 304 & 223
+supplement.tex	LEVELS("ef-nagle",m="ageP99")	620 & 2,793 & 218 & 236 & 218
+supplement.tex	VERSUS("ef")	1.30 (0.61--2.74) & 1.01 (0.77--1.33) & 3.50 (2.81--4.37)* & 2.84 (2.37--3.42)* & 1.68 (1.43--1.99)*
+supplement.tex	VERSUS("ef-nagle","q0-nagle")	1.21 (0.56--2.64) & 1.37 (0.10--19.5) & 1.51 (1.30--1.76)* & 1.50 (1.38--1.62)* & 1.30 (1.17--1.45)*
+supplement.tex	VERSUS("ef","ef-nagle")	0.89 (0.35--2.26) & 0.35 (0.03--3.75) & 1.46 (1.26--1.70)* & 1.02 (0.80--1.30) & 0.65 (0.51--0.81)*
+supplement.tex	ONAIR("q0")	13 (4--19) & 23 (6--36) & 4 (1--6) & 5 (2--6) & 10 (1--20) & 59.9 & 3
+supplement.tex	ONAIR("q0-nagle")	10 (5--16) & 10 (3--18) & 4 (1--12) & 2 (1--4) & 5 (1--10) & 36.1 & 1
+supplement.tex	ONAIR("ef")	58 (39--69) & 24 (11--39) & 246 (200--303) & 187 (135--251) & 96 (64--136) & 61.9 & 7,520
+supplement.tex	ONAIR("ef-nagle")	6 (1--18) & 3 (1--6) & 104 (67--153) & 108 (76--130) & 76 (53--92) & 39.0 & 5,227
+supplement.tex	ONAIR("ef",against="ef-nagle")	19.4 (4.6--82.7)* & 8.8 (2.2--34.4)* & 2.43 (1.89--3.12)* & 1.71 (1.31--2.24)* & 1.23 (0.75--2.01) & 1.59 (1.52--1.67)* & 1.44 (1.25--1.67)*
+supplement.tex	POSITIONS("f6","q0")	23.6 & 24.5 & 25.3 & 26.2 & 28.1 & 30.0 & 31.9 & 33.8 & 35.7 & 37.6
+supplement.tex	POSITIONS("f11","q0-nagle")	25.2 & 25.8 & 25.7 & 26.7 & 28.6 & 30.5 & 32.5 & 34.4 & 36.3 & 38.3
+supplement.tex	POSITIONS("f11","q0")	18.7 & 19.1 & 17.9 & 17.9 & 18.0 & 18.1 & 18.1 & 18.1 & 18.2 & 18.2
+supplement.tex	POSITIONS("f11","q1")	35.9 & 39.1 & 16.7 & 16.7 & 16.7 & 16.8 & 16.8 & 16.8 & 16.9 & 16.9
+supplement.tex	POSITIONS("nagle-local","q0")	22.9 & 24.0 & 25.1 & 26.0 & 27.2 & 29.1 & 31.3 & 33.3 & 35.5 & 37.4
+supplement.tex	POSITIONS("nagle-local","q0nd")	16.7 & 16.7 & 16.7 & 16.7 & 16.7 & 16.7 & 16.7 & 16.7 & 16.7 & 16.7
+supplement.tex	POSITIONS("nagle-local","q1")	16.7 & 16.7 & 16.7 & 16.7 & 16.7 & 16.7 & 16.7 & 16.7 & 16.7 & 16.7
+supplement.tex	POSITIONS("nagle-local","q0").split(" & ")[0]	22.9
+supplement.tex	POSITIONS("nagle-local","q0").split(" & ")[9]	37.4
+supplement.tex	fnum(min([x[0] for x in position("nagle-local","q0","latP50")]),1)	5.1
+supplement.tex	fnum(max([x[9] for x in position("nagle-local","q0","latP50")]),1)	21.7
+supplement.tex	rng([v for c in ("q0nd","q1") for x in position("nagle-local",c) for v in x],1)	16.7
+supplement.tex	rng([v for c in ("q0nd","q1") for x in position("nagle-local",c,"latP50") for v in x],1)	2.7--5.1
+supplement.tex	"0.2" if max([max(p)-min(p) for c in ("q0","q0nd","q1") for p in zip(*position("nagle-local",c))])<0.2 else "more"	0.2
+supplement.tex	SAYS("nagle-local/capture.md","(\\d+) data segments,",0)	751
+supplement.tex	SAYS("nagle-local/capture.md","median 91 B, max (\\d+)",0,0)	1,448
+supplement.tex	SAYS("nagle-local/capture.md","last data segment: 1, after ([\\d.]+)",0,0)	43
+supplement.tex	SAYS("nagle-local/capture.md","(\\d+) data segments,",1,0)	6,001
+supplement.tex	SAYS("nagle-local/capture.md","p50 ([\\d.]+)",1)	0.14
+supplement.tex	rng([x[1] for c in ("f7-q0","f7-q0nd") for x in position("nagle-local",c,"latP50")],1)	2.6--3.2
+supplement.tex	rng([x[0] for c in ("f7-q0","f7-q0nd") for x in position("nagle-local",c,"latP50")],1)	2.4--2.9
+supplement.tex	fnum(100*ACT("over100","bulk","q0",("0","2")),1)	99.9
+supplement.tex	fnum(100-100*ACT("used","bulk","q0",("0","2")))	16
+supplement.tex	fnum(100*ACT("over100","bulk","ef",("0","2")))	41
+supplement.tex	fnum(100-100*ACT("used","bulk","ef",("0","2")))	1
+supplement.tex	ACTDIFF("bulk","0")[1]	0.002
+supplement.tex	fnum(ACT("loopMaxGapMs","bulk","q0","0")/1000,1)	1.7
+supplement.tex	fnum(ACT("loopMaxGapMs","bulk","q0","2")/1000,1)	1.3
+supplement.tex	max(SAYS("f15/report.md","mean -([\\d.]+) ms over 20 runs",0),SAYS("f15/report.md","mean -([\\d.]+) ms over 20 runs",1))	1.3
+supplement.tex	fnum(min([min([ACT("firstUseMin",l,c,r) for r in ("0","2")]) for l in ("quiet","bulk") for c in ("q0","ef")]),1)	4.8
+supplement.tex	rng([r["bulkMbps"] for r in lines("f15/serial.jsonl") if r["load"]=="bulk"],1)	24.2--25.4
+supplement.tex	fnum(F7("bulk","q0","0"))	317
+supplement.tex	fnum(F7("bulk","q0","2"))	285
+supplement.tex	fnum(F7("bulk","ef","0"))	128
+supplement.tex	fnum(F7("bulk","ef","2"))	100
+supplement.tex	fnum(F7("quiet","q0","0"))	65
+supplement.tex	fnum(F7("quiet","ef","0"))	64
+supplement.tex	fnum(F7("quiet","q0","2"))	90
+supplement.tex	fnum(F7("quiet","ef","2"))	90
+supplement.tex	STALLED("s")	1.8--2.7
+supplement.tex	WORD(STALLED("runs"))	three
+supplement.tex	WORD(STALLED("ef"))	two
+supplement.tex	STALLED("runs")	3
+supplement.tex	STALLED("runs","f15","bulk",100)	4
+supplement.tex	FRAMES	144
+supplement.tex	HOURS	19
+supplement.tex	DROPS	207{,}618
+supplement.tex	UNDECODED-PCT	8
+supplement.tex	OVERALL("driftPpm")	73--93
+supplement.tex	OVERALL("frameWaitMs",1).replace("--"," to ")	$-$0.1 to 2.8
+supplement.tex	OVERALL("firstUplinkMs n")	100
+supplement.tex	OVERALL("firstUplinkMs",1)	0.2--3.8
+supplement.tex	RTS-DUR	2{,}978
+supplement.tex	RTS-DUR-P	2{,}954--2{,}979
+supplement.tex	RTS-DUR-Q0	184
+supplement.tex	RTS-DUR-Q0-P	159--249
+supplement.tex	BA-DUR	2{,}772
+supplement.tex	BA-DUR-P	2{,}620--2{,}807
+supplement.tex	RESERVED("cs6-quiet","f13")	1{,}474
+supplement.tex	CFE-RSSI	$-$38
+supplement.tex	RTS-RSSI	$-$38
+supplement.tex	AP-RSSI	$-$58
+supplement.tex	ATAP("runs")	20
+supplement.tex	ATAP("n")	416
+supplement.tex	ATAP("ms")	196
+supplement.tex	ATAP("share",nd=2)	0.48
+supplement.tex	ATAP("rtt")	409
+supplement.tex	SHARE(("hidden exchange","hidden first try","hidden try to a robot"),nd=0)	26
+supplement.tex	CHAINS(("hidden exchange","hidden first try","hidden try to a robot"),nd=0)	73
+supplement.tex	NAVSET("all")	81
+supplement.tex	NAVSET("n")	5{,}223
+supplement.tex	NAVSET("bar")	68
+supplement.tex	NAVSET("own",nd=1)	99.7
+supplement.tex	NAVSET("rest")	40
+supplement.tex	N-MISSED	13{,}656
+supplement.tex	NEXT-ANSWER	161
+supplement.tex	BAR-BEFORE	0.6
+supplement.tex	ANS-ROBOTS	98
+supplement.tex	NAV-IDLE-1	98.3\% (5{,}768)
+supplement.tex	NAV-IDLE-2	98.3\% (4{,}514)
+supplement.tex	NAV-FREED-1	71.0\% (47{,}078)
+supplement.tex	NAV-FREED-2	4.4\% (87{,}286)
+supplement.tex	NAV-BUSY-1	81.0\% (5{,}223)
+supplement.tex	NAV-BUSY-2	5.2\% (2{,}915)
+supplement.tex	LEFTAT(("ef-quiet","cs4-quiet"))	2.4
+supplement.tex	TRIES("to_last",("ef-quiet","cs4-quiet"))	1.2
+supplement.tex	GIVENUP(("ef-quiet","cs4-quiet"))	80--83
+supplement.tex	LEFTAT("cs6-quiet",99)	1.1
+supplement.tex	TRIES("to_last","cs6-quiet")	0.9
+supplement.tex	GIVENUP("cs6-quiet",0,700)	2
+supplement.tex	GIVENUP("cs6-quiet",900,1000)	54
+supplement.tex	GIVENUP("cs6-quiet",1000)	85
+supplement.tex	TRIES("last_left","cs6-quiet",nd=2)	0.14
+supplement.tex	R("cs6","quiet",PI,against="cs4")	0.39--0.53
+supplement.tex	LINK(50,"tx","f18")	72
+supplement.tex	LINK(50,"tx","f13")	144
+supplement.tex	REST("cs6-quiet","f18")	1{,}161
+supplement.tex	REST("cs6-quiet","f13")	1{,}257
+supplement.tex	BARS("cs6",exps=("f13",))	189
+supplement.tex	BARS("cs6",exps=("f18",))	74
+supplement.tex	RATE("median")	375
+supplement.tex	RATE("runs")	50
+supplement.tex	RATE("median","slow")	272
+supplement.tex	RATE("runs","slow")	18
+supplement.tex	RATE("median","fast","voice")	178
+supplement.tex	RATE("runs","fast","voice")	11
+supplement.tex	RATE("median","slow","voice")	66
+supplement.tex	RATE("runs","slow","voice")	7
+supplement.tex	SLOWRUNS("f14")	48 of 60
+supplement.tex	SLOWRUNS("f17")	5 of 62
+supplement.tex	N-BARS	10{,}887
+supplement.tex	N-RTS	8
+supplement.tex	BAR-RTS-ANS	0.1
+supplement.tex	UP-EF	57.6
+supplement.tex	UP-SNEF	75.0
+supplement.tex	UP-EF-MIN	376
+supplement.tex	UP-SNEF-MIN	508
+supplement.tex	UP-LOAD	2.3
+supplement.tex	UP-BE	0.0--1.6
+supplement.tex	LATE-AT	97
+supplement.tex	LATE-AT-SN	99
+supplement.tex	FOLLOWED-1	100
+supplement.tex	FOLLOWED-2	98
+supplement.tex	FOLLOWED-3	97
+supplement.tex	LATE-AT-SN	99
+supplement.tex	FIT-SN-32	51
+supplement.tex	FIT-SN-128	59
+supplement.tex	FIT-104	97--99
+supplement.tex	FIT-100	83--95
+supplement.tex	FIT-108	47--66
+supplement.tex	BASEEN(("ef","cs4","ef-r2first"),("f16","f17"))	98--99
+supplement.tex	REPLAYR(("ef","cs4","ef-r2first"),"quiet",("f16","f17"))	97--98
+supplement.tex	BASEEN(("ef","efpsoff","cs4","cs6"),("f14","f18"))	90--92
+supplement.tex	REPLAYR(("ef","efpsoff","cs4","cs6"),"quiet",("f14","f18"))	82--87
+supplement.tex	REPLAYR("newest-ef","quiet","f17")	76
+supplement.tex	UNEXPL("timer","newest-ef-quiet")	93
+supplement.tex	SN-WINDOW	64
+supplement.tex	REPLAYR(("ef","cs6"),BOTH)	9--22
+supplement.tex	REPLAYR("sncs6",BOTH)	24--61
+supplement.tex	MQTT-PAUSES	102
+supplement.tex	RESERVED("ef~-quiet","f13")	2{,}978
+supplement.tex	ENDED("ef~-quiet","f13")	99.7
+supplement.tex	RESERVED("ef-quiet","f13")	2{,}978
+supplement.tex	ENDED("ef-quiet","f13")	98.7
+supplement.tex	PM("acksToAp","ef~-quiet","f13")	41{,}299
+supplement.tex	PM("acksToAp","ef-quiet","f13")	117
+supplement.tex	PM("apRtsToPis","ef~-quiet","f13",1)	1.7
+supplement.tex	PM("apRtsToPis","ef-quiet","f13")	14{,}453
+supplement.tex	RF("per","robot 0",("ef-quiet","efwired-quiet","efpsoff-quiet"),("f13","f14","f16","f17"),0)	20--56
+supplement.tex	RF("per","robot 0",("q0-quiet","q0wired-quiet","psoff-quiet"),("f13","f14","f16","f17"),0)	1--33
+supplement.tex	RF("per","robot 2",("ef-quiet","efwired-quiet","efpsoff-quiet"),("f13","f14","f16","f17"),0)	2--10
+supplement.tex	RF("per","robot 2",("q0-quiet","q0wired-quiet","psoff-quiet"),("f13","f14","f16","f17"),0)	0--6
+supplement.tex	RF("per","robot 2","ef-r2first-quiet","f17",0)	28
+supplement.tex	RF("per","robot 0","ef-r2first-quiet","f17",0)	7
+supplement.tex	RF("for","robot 0",("q0-quiet","q0wired-quiet","psoff-quiet"),("f13","f14","f16","f17"))	3.4--5.4
+supplement.tex	RF("for","robot 0",("ef-quiet","efwired-quiet","efpsoff-quiet"),("f13","f14"))	1.1--1.6
+supplement.tex	RF("for","robot 0","ef-quiet",("f16","f17"))	0.1--0.3
+supplement.tex	RF("seen","robot 0",("ef-quiet","efwired-quiet","efpsoff-quiet"),("f13","f14","f16","f17"))	0.2--0.6
+supplement.tex	RF("cts","robot 0",("ef-quiet","efwired-quiet","efpsoff-quiet"),("f13","f14","f16","f17"),0)	83--99
+supplement.tex	ROBOT("after","robot 0","ef-quiet",("f13","f14","f16","f17"))	79
+supplement.tex	ROBOT("chance","robot 0","ef-quiet",("f13","f14","f16","f17"))	4
+supplement.tex	RF("per","robot 0","efwired-quiet","f14",0)	56
+supplement.tex	RF("weak","robot 0",("ef-quiet","efwired-quiet","efpsoff-quiet"),"f14",0)	76--105
+supplement.tex	RF("strong","robot 0",("ef-quiet","efwired-quiet","efpsoff-quiet"),"f14",0)	20--31
+supplement.tex	RF("weak","robot 0",("q0-quiet","q0wired-quiet","psoff-quiet"),"f14",0)	20--51
+supplement.tex	RF("strong","robot 0",("q0-quiet","q0wired-quiet","psoff-quiet"),"f14",0)	3--7
+supplement.tex	PUTBACK("times")	47
+supplement.tex	PUTBACK("runs")	19
+supplement.tex	RESERVED("ef-quiet","f14")	2{,}978
+supplement.tex	ENDED("ef-quiet","f14")	99.5
+supplement.tex	UPK("efwired-quiet","computers","f14",1)	0.9
+supplement.tex	UPK("ef-quiet","computers","f14")	42
+supplement.tex	UPK(("q0-quiet","psoff-quiet","q0wired-quiet"),"computers","f14",1)	0.3--0.6
+supplement.tex	LATE("efwired","quiet",1,("f14",))	0.4
+supplement.tex	LATE("ef","quiet",0,("f14",))	37
+supplement.tex	UPK("efpsoff-quiet","computers","f14")	41
+supplement.tex	LATE("efpsoff","quiet",0,("f14",))	36
+tables/age.tex	WITHIN()	12
+tables/age.tex	WITHIN((("q1","bw05"),("q0","bw05")),(("prio","bw05"),("q0","bw05")),(("prio","bw1"),("q0","bw1")),(("sn","d100"),("q0","d100")))	3
+tables/age.tex	AGES("base")	\textbf{16} & \textbf{16} & \textbf{16} & \textbf{16} & -- & -- & \textbf{16} & \textbf{16} & \textbf{16} & -- & --
+tables/age.tex	AGES("bw1")	439 & 653 & \textbf{26} & 485 & 57 & 430 & \textbf{26} & \textbf{26} & \textbf{16} & \textbf{16} & \textbf{16}
+tables/age.tex	AGES("bw05")	12.3\,s & 12.1\,s & 50 & 1.1\,s & 8.7\,s & 12.2\,s & 50 & 51 & 2.0\,s & 162 & 2.0\,s
+tables/age.tex	AGES("bulk2")	16.8\,s & 19.7\,s & 8.8\,s & 7.4\,s & \textbf{19} & \textbf{19} & \textbf{16} & \textbf{16} & 1.7\,s & \textbf{17} & \textbf{17}
+tables/age.tex	AGES("bulk10")	783 & 11.0\,s & 1.6\,s & 976 & \textbf{16} & \textbf{16} & \textbf{16} & \textbf{16} & 643 & \textbf{16} & \textbf{16}
+tables/age.tex	AGES("d100")	113 & 113 & 209 & 113 & -- & -- & 209 & 209 & 113 & -- & --
+tables/age.tex	AGES("l5")	\textbf{38} & \textbf{25} & 115 & \textbf{25} & -- & -- & 114 & 116 & \textbf{17} & -- & --
+tables/summary.tex	E("aoi_mean",("newest","newest-fqcodel","newest-prio"),("bw1","bw05"))	26--51
+tables/summary.tex	E("aoi_mean","sn","bw1")	16
+tables/summary.tex	fnum(ev("aoi_mean","prio","bw1")/1000,1)+"--"+fnum(ev("aoi_mean","prio","bw05")/1000)	0.4--12
+tables/summary.tex	E("aoi_mean","fqcodel","bw05",nd=1,per=1000)	8.7
+tables/summary.tex	E("q_qdisc_mean","q0",("bulk2","bulk10"),nd=1,per=1e6)	0.8--1.3
+tables/summary.tex	E("aoi_mean",("fqcodel","prio","newest-fqcodel","newest-prio","sn-fqcodel","sn-prio"),("bulk2","bulk10"))	16--19
+tables/summary.tex	E("aoi_mean","sn","bulk10",nd=1,per=1000)	0.6
+tables/summary.tex	E("aoi_mean","q1","bulk2",per=1000)	20
+tables/summary.tex	RUNS("bulk_mbps","q0","bulk2",(("walk","flock"),),nd=1)	1.5
+tables/summary.tex	RUNS("bulk_mbps",("fqcodel","prio","newest-fqcodel","newest-prio"),"bulk2",(("walk","flock"),),nd=2)	0.91--0.97
+tables/summary.tex	RUNS("bulk_mbps",("sn-fqcodel","sn-prio"),"bulk2",(("walk","flock"),),nd=2)	1.29--1.31
+tables/summary.tex	E("aoi_mean","sn","l5")	17
+tables/summary.tex	E("delivery","sn","l5",per=0.01)	95
+tables/summary.tex	E("aoi_mean",("q1","expire"),"l5")	25
+tables/summary.tex	E("aoi_mean","q0","l5")	38
+tables/summary.tex	E("aoi_mean","q0","d100")	113
+tables/summary.tex	E("aoi_mean","newest","l5")	115
+tables/summary.tex	E("aoi_mean","newest","d100")	209
+tables/summary.tex	A(("ef*","cs6*"),"bulk",PI)	34--63
+tables/summary.tex	A("q0","bulk",PI)	273--335
+tables/summary.tex	Amed(("ef*","cs6*"),"bulk",ROB)	37--104
+tables/summary.tex	Amed("q0","bulk",ROB)	712--819
+tables/summary.tex	A(("fq","sfifo"),"bulk",ALL)	25--48
+tables/summary.tex	As("q1","bulk",ALL,0)	9--13
+tables/summary.tex	As(("newest","expire"),"bulk",ALL,1)	0.4--0.9
+tables/summary.tex	A("newest-ef*","bulk",PI)	143--153
+tables/summary.tex	A("sn","bulk",PI)	235--250
+tables/summary.tex	COSTP(("ef*","cs6*"),"bulk")	13--19
+tables/summary.tex	COSTP(("fq","sfifo"),"bulk")	54
+tables/summary.tex	A(("ef*","cs6*"),"pibulk",PI)	45--57
+tables/summary.tex	A("q0","pibulk",PI)	319--688
+tables/summary.tex	Amed(("ef*","cs6*"),"pibulk",ROB)	55--224
+tables/summary.tex	Amed("q0","pibulk",ROB)	911--1{,}127
+tables/summary.tex	A("sn","pibulk",PI)	260--263
+tables/summary.tex	COSTP(("ef*","cs6*"),"pibulk")	12--15
+tables/summary.tex	A("q0","quiet",ALL,0,("f13",))	17--18
+tables/summary.tex	R(("ef","cs4","cs6"),"quiet",PI,1)	1.1--5.9
+tables/summary.tex	R(("ef","ef~","cs4","cs6","cs6~","cs7~"),"quiet","robot 0",1)	1.5--3.1
+tables/summary.tex	STOPSUM("newest","quiet",ROB,1000,("f13",)).split(" ")[0]	11
+tables/summary.tex	STOPSUM("q1","quiet",ROB,1000,("f13",)).split(" ")[0]	6
+tables/summary.tex	STOPSUM("expire","quiet",ROB,1000,("f13",))	3 of 20

@@ -36,14 +36,30 @@ LAYOUTS = {
     (ord("A"), 13): np.dtype([("t", "<u4"), ("fc0", "u1"), ("a1", "u1"), ("phy", "u1"), ("rate", "u1"),
                               ("rssi", "i1"), ("cb", "<u4")]),
 }
-FILL = {ord("R"): dict(fc0=0xB4, len=20), ord("A"): dict(a2=0xFD, len=14)}  # what the compact records leave out
+# From the F13 capture on the frames come in packs ('P'; main.cpp gives the format): a record's code -> its
+# fields, after its rx time's offset from the pack's base (M, a frame seen but not decoded, has none)
+_RTS, _CTS, _SIG = [("a1", "u1"), ("a2", "u1"), ("dur", "<u2")], [("fc0", "u1"), ("a1", "u1"), ("dur", "<u2")], \
+    [("rate", "u1"), ("rssi", "i1")]
+PACKED = {ord(k): np.dtype(v) for k, v in {
+    "R": _RTS + _SIG, "r": _RTS + [("phy", "u1")] + _SIG + [("cb", "<u4")],
+    "A": _CTS + _SIG, "a": _CTS + [("phy", "u1")] + _SIG + [("cb", "<u4")],
+    "B": _RTS + [("seq", "<u2"), ("qos", "<u2")] + _SIG + [("extra", "<u8")],
+    "F": BASE[1:], "f": BASE[1:] + [("cb", "<u4")],
+    "G": BASE[1:] + [("extra", "<u8")], "g": BASE[1:] + [("cb", "<u4"), ("extra", "<u8")],
+    "M": [("cb", "<u4"), ("len", "<u2"), ("phy", "u1"), ("rate", "u1"), ("rssi", "i1")]}.items()}
+# What the compact records leave out. An undecoded frame has no frame control: UNDECODED stands in for
+# it (type 3, subtype 15, which no frame here has)
+UNDECODED = 0xFF
+FILL = {ord("R"): dict(fc0=0xB4, len=20), ord("A"): dict(a2=0xFD, len=14), ord("B"): dict(fc0=0x94, len=32),
+        ord("M"): dict(fc0=UNDECODED, a1=0xFD, a2=0xFD)}
+FILL.update({ord("r"): FILL[ord("R")], ord("a"): FILL[ord("A")]})
 CLOCK = np.dtype([("now", "<i8"), ("ts", "<u4"), ("cb", "<i8")])  # T, every second: esp_timer; the last frame's rx and callback times
 STATS = np.dtype([("seen", "<u4"), ("kept", "<u4"), ("dropped", "<u4"), ("free", "<u4")])  # S, every second
 SUBTYPES = {(0, 0): "assoc req", (0, 1): "assoc resp", (0, 4): "probe req", (0, 5): "probe resp", (0, 8): "beacon",
             (0, 10): "disassoc", (0, 11): "auth", (0, 12): "deauth", (0, 13): "action", (1, 8): "BAR", (1, 9): "BA",
             (1, 10): "PS-Poll", (1, 11): "RTS", (1, 12): "CTS", (1, 13): "ACK", (1, 14): "CF-End",
             (1, 15): "CF-End+Ack", (2, 0): "data", (2, 4): "null",
-            (2, 8): "QoS data", (2, 12): "QoS null"}
+            (2, 8): "QoS data", (2, 12): "QoS null", (3, 15): "undecoded"}
 
 
 def names_of(path):
@@ -56,9 +72,11 @@ def names_of(path):
 
 
 def unwrap_us(t):
-    """The sniffer's 32-bit microsecond times, unwrapped (they wrap every 71.6 minutes)."""
+    """The sniffer's 32-bit microsecond times, unwrapped (they wrap every 71.6 minutes). A step back over a
+    wrap, as after a frame it could not decode, whose time is rough, takes the wrap back."""
     t = np.asarray(t).astype(np.int64)
-    wraps = np.concatenate(([0], np.cumsum(np.diff(t) < -(1 << 31))))
+    step = np.diff(t)
+    wraps = np.concatenate(([0], np.cumsum((step < -(1 << 31)).astype(np.int64) - (step > (1 << 31)))))
     return t + wraps * (1 << 32)
 
 
@@ -77,7 +95,7 @@ def find_records(data):
     end = c + 3 + m  # the check byte
     ok = end < n
     c, m, end = c[ok], m[ok], end[ok]
-    ok = np.isin(data[c + 1], np.frombuffer(b"FRATSL", dtype=np.uint8)) & ((px[end] ^ px[c]) == data[end])
+    ok = np.isin(data[c + 1], np.frombuffer(b"FRAPTSL", dtype=np.uint8)) & ((px[end] ^ px[c]) == data[end])
     c, m = c[ok], m[ok]
     del px, end, ok
     nc = len(c)
@@ -101,6 +119,50 @@ def table(data, off, rows, dt):
     return np.ascontiguousarray(sliding_window_view(data, dt.itemsize)[off[rows] + 3]).view(dt)[:, 0]
 
 
+def unpack(data, off, m):
+    """The frames in the packs at offsets off (payload lengths m), in the order received. All the packs
+    are walked at once, a record each per step; one with an unknown code is left there."""
+    size = np.zeros(256, dtype=np.int64)  # a record's bytes after its code
+    for k, dt in PACKED.items():
+        size[k] = dt.itemsize + (0 if k == ord("M") else 2)
+    at, end, live = off + 7, off + 3 + m, np.arange(len(off))
+    where, whose = [], []
+    while len(live):
+        live = live[at[live] < end[live]]
+        n = size[data[at[live]]]
+        live = live[(n > 0) & (at[live] + n < end[live])]
+        where.append(at[live].copy())
+        whose.append(live)
+        at[live] += 1 + size[data[at[live]]]
+    where, whose = np.concatenate(where or [off[:0]]), np.concatenate(whose or [off[:0]])
+    o = np.argsort(where, kind="stable")
+    where, whose = where[o], whose[o]
+    base = table(data, off, np.arange(len(off)), np.dtype("<u4")).astype(np.int64)
+    code = data[where]
+    frames = np.zeros(len(where), dtype=COLUMNS)
+    frames["cb"], frames["off"] = -1, where
+    for k, dt in PACKED.items():
+        sel = np.flatnonzero(code == k)
+        for s in range(0, len(sel), 1 << 21):
+            part = sel[s:s + (1 << 21)]
+            timed = k != ord("M")
+            rec = table(data, where - 3 + 1 + 2 * timed, part, dt)
+            for f in dt.names:
+                frames[f][part] = rec[f]
+            if timed:
+                frames["t"][part] = (base[whose[part]] + table(data, where - 2, part, np.dtype("<u2"))) % (1 << 32)
+            for f, v in FILL.get(k, {}).items():
+                frames[f][part] = v
+    return frames
+
+
+def cb_offset(f):
+    """The callback time less the rx time (us, the least: the 0.1th percentile), over the OFDM and HT
+    frames that have both; 0 if none has."""
+    m = (f["cb"] >= 0) & (f["fc0"] != UNDECODED) & ~(((f["phy"] >> 6) == 0) & (f["rate"] < 8))
+    return int(np.percentile((f["cb"][m].astype(np.int64) - f["t"][m].astype(np.int64)) % (1 << 32), 0.1)) if m.any() else 0
+
+
 def decode(path):
     """The capture's frames (COLUMNS, in the order received), clock records and counters (each with
     its record's offset), the board's text lines, the file's size and the bytes outside records."""
@@ -122,6 +184,14 @@ def decode(path):
             frames["off"][dst] = off[part]
             for f, v in FILL.get(k, {}).items():
                 frames[f][dst] = v
+    packs = np.flatnonzero(kind == ord("P"))
+    if len(packs):
+        frames = np.concatenate([frames, unpack(data, off[packs], m[packs])])
+        frames = frames[np.argsort(frames["off"], kind="stable")] if is_frame.any() else frames
+    und = frames["fc0"] == UNDECODED
+    if und.any():  # an undecoded frame's rx time is stale, and its strength about the dBm + 96
+        frames["t"][und] = (frames["cb"][und] - cb_offset(frames)) % (1 << 32)
+        frames["rssi"][und] -= 96
     tc = np.flatnonzero((kind == ord("T")) & (m == CLOCK.itemsize))
     sc = np.flatnonzero((kind == ord("S")) & (m == STATS.itemsize))
     clocks, stats = table(data, off, tc, CLOCK), table(data, off, sc, STATS)

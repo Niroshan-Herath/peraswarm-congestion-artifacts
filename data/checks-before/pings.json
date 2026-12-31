@@ -1,0 +1,78 @@
+{
+ "about": "Checks before the Wi-Fi experiments (wmm_check.sh): pings at 20 Hz to two single-board computers, unmarked (type of service 0x00) and marked EF (0xb8) side by side, on the quiet network and behind a download to the third.",
+ "downloadMbps": 24.5,
+ "pings": [
+  {
+   "load": "quiet",
+   "computer": 1,
+   "tos": "0x00",
+   "sent": 600,
+   "received": 595,
+   "lostPct": 0.8,
+   "rttMedianMs": 3.36
+  },
+  {
+   "load": "quiet",
+   "computer": 1,
+   "tos": "0xb8",
+   "sent": 600,
+   "received": 599,
+   "lostPct": 0.2,
+   "rttMedianMs": 3.12
+  },
+  {
+   "load": "quiet",
+   "computer": 2,
+   "tos": "0x00",
+   "sent": 600,
+   "received": 594,
+   "lostPct": 1.0,
+   "rttMedianMs": 3.3
+  },
+  {
+   "load": "quiet",
+   "computer": 2,
+   "tos": "0xb8",
+   "sent": 600,
+   "received": 594,
+   "lostPct": 1.0,
+   "rttMedianMs": 3.065
+  },
+  {
+   "load": "bulk",
+   "computer": 1,
+   "tos": "0x00",
+   "sent": 600,
+   "received": 277,
+   "lostPct": 53.8,
+   "rttMedianMs": 175.0
+  },
+  {
+   "load": "bulk",
+   "computer": 1,
+   "tos": "0xb8",
+   "sent": 600,
+   "received": 463,
+   "lostPct": 22.8,
+   "rttMedianMs": 19.5
+  },
+  {
+   "load": "bulk",
+   "computer": 2,
+   "tos": "0x00",
+   "sent": 600,
+   "received": 281,
+   "lostPct": 53.2,
+   "rttMedianMs": 168.0
+  },
+  {
+   "load": "bulk",
+   "computer": 2,
+   "tos": "0xb8",
+   "sent": 600,
+   "received": 458,
+   "lostPct": 23.7,
+   "rttMedianMs": 18.95
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "nav": {
+  "cs4-quiet": {
+   "all": [
+    8842,
+    3859
+   ],
+   "own BAR to another computer": [
+    2912,
+    2789
+   ],
+   "setters": {
+    "data or other frame of ap to esp0": [
+     2366,
+     66
+    ],
+    "BAR of ap to opi14": [
+     1624,
+     1554
+    ],
+    "data or other frame of ap to esp2": [
+     1438,
+     62
+    ],
+    "BAR of ap to opi20": [
+     1101,
+     1053
+    ],
+    "RTS of laptop to ap": [
+     863,
+     343
+    ],
+    "Block Ack of ap to laptop": [
+     296,
+     23
+    ],
+    "BAR of esp0 to ap": [
+     264,
+     238
+    ],
+    "BAR of ap to opi21": [
+     187,
+     182
+    ],
+    "BAR of esp2 to ap": [
+     160,
+     150
+    ],
+    "CTS to laptop": [
+     139,
+     24
+    ],
+    "Block Ack of laptop to ap": [
+     111,
+     31
+    ],
+    "data or other frame of laptop to ap": [
+     93,
+     58
+    ],
+    "data or other frame of opi21 to ap": [
+     35,
+     9
+    ],
+    "data or other frame of opi20 to ap": [
+     29,
+     11
+    ],
+    "BAR of ap to laptop": [
+     21,
+     0
+    ],
+    "data or other frame of opi14 to ap": [
+     15,
+     10
+    ],
+    "RTS of ap to laptop": [
+     13,
+     9
+    ],
+    "CTS to opi20": [
+     12,
+     4
+    ],
+    "ACK to laptop": [
+     11,
+     0
+    ],
+    "RTS of opi20 to ap": [
+     10,
+     3
+    ],
+    "data or other frame of ap to laptop": [
+     7,
+     4
+    ],
+    "an answer to the access point": [
+     7,
+     6
+    ],
+    "RTS of opi21 to ap": [
+     6,
+     3
+    ],
+    "data or other frame of ap to opi14": [
+     6,
+     6
+    ],
+    "Block Ack of opi14 to ap": [
+     5,
+     0
+    ],
+    "RTS of opi14 to ap": [
+     4,
+     3
+    ],
+    "data or other frame of ap to opi21": [
+     4,
+     1
+    ],
+    "Block Ack of opi20 to ap": [
+     3,
+     0
+    ],
+    "RTS of ap to opi20": [
+     3,
+     3
+    ],
+    "Block Ack of opi21 to ap": [
+     3,
+     0
+    ],
+    "data or other frame of ap to opi20": [
+     2,
+     1
+    ],
+    "CTS to opi21": [
+     2,
+     0
+    ],
+    "data or other frame of esp0 to ap": [
+     1,
+     1
+    ],
+    "CTS to opi14": [
+     1,
+     1
+    ]
+   }
+  },
+  "cs6-quiet": {
+   "all": [
+    8993,
+    2112
+   ],
+   "own BAR to another computer": [
+    1264,
+    1225
+   ],
+   "setters": {
+    "data or other frame of ap to esp0": [
+     3507,
+     71
+    ],
+    "data or other frame of ap to esp2": [
+     2345,
+     82
+    ],
+    "RTS of laptop to ap": [
+     747,
+     245
+    ],
+    "BAR of ap to opi14": [
+     687,
+     661
+    ],
+    "BAR of ap to opi20": [
+     474,
+     464
+    ],
+    "Block Ack of ap to laptop": [
+     327,
+     19
+    ],
+    "BAR of esp0 to ap": [
+     205,
+     181
+    ],
+    "CTS to laptop": [
+     149,
+     29
+    ],
+    "BAR of esp2 to ap": [
+     107,
+     101
+    ],
+    "BAR of ap to opi21": [
+     103,
+     100
+    ],
+    "data or other frame of laptop to ap": [
+     96,
+     66
+    ],
+    "Block Ack of laptop to ap": [
+     67,
+     22
+    ],
+    "data or other frame of opi21 to ap": [
+     57,
+     17
+    ],
+    "data or other frame of opi20 to ap": [
+     21,
+     7
+    ],
+    "data or other frame of opi14 to ap": [
+     17,
+     16
+    ],
+    "ACK to laptop": [
+     15,
+     2
+    ],
+    "data or other frame of ap to laptop": [
+     11,
+     10
+    ],
+    "CTS to opi20": [
+     10,
+     2
+    ],
+    "Block Ack of opi14 to ap": [
+     9,
+     0
+    ],
+    "RTS of opi20 to ap": [
+     8,
+     1
+    ],
+    "an answer to the access point": [
+     7,
+     6
+    ],
+    "Block Ack of opi20 to ap": [
+     6,
+     1
+    ],
+    "RTS of ap to laptop": [
+     4,
+     2
+    ],
+    "RTS of opi14 to ap": [
+     3,
+     3
+    ],
+    "RTS of opi21 to ap": [
+     2,
+     1
+    ],
+    "BAR of ap to laptop": [
+     2,
+     0
+    ],
+    "CTS to opi21": [
+     2,
+     0
+    ],
+    "Block Ack of opi21 to ap": [
+     2,
+     1
+    ],
+    "data or other frame of esp2 to ap": [
+     1,
+     1
+    ],
+    "CTS to opi14": [
+     1,
+     1
+    ],
+    "data or other frame of ap to opi14": [
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "seen": {
+  "cs4-quiet": {
+   "runs": 10,
+   "answered": 72059,
+   "seen": 65323,
+   "least": 85.9,
+   "most": 98.4
+  },
+  "cs6-quiet": {
+   "runs": 10,
+   "answered": 95169,
+   "seen": 85666,
+   "least": 85.4,
+   "most": 98.3
+  }
+ },
+ "unexplained": {
+  "cs4-quiet": {
+   "late": 101202,
+   "unexplained": 17099,
+   "quartiles": [
+    89,
+    128,
+    212
+   ],
+   "timer": 1357
+  },
+  "cs6-quiet": {
+   "late": 28717,
+   "unexplained": 5304,
+   "quartiles": [
+    80,
+    109,
+    166
+   ],
+   "timer": 319
+  }
+ }
+}

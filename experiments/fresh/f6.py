@@ -6,9 +6,9 @@ connection, as probe.py and esp32_check.py publish it) goes from this host over 
 to ten receivers, which note when each command arrives (the robots' `listen` protocol):
 
   robots 0, 1   the two ESP32 robots (esp0, esp2) on firmware 1.0.3; they listen and stand still
-  robots 2-9    receivers on the three Pis (the AoI paper's E7 receiver, experiments/hw/tools/
+  robots 2-9    receivers on the three Pis (our earlier study's E7 receiver, experiments/hw/tools/
                 pxrecv.py): three on opi14, three on opi20, two on opi21. They run from
-                ~/pxfresh on each Pi, which `run` creates; the AoI paper's ~/pxhw is only read
+                ~/pxfresh on each Pi, which `run` creates; our earlier study's ~/pxhw is only read
                 (for its paho copy)
 
 The receivers connect to port 1883 of this host, where the robots expect their broker. For each
@@ -24,8 +24,8 @@ session settings, as in esp32_check.py:
   newest-ef  newest, marked EF
 
 each on the quiet network and behind a bulk TCP download from this host to opi21 (iperf3, as in
-the AoI paper's E7), in a new random order per repeat. Power saving and the devices' other
-settings stay as they are. px1-mq, the AoI paper's broker on host port 1883, is stopped during
+our earlier study's E7), in a new random order per repeat. Power saving and the devices' other
+settings stay as they are. px1-mq, our earlier study's broker on host port 1883, is stopped during
 the runs and started again at the end.
 
 The publisher is paho-mqtt, which leaves Nagle's algorithm on. In every emulation run the back
@@ -70,7 +70,7 @@ PIS = {"opi14": 3, "opi20": 3, "opi21": 2}  # ssh alias -> receivers on it
 ESP32 = {"esp0": 0, "esp2": 2}  # receiver name -> the robot's id (its topic prefix)
 BG_PI = ("opi21", "192.168.1.21")  # the bulk download's destination (ssh alias, address)
 MQ, MQ_IMAGE, NET, MQ_CPUS = "pf-hw-mq", "emqx:5.8.8", "pxnet", "15"
-OLD_MQ = "px1-mq"  # the AoI paper's broker, which holds host port 1883 otherwise
+OLD_MQ = "px1-mq"  # our earlier study's broker, which holds host port 1883 otherwise
 HOST_PORT, HW_PORT = 1883, 1890  # the receivers' broker port on this host; their listener in the container
 SN_PORT = 1888  # EMQX's MQTT-SN gateway (UDP), when the broker has it (F9)
 N, HZ = 10, 60
@@ -430,10 +430,11 @@ class Bus:
         with self.lock:
             return {n: {"end": self.ends.get(n), "messages": [self.data[n][k] for k in sorted(self.data.get(n, {}))]} for n in names}
 
-    def stream(self, qos: int, secs: float):
+    def stream(self, qos: int, secs: float, lead: int = 0):
         """The command stream: every tick, one command per robot (stamp = send time, ms, the same
-        for all robots of a tick)."""
+        for all robots of a tick), in the robots' order, robot `lead`'s before the others'."""
         n = int(secs * HZ)
+        order = [lead] + [i for i in range(len(TOPICS)) if i != lead]
         stamps, late = [], []
         t0 = time.monotonic() + 0.2
         last = 0
@@ -446,10 +447,10 @@ class Bus:
                 late.append(round(-d * 1000, 2))
             stamp = max(last + 1, now_us() // 1000)
             last = stamp
-            for i, topic in enumerate(TOPICS):
+            for i in order:
                 vx, vz = 0.1 + 0.05 * math.sin((k + 7 * i) / 30), 0.3 * math.cos((k + 7 * i) / 45)
                 body = json.dumps({"velocity": [round(vx, 6), round(vz, 6)], "timestamp": stamp}, separators=(",", ":"))
-                self.c.publish(topic, body, qos=qos)
+                self.c.publish(TOPICS[i], body, qos=qos)
             stamps.append(stamp)
         return stamps, late
 
@@ -461,7 +462,7 @@ class Bus:
 # ---- devices ----------------------------------------------------------------------------
 
 def pi_receivers_start():
-    """Copies the AoI paper's receiver to ~/pxfresh on each Pi (with a copy of ~/pxhw's paho) and
+    """Copies our earlier study's receiver to ~/pxfresh on each Pi (with a copy of ~/pxhw's paho) and
     starts this study's receivers there; the broker must be up (they connect once at start)."""
     src = HERE.parent / "hw" / "tools" / "pxrecv.py"
     for host in PIS:
@@ -734,7 +735,8 @@ def receiver_summary(r, name):
         if newest is not None:
             ages.append(tick - newest)
     arrivals = [t for t, _ in recs]
-    gaps = [b - a for a, b in zip(arrivals, arrivals[1:])]
+    # the times without a command, the last one to the stream's end if no command came again
+    gaps = [b - a for a, b in zip(arrivals, arrivals[1:] + [max(stamps[-1], arrivals[-1])])] if arrivals else []
     s = r["sessions"].get(name, {})
     return {
         "device": dev, "kind": r["receivers"][name]["kind"],
@@ -838,14 +840,14 @@ def group_value(s, test, measure):
 def paired_effects(rows, control="q0", groups=None, order=None):
     """Every setting against the control on the same load and repeat (the repeats are blocks: each
     holds every cell once, in a random order), per receiver group and measure: the mean paired
-    difference with its Student-t 95 % interval (primary, as in the AoI paper), the paired t-test
+    difference with its Student-t 95 % interval (primary, as in our earlier study), the paired t-test
     p, Holm-adjusted over the settings on each load, group and measure, and the Wilcoxon p
     (secondary; with five pairs it cannot fall below 0.0625). The ages also get the paired ratio."""
     import sys
 
     import numpy as np
     from scipy import stats as st
-    shared = str(HERE.parent / "aoi" / "analysis")  # the AoI paper's statistics (stats.py)
+    shared = str(HERE.parent / "aoi" / "analysis")  # our earlier study's statistics (stats.py)
     if shared not in sys.path:
         sys.path.insert(0, shared)
     from stats import holm, paired_effect

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Pis' receiver for F9 (f8.py --exp f9): the AoI paper's pxrecv.py (experiments/hw/tools), with
+"""The Pis' receiver for F9 (f8.py --exp f9): our earlier study's pxrecv.py (experiments/hw/tools), with
 the same measurement protocol and bookkeeping (now under a lock, as two threads record), plus one
 option. A listen request may ask for the commands over MQTT-SN (UDP), through EMQX's MQTT-SN
 gateway, instead of over this receiver's MQTT connection. That connection then carries only the

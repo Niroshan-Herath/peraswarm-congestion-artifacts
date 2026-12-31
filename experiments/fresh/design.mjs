@@ -1,5 +1,5 @@
-// Design of the paper-2 runs, shared by plan.mjs (which runs to make) and runner.mjs (how to
-// make one). The arena, robot and behaviours are the AoI paper's (experiments/aoi/design.mjs),
+// Design of the emulation's runs, shared by plan.mjs (which runs to make) and runner.mjs (how to
+// make one). The arena, robot and behaviours are our earlier study's (experiments/aoi/design.mjs),
 // unchanged; the links and the mechanisms are new.
 
 export { ARENA, ROBOT, BEHAVIOURS } from '../aoi/design.mjs'

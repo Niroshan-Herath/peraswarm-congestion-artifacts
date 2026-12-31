@@ -1,0 +1,229 @@
+{
+ "ef-quiet esp0": {
+  "runs": 10,
+  "windowMax": 5760,
+  "rttMs": [
+   4.6,
+   6.8,
+   20.6,
+   24.1,
+   56.3,
+   212.5
+  ],
+  "windowFull": 0.0,
+  "sentAgain": 796,
+  "segments": 33954,
+  "stops": [
+   {
+    "run": "ef-quiet-r1",
+    "at": 19.57,
+    "ms": 388.5452343444824,
+    "still": 242.167,
+    "outstanding": 87,
+    "copies": 1,
+    "why": "lost, sent again",
+    "wait": 380.464,
+    "timer": true,
+    "since": 231.5,
+    "back": 226.1
+   },
+   {
+    "run": "ef-quiet-r3",
+    "at": 25.69,
+    "ms": 564.0246040344239,
+    "still": 530.4954289550781,
+    "outstanding": 175,
+    "copies": 1,
+    "why": "lost, sent again",
+    "wait": 245.285,
+    "timer": true,
+    "since": 224.7,
+    "back": 205.3
+   },
+   {
+    "run": "ef-quiet-r3",
+    "at": 41.27,
+    "ms": 340.0657319946289,
+    "still": 339.8633022155762,
+    "outstanding": 0,
+    "copies": 1,
+    "why": "lost, sent again",
+    "wait": 226.066,
+    "timer": true,
+    "since": 226.1,
+    "back": 0.0
+   },
+   {
+    "run": "ef-quiet-r4",
+    "at": 4.87,
+    "ms": 396.7415976257324,
+    "still": 244.433,
+    "outstanding": 87,
+    "copies": 1,
+    "why": "lost, sent again",
+    "wait": 392.315,
+    "timer": true,
+    "since": 232.8,
+    "back": 226.0
+   },
+   {
+    "run": "ef-quiet-r4",
+    "at": 38.74,
+    "ms": 448.28850595092774,
+    "still": 237.176,
+    "outstanding": 87,
+    "copies": 1,
+    "why": "lost, sent again",
+    "wait": 445.885,
+    "timer": true,
+    "since": 229.5,
+    "back": 220.7
+   },
+   {
+    "run": "ef-quiet-r5",
+    "at": 37.86,
+    "ms": 342.9954127197266,
+    "still": 338.693,
+    "outstanding": 0,
+    "copies": 1,
+    "why": "lost, sent again",
+    "wait": 226.42,
+    "timer": true,
+    "since": 226.4,
+    "back": 0.0
+   },
+   {
+    "run": "ef-quiet-r8",
+    "at": 44.97,
+    "ms": 397.38508248901366,
+    "still": 252.989,
+    "outstanding": 79,
+    "copies": 1,
+    "why": "lost, sent again",
+    "wait": 383.788,
+    "timer": true,
+    "since": 233.2,
+    "back": 224.5
+   },
+   {
+    "run": "ef-quiet-r8",
+    "at": 46.84,
+    "ms": 306.91734030151366,
+    "still": 266.164,
+    "outstanding": 260,
+    "copies": 2,
+    "why": "lost, sent again",
+    "wait": 242.33,
+    "timer": true,
+    "since": 242.3,
+    "back": 227.9
+   },
+   {
+    "run": "ef-quiet-r9",
+    "at": 27.46,
+    "ms": 495.30253189086915,
+    "still": 490.41454040527344,
+    "outstanding": 438,
+    "copies": 1,
+    "why": "lost, sent again",
+    "wait": 479.93,
+    "timer": true,
+    "since": 479.9,
+    "back": 0.0
+   },
+   {
+    "run": "ef-quiet-r9",
+    "at": 27.99,
+    "ms": 923.2603511352539,
+    "still": 914.8296919250488,
+    "outstanding": 1477,
+    "copies": 1,
+    "why": "lost, sent again",
+    "wait": 936.281,
+    "timer": true,
+    "since": 936.3,
+    "back": 0.0
+   },
+   {
+    "run": "ef-quiet-r9",
+    "at": 28.95,
+    "ms": 1456.6511549377442,
+    "still": 1447.5180264282226,
+    "outstanding": 1477,
+    "copies": 0,
+    "why": "held on the way"
+   }
+  ]
+ },
+ "ef-quiet esp2": {
+  "runs": 10,
+  "windowMax": 5760,
+  "rttMs": [
+   4.4,
+   5.7,
+   19.1,
+   22.6,
+   29.7,
+   71.7
+  ],
+  "windowFull": 0.0,
+  "sentAgain": 65,
+  "segments": 35866,
+  "stops": [
+   {
+    "run": "ef-quiet-r8",
+    "at": 49.81,
+    "ms": 1092.764015991211,
+    "still": 978.18,
+    "outstanding": 613,
+    "copies": 2,
+    "why": "lost, sent again",
+    "wait": 512.058,
+    "timer": true,
+    "since": 512.1,
+    "back": 0.0
+   },
+   {
+    "run": "ef-quiet-r9",
+    "at": 58.22,
+    "ms": 404.4971074523926,
+    "still": 198.33239938354492,
+    "outstanding": 1052,
+    "copies": 1,
+    "why": "not read"
+   }
+  ]
+ },
+ "q0-quiet esp0": {
+  "runs": 10,
+  "windowMax": 5760,
+  "rttMs": [
+   4.5,
+   6.8,
+   14.5,
+   23.2,
+   26.7,
+   30.3
+  ],
+  "windowFull": 0.0,
+  "sentAgain": 7,
+  "segments": 35979,
+  "stops": []
+ },
+ "q0-quiet esp2": {
+  "runs": 10,
+  "windowMax": 5760,
+  "rttMs": [
+   4.6,
+   6.0,
+   14.1,
+   22.6,
+   25.9,
+   29.2
+  ],
+  "windowFull": 0.0,
+  "sentAgain": 1,
+  "segments": 35984,
+  "stops": []
+ }
+}

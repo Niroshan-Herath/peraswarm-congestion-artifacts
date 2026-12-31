@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """ESP32 check: does a newest-only session (QoS 1, one message in flight, a queue of one) work
-with the robots' firmware 1.0.3, which sometimes acknowledges the wrong QoS 1 packet?
+with the robots' firmware 1.0.3? With one message in flight, an acknowledgement that never came
+would stall the session.
 
 The two ESP32 robots listen (the firmware's `listen` topic: they subscribe and note when each
 message arrives; they do not move) to one 60 Hz command stream each, published here with the
@@ -10,11 +11,11 @@ published on host port 1883 has the run's session settings:
 
   q0       EMQX defaults, QoS 0
   q1       EMQX defaults (32 in flight, a queue of 1000), QoS 1
-  newest   one in flight, a queue of one, resent after 1 s (paper 2's newest-only), QoS 1
+  newest   one in flight, a queue of one, resent after 1 s (the article's newest only), QoS 1
   newest0  as newest, without resends (EMQX 5.8's default: never), QoS 1
 
-each on the quiet network and behind a bulk download to one Pi (iperf3, as in the AoI paper's
-E7). px1-mq, the AoI paper's broker on host port 1883, is stopped during the check and started
+each on the quiet network and behind a bulk download to one Pi (iperf3, as in our earlier study's
+E7). px1-mq, our earlier study's broker on host port 1883, is stopped during the check and started
 again at the end. The robots' settings (power saving and the rest) are left as they are.
 
     ~/pxenv/bin/python esp32_check.py run [--repeats 2] [--secs 60] [--only newest-quiet,...]
@@ -44,7 +45,7 @@ DATA = Path(os.environ.get("PXFRESH", str(Path.home() / "pxfresh"))) / "esp32"
 ROBOTS = {0: "esp0", 2: "esp2"}  # robot id -> name
 BG_PI = ("opi21", "192.168.1.21")  # the bulk download's destination (ssh alias, address)
 MQ, MQ_IMAGE, NET, MQ_CPUS = "pf-hw-mq", "emqx:5.8.8", "pxnet", "15"
-OLD_MQ = "px1-mq"  # the AoI paper's broker, which holds host port 1883 otherwise
+OLD_MQ = "px1-mq"  # our earlier study's broker, which holds host port 1883 otherwise
 HOST_PORT, HW_PORT = 1883, 1890  # the robots' broker port on this host; their listener in the container
 HZ = 60
 SYNC_ROUNDS = 120
@@ -254,7 +255,7 @@ class Bus:
         raise RuntimeError(f"no listen ack from {[r for r in topics if r not in self.acks]}")
 
     def clock_sync(self, rounds=SYNC_ROUNDS):
-        """Echoes through the broker at random gaps (as in the AoI paper's E7)."""
+        """Echoes through the broker at random gaps (as in our earlier study's E7)."""
         with self.lock:
             self.sync.clear()
         rnd = random.Random()

@@ -1,0 +1,2215 @@
+{
+ "about": {
+  "lateMs": 60.0,
+  "windowFrames": 64,
+  "timeoutMs": 104.0,
+  "nearMs": [
+   -4.0,
+   20.0
+  ],
+  "movedMs": [
+   25.0,
+   50.0
+  ],
+  "fits": [
+   [
+    16,
+    104.0
+   ],
+   [
+    32,
+    104.0
+   ],
+   [
+    48,
+    104.0
+   ],
+   [
+    96,
+    104.0
+   ],
+   [
+    128,
+    104.0
+   ],
+   [
+    64,
+    96.0
+   ],
+   [
+    64,
+    100.0
+   ],
+   [
+    64,
+    108.0
+   ],
+   [
+    64,
+    112.0
+   ]
+  ],
+  "sinceBins": "2 ms from -4, the last open; sinceMoved: by the last of movedMs"
+ },
+ "settings": {
+  "efpsoff-quiet": {
+   "late": 104318,
+   "at": 90946,
+   "atTimeout": 90877,
+   "moved": [
+    4509,
+    1230
+   ],
+   "releases": {
+    "timeout": 7266,
+    "filled": 169
+   },
+   "rows": {
+    "1": [
+     4686,
+     4512
+    ],
+    "2": [
+     1771,
+     1707
+    ],
+    "3": [
+     564,
+     533
+    ],
+    "4": [
+     245,
+     222
+    ]
+   },
+   "since": [
+    1465,
+    13102,
+    21408,
+    16779,
+    12000,
+    8400,
+    5936,
+    4202,
+    3008,
+    2010,
+    1521,
+    1115,
+    829,
+    644,
+    583,
+    532,
+    430,
+    401,
+    304,
+    277,
+    237,
+    197,
+    208,
+    184,
+    155,
+    136,
+    105,
+    83,
+    108,
+    89,
+    93,
+    104,
+    111,
+    100,
+    103,
+    92,
+    103,
+    82,
+    73,
+    62,
+    89,
+    103,
+    116,
+    81,
+    72,
+    108,
+    176,
+    194,
+    188,
+    216,
+    195,
+    145,
+    46,
+    73,
+    136,
+    143,
+    130,
+    82,
+    73,
+    82,
+    97,
+    82,
+    4039
+   ],
+   "sinceMoved": [
+    136,
+    105,
+    83,
+    108,
+    89,
+    93,
+    104,
+    111,
+    100,
+    103,
+    92,
+    106,
+    91,
+    77,
+    65,
+    92,
+    106,
+    119,
+    81,
+    72,
+    108,
+    176,
+    194,
+    188,
+    216,
+    195,
+    145,
+    512,
+    4986,
+    10186,
+    10363,
+    9025,
+    7503,
+    5994,
+    4879,
+    3916,
+    2853,
+    2064,
+    1446,
+    1098,
+    942,
+    972,
+    985,
+    1116,
+    989,
+    716,
+    555,
+    452,
+    448,
+    514,
+    563,
+    668,
+    573,
+    385,
+    305,
+    299,
+    226,
+    223,
+    336,
+    386,
+    506,
+    465,
+    23245
+   ],
+   "fitLate": 104318,
+   "fits": [
+    75532,
+    90169,
+    90946,
+    90946,
+    90946,
+    53225,
+    77529,
+    48185,
+    11962
+   ]
+  },
+  "q0wired-quiet": {
+   "late": 1104,
+   "at": 452,
+   "atTimeout": 422,
+   "moved": [
+    13,
+    3
+   ],
+   "releases": {
+    "filled": 845,
+    "timeout": 46
+   },
+   "rows": {
+    "1": [
+     46,
+     40
+    ],
+    "2": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ]
+   },
+   "since": [
+    28,
+    69,
+    164,
+    94,
+    30,
+    18,
+    8,
+    5,
+    12,
+    14,
+    5,
+    5,
+    1,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    299
+   ],
+   "sinceMoved": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    696
+   ],
+   "fitLate": 244,
+   "fits": [
+    32,
+    70,
+    70,
+    85,
+    85,
+    77,
+    83,
+    76,
+    22
+   ]
+  },
+  "psoff-quiet": {
+   "late": 4326,
+   "at": 939,
+   "atTimeout": 814,
+   "moved": [
+    120,
+    87
+   ],
+   "releases": {
+    "filled": 786,
+    "timeout": 88,
+    "window": 2
+   },
+   "rows": {
+    "1": [
+     85,
+     74
+    ],
+    "2": [
+     3,
+     2
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ]
+   },
+   "since": [
+    44,
+    198,
+    310,
+    198,
+    73,
+    34,
+    12,
+    17,
+    19,
+    13,
+    10,
+    11,
+    10,
+    15,
+    14,
+    13,
+    15,
+    13,
+    8,
+    2,
+    9,
+    13,
+    7,
+    2,
+    1,
+    5,
+    9,
+    4,
+    1,
+    13,
+    15,
+    10,
+    9,
+    5,
+    3,
+    6,
+    5,
+    0,
+    0,
+    5,
+    0,
+    4,
+    0,
+    8,
+    1,
+    3,
+    0,
+    4,
+    3,
+    0,
+    4,
+    2,
+    0,
+    3,
+    0,
+    5,
+    3,
+    4,
+    2,
+    0,
+    0,
+    0,
+    2818
+   ],
+   "sinceMoved": [
+    5,
+    9,
+    4,
+    1,
+    13,
+    15,
+    10,
+    9,
+    5,
+    5,
+    6,
+    5,
+    0,
+    0,
+    5,
+    0,
+    4,
+    0,
+    8,
+    1,
+    3,
+    0,
+    4,
+    3,
+    0,
+    4,
+    2,
+    0,
+    5,
+    8,
+    14,
+    14,
+    8,
+    6,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    7,
+    5,
+    0,
+    0,
+    0,
+    9,
+    2,
+    0,
+    3,
+    1,
+    3,
+    4,
+    8,
+    10,
+    8,
+    1,
+    4,
+    4,
+    11,
+    21,
+    16,
+    3675
+   ],
+   "fitLate": 3419,
+   "fits": [
+    263,
+    622,
+    626,
+    626,
+    626,
+    646,
+    655,
+    500,
+    250
+   ]
+  },
+  "efwired-quiet": {
+   "late": 1016,
+   "at": 436,
+   "atTimeout": 436,
+   "moved": [
+    60,
+    0
+   ],
+   "releases": {
+    "filled": 315,
+    "timeout": 55
+   },
+   "rows": {
+    "1": [
+     52,
+     35
+    ],
+    "2": [
+     3,
+     1
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ]
+   },
+   "since": [
+    19,
+    66,
+    102,
+    68,
+    43,
+    44,
+    13,
+    17,
+    22,
+    28,
+    11,
+    3,
+    3,
+    5,
+    8,
+    6,
+    4,
+    10,
+    14,
+    6,
+    5,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    4,
+    1,
+    2,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    205
+   ],
+   "sinceMoved": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    4,
+    1,
+    2,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    3,
+    5,
+    9,
+    9,
+    1,
+    6,
+    12,
+    19,
+    18,
+    30,
+    10,
+    4,
+    8,
+    7,
+    4,
+    1,
+    7,
+    11,
+    15,
+    12,
+    9,
+    5,
+    1,
+    6,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    437
+   ],
+   "fitLate": 429,
+   "fits": [
+    192,
+    252,
+    239,
+    239,
+    239,
+    206,
+    221,
+    200,
+    126
+   ]
+  },
+  "q0-quiet": {
+   "late": 3632,
+   "at": 690,
+   "atTimeout": 564,
+   "moved": [
+    113,
+    107
+   ],
+   "releases": {
+    "filled": 688,
+    "timeout": 58,
+    "window": 1
+   },
+   "rows": {
+    "1": [
+     58,
+     50
+    ],
+    "2": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ]
+   },
+   "since": [
+    16,
+    138,
+    247,
+    148,
+    65,
+    24,
+    4,
+    7,
+    6,
+    9,
+    14,
+    12,
+    1,
+    2,
+    12,
+    14,
+    13,
+    6,
+    11,
+    13,
+    15,
+    12,
+    0,
+    7,
+    11,
+    4,
+    5,
+    13,
+    9,
+    11,
+    12,
+    12,
+    9,
+    9,
+    10,
+    4,
+    6,
+    9,
+    6,
+    9,
+    7,
+    15,
+    8,
+    13,
+    15,
+    14,
+    7,
+    6,
+    7,
+    7,
+    10,
+    8,
+    5,
+    6,
+    7,
+    11,
+    8,
+    13,
+    13,
+    7,
+    9,
+    14,
+    2215
+   ],
+   "sinceMoved": [
+    4,
+    5,
+    14,
+    9,
+    13,
+    12,
+    12,
+    9,
+    9,
+    10,
+    4,
+    6,
+    9,
+    6,
+    9,
+    7,
+    15,
+    8,
+    13,
+    18,
+    18,
+    11,
+    6,
+    14,
+    18,
+    19,
+    8,
+    5,
+    6,
+    7,
+    11,
+    8,
+    13,
+    14,
+    8,
+    9,
+    14,
+    10,
+    8,
+    10,
+    8,
+    6,
+    4,
+    7,
+    11,
+    2,
+    0,
+    3,
+    6,
+    5,
+    7,
+    3,
+    5,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    15,
+    17,
+    2814
+   ],
+   "fitLate": 2881,
+   "fits": [
+    228,
+    522,
+    528,
+    522,
+    522,
+    529,
+    526,
+    430,
+    214
+   ]
+  },
+  "ef-quiet": {
+   "late": 107613,
+   "at": 92714,
+   "atTimeout": 92531,
+   "moved": [
+    4597,
+    1400
+   ],
+   "releases": {
+    "timeout": 7460,
+    "filled": 278
+   },
+   "rows": {
+    "1": [
+     4774,
+     4573
+    ],
+    "2": [
+     1825,
+     1735
+    ],
+    "3": [
+     578,
+     537
+    ],
+    "4": [
+     283,
+     242
+    ]
+   },
+   "since": [
+    1811,
+    14296,
+    22080,
+    16836,
+    12248,
+    8391,
+    5834,
+    4013,
+    2815,
+    2006,
+    1351,
+    1033,
+    885,
+    717,
+    607,
+    466,
+    394,
+    337,
+    336,
+    288,
+    237,
+    216,
+    215,
+    192,
+    173,
+    143,
+    133,
+    121,
+    120,
+    135,
+    107,
+    115,
+    126,
+    104,
+    95,
+    82,
+    102,
+    144,
+    142,
+    167,
+    139,
+    99,
+    123,
+    153,
+    195,
+    150,
+    198,
+    274,
+    316,
+    289,
+    189,
+    203,
+    69,
+    105,
+    145,
+    162,
+    129,
+    106,
+    97,
+    92,
+    86,
+    98,
+    4420
+   ],
+   "sinceMoved": [
+    149,
+    137,
+    124,
+    123,
+    136,
+    107,
+    115,
+    126,
+    104,
+    95,
+    82,
+    102,
+    146,
+    142,
+    171,
+    141,
+    99,
+    123,
+    153,
+    195,
+    150,
+    198,
+    276,
+    316,
+    289,
+    189,
+    203,
+    663,
+    5846,
+    10522,
+    10591,
+    9164,
+    7699,
+    5943,
+    4701,
+    3844,
+    2836,
+    1930,
+    1473,
+    1302,
+    1092,
+    1059,
+    1056,
+    1118,
+    997,
+    831,
+    620,
+    522,
+    530,
+    567,
+    585,
+    764,
+    634,
+    520,
+    358,
+    293,
+    305,
+    292,
+    321,
+    432,
+    459,
+    367,
+    22820
+   ],
+   "fitLate": 107613,
+   "fits": [
+    79995,
+    92085,
+    92699,
+    92714,
+    92714,
+    55198,
+    79878,
+    47501,
+    11760
+   ]
+  }
+ },
+ "runs": {
+  "ef-quiet-r1": {
+   "late": 13186,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 496.3,
+    "opi20": 370.7,
+    "opi21": 201.3
+   },
+   "replayed": 13186,
+   "at": 12293,
+   "moved": [
+    380,
+    3
+   ]
+  },
+  "ef-quiet-r10": {
+   "late": 10675,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 641.9,
+    "opi20": 288.1,
+    "opi21": 122.6
+   },
+   "replayed": 10675,
+   "at": 8657,
+   "moved": [
+    719,
+    173
+   ]
+  },
+  "ef-quiet-r2": {
+   "late": 13186,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 469.3,
+    "opi20": 364.7,
+    "opi21": 213.2
+   },
+   "replayed": 13186,
+   "at": 12639,
+   "moved": [
+    143,
+    40
+   ]
+  },
+  "ef-quiet-r3": {
+   "late": 14228,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 482.0,
+    "opi20": 418.2,
+    "opi21": 236.0
+   },
+   "replayed": 14228,
+   "at": 13887,
+   "moved": [
+    41,
+    20
+   ]
+  },
+  "ef-quiet-r4": {
+   "late": 9661,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 510.5,
+    "opi20": 244.8,
+    "opi21": 131.4
+   },
+   "replayed": 9661,
+   "at": 8347,
+   "moved": [
+    401,
+    109
+   ]
+  },
+  "ef-quiet-r5": {
+   "late": 10028,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 567.3,
+    "opi20": 244.3,
+    "opi21": 109.7
+   },
+   "replayed": 10028,
+   "at": 8414,
+   "moved": [
+    720,
+    67
+   ]
+  },
+  "ef-quiet-r6": {
+   "late": 10038,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 558.9,
+    "opi20": 252.1,
+    "opi21": 125.5
+   },
+   "replayed": 10038,
+   "at": 8400,
+   "moved": [
+    545,
+    198
+   ]
+  },
+  "ef-quiet-r7": {
+   "late": 11442,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 451.4,
+    "opi20": 257.1,
+    "opi21": 138.5
+   },
+   "replayed": 11442,
+   "at": 9203,
+   "moved": [
+    607,
+    211
+   ]
+  },
+  "ef-quiet-r8": {
+   "late": 8153,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 492.4,
+    "opi20": 184.4,
+    "opi21": 69.8
+   },
+   "replayed": 8153,
+   "at": 5901,
+   "moved": [
+    512,
+    332
+   ]
+  },
+  "ef-quiet-r9": {
+   "late": 7016,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 612.3,
+    "opi20": 172.2,
+    "opi21": 48.8
+   },
+   "replayed": 7016,
+   "at": 4973,
+   "moved": [
+    529,
+    247
+   ]
+  },
+  "efpsoff-quiet-r1": {
+   "late": 11336,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 489.2,
+    "opi20": 295.9,
+    "opi21": 140.5
+   },
+   "replayed": 11336,
+   "at": 9720,
+   "moved": [
+    572,
+    143
+   ]
+  },
+  "efpsoff-quiet-r10": {
+   "late": 9793,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 537.5,
+    "opi20": 265.8,
+    "opi21": 96.6
+   },
+   "replayed": 9793,
+   "at": 7201,
+   "moved": [
+    745,
+    278
+   ]
+  },
+  "efpsoff-quiet-r2": {
+   "late": 12616,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 515.0,
+    "opi20": 343.7,
+    "opi21": 203.2
+   },
+   "replayed": 12616,
+   "at": 11673,
+   "moved": [
+    277,
+    133
+   ]
+  },
+  "efpsoff-quiet-r3": {
+   "late": 11245,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 526.3,
+    "opi20": 293.1,
+    "opi21": 167.5
+   },
+   "replayed": 11245,
+   "at": 10291,
+   "moved": [
+    356,
+    17
+   ]
+  },
+  "efpsoff-quiet-r4": {
+   "late": 8976,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 429.2,
+    "opi20": 233.0,
+    "opi21": 103.6
+   },
+   "replayed": 8976,
+   "at": 7653,
+   "moved": [
+    611,
+    151
+   ]
+  },
+  "efpsoff-quiet-r5": {
+   "late": 10112,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 470.2,
+    "opi20": 265.0,
+    "opi21": 139.5
+   },
+   "replayed": 10112,
+   "at": 9161,
+   "moved": [
+    439,
+    56
+   ]
+  },
+  "efpsoff-quiet-r6": {
+   "late": 10378,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 507.2,
+    "opi20": 264.1,
+    "opi21": 137.5
+   },
+   "replayed": 10378,
+   "at": 9030,
+   "moved": [
+    393,
+    124
+   ]
+  },
+  "efpsoff-quiet-r7": {
+   "late": 11817,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 530.4,
+    "opi20": 314.1,
+    "opi21": 185.4
+   },
+   "replayed": 11817,
+   "at": 10534,
+   "moved": [
+    561,
+    75
+   ]
+  },
+  "efpsoff-quiet-r8": {
+   "late": 11107,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 499.8,
+    "opi20": 292.1,
+    "opi21": 151.0
+   },
+   "replayed": 11107,
+   "at": 10065,
+   "moved": [
+    335,
+    109
+   ]
+  },
+  "efpsoff-quiet-r9": {
+   "late": 6938,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 649.3,
+    "opi20": 160.3,
+    "opi21": 70.7
+   },
+   "replayed": 6938,
+   "at": 5618,
+   "moved": [
+    220,
+    144
+   ]
+  },
+  "efwired-quiet-r1": {
+   "late": 13,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 4.0,
+    "opi20": 0.0,
+    "opi21": 0.0
+   },
+   "replayed": 13,
+   "at": 0,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "efwired-quiet-r10": {
+   "late": 135,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 23.9,
+    "opi20": 0.0,
+    "opi21": 1.0
+   },
+   "replayed": 135,
+   "at": 85,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "efwired-quiet-r2": {
+   "late": 19,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 3.0,
+    "opi20": 0.0,
+    "opi21": 1.0
+   },
+   "replayed": 19,
+   "at": 19,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "efwired-quiet-r3": {
+   "late": 0,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 0.0,
+    "opi20": 0.0,
+    "opi21": 0.0
+   },
+   "replayed": 0,
+   "at": 0,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "efwired-quiet-r4": {
+   "late": 67,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 21.9,
+    "opi20": 0.0,
+    "opi21": 2.0
+   },
+   "replayed": 67,
+   "at": 55,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "efwired-quiet-r5": {
+   "late": 105,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 41.8,
+    "opi20": 0.0,
+    "opi21": 0.0
+   },
+   "replayed": 105,
+   "at": 23,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "efwired-quiet-r6": {
+   "late": 59,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 0.0,
+    "opi20": 1.0,
+    "opi21": 0.0
+   },
+   "replayed": 59,
+   "at": 13,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "efwired-quiet-r7": {
+   "late": 330,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 85.8,
+    "opi20": 15.0,
+    "opi21": 0.0
+   },
+   "replayed": 330,
+   "at": 162,
+   "moved": [
+    60,
+    0
+   ]
+  },
+  "efwired-quiet-r8": {
+   "late": 168,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 9.0,
+    "opi20": 2.0,
+    "opi21": 1.0
+   },
+   "replayed": 168,
+   "at": 56,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "efwired-quiet-r9": {
+   "late": 120,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 35.9,
+    "opi20": 0.0,
+    "opi21": 0.0
+   },
+   "replayed": 120,
+   "at": 23,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "psoff-quiet-r1": {
+   "late": 61,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 6.0,
+    "opi20": 0.0,
+    "opi21": 0.0
+   },
+   "replayed": 61,
+   "at": 44,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "psoff-quiet-r10": {
+   "late": 1605,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 27.9,
+    "opi20": 4.0,
+    "opi21": 8.0
+   },
+   "replayed": 1605,
+   "at": 217,
+   "moved": [
+    10,
+    0
+   ]
+  },
+  "psoff-quiet-r2": {
+   "late": 33,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 0.0,
+    "opi20": 0.0,
+    "opi21": 0.0
+   },
+   "replayed": 33,
+   "at": 0,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "psoff-quiet-r3": {
+   "late": 172,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 3.0,
+    "opi20": 4.0,
+    "opi21": 0.0
+   },
+   "replayed": 172,
+   "at": 60,
+   "moved": [
+    13,
+    0
+   ]
+  },
+  "psoff-quiet-r4": {
+   "late": 111,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 5.0,
+    "opi20": 0.0,
+    "opi21": 0.0
+   },
+   "replayed": 111,
+   "at": 21,
+   "moved": [
+    0,
+    3
+   ]
+  },
+  "psoff-quiet-r5": {
+   "late": 197,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 0.0,
+    "opi20": 3.0,
+    "opi21": 2.0
+   },
+   "replayed": 197,
+   "at": 53,
+   "moved": [
+    10,
+    10
+   ]
+  },
+  "psoff-quiet-r6": {
+   "late": 458,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 28.9,
+    "opi20": 5.0,
+    "opi21": 5.0
+   },
+   "replayed": 458,
+   "at": 122,
+   "moved": [
+    28,
+    34
+   ]
+  },
+  "psoff-quiet-r7": {
+   "late": 1168,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 21.9,
+    "opi20": 5.0,
+    "opi21": 4.0
+   },
+   "replayed": 1168,
+   "at": 157,
+   "moved": [
+    37,
+    31
+   ]
+  },
+  "psoff-quiet-r8": {
+   "late": 237,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 8.0,
+    "opi20": 3.0,
+    "opi21": 0.0
+   },
+   "replayed": 237,
+   "at": 116,
+   "moved": [
+    8,
+    0
+   ]
+  },
+  "psoff-quiet-r9": {
+   "late": 284,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 32.9,
+    "opi20": 3.0,
+    "opi21": 1.0
+   },
+   "replayed": 284,
+   "at": 149,
+   "moved": [
+    14,
+    9
+   ]
+  },
+  "q0-quiet-r1": {
+   "late": 19,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 1.0,
+    "opi20": 0.0,
+    "opi21": 0.0
+   },
+   "replayed": 19,
+   "at": 15,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "q0-quiet-r10": {
+   "late": 440,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 11.0,
+    "opi20": 3.0,
+    "opi21": 5.0
+   },
+   "replayed": 440,
+   "at": 93,
+   "moved": [
+    24,
+    49
+   ]
+  },
+  "q0-quiet-r2": {
+   "late": 130,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 10.0,
+    "opi20": 0.0,
+    "opi21": 1.0
+   },
+   "replayed": 130,
+   "at": 22,
+   "moved": [
+    20,
+    0
+   ]
+  },
+  "q0-quiet-r3": {
+   "late": 121,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 1.0,
+    "opi20": 0.0,
+    "opi21": 1.0
+   },
+   "replayed": 121,
+   "at": 14,
+   "moved": [
+    0,
+    3
+   ]
+  },
+  "q0-quiet-r4": {
+   "late": 381,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 0.0,
+    "opi20": 0.0,
+    "opi21": 1.0
+   },
+   "replayed": 381,
+   "at": 14,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "q0-quiet-r5": {
+   "late": 931,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 2.0,
+    "opi20": 1.0,
+    "opi21": 0.0
+   },
+   "replayed": 931,
+   "at": 128,
+   "moved": [
+    13,
+    7
+   ]
+  },
+  "q0-quiet-r6": {
+   "late": 395,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 12.0,
+    "opi20": 5.0,
+    "opi21": 0.0
+   },
+   "replayed": 395,
+   "at": 177,
+   "moved": [
+    16,
+    27
+   ]
+  },
+  "q0-quiet-r7": {
+   "late": 572,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 5.0,
+    "opi20": 3.0,
+    "opi21": 4.0
+   },
+   "replayed": 572,
+   "at": 68,
+   "moved": [
+    18,
+    10
+   ]
+  },
+  "q0-quiet-r8": {
+   "late": 327,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 16.9,
+    "opi20": 2.0,
+    "opi21": 2.0
+   },
+   "replayed": 327,
+   "at": 66,
+   "moved": [
+    8,
+    2
+   ]
+  },
+  "q0-quiet-r9": {
+   "late": 316,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 9.0,
+    "opi20": 3.0,
+    "opi21": 2.0
+   },
+   "replayed": 316,
+   "at": 93,
+   "moved": [
+    14,
+    9
+   ]
+  },
+  "q0wired-quiet-r1": {
+   "late": 65,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 0.0,
+    "opi20": 1.0,
+    "opi21": 0.0
+   },
+   "replayed": 65,
+   "at": 10,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "q0wired-quiet-r10": {
+   "late": 188,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 52.8,
+    "opi20": 3.0,
+    "opi21": 1.0
+   },
+   "replayed": 188,
+   "at": 114,
+   "moved": [
+    7,
+    3
+   ]
+  },
+  "q0wired-quiet-r2": {
+   "late": 162,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 5.0,
+    "opi20": 5.0,
+    "opi21": 0.0
+   },
+   "replayed": 162,
+   "at": 54,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "q0wired-quiet-r3": {
+   "late": 16,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 0.0,
+    "opi20": 0.0,
+    "opi21": 0.0
+   },
+   "replayed": 16,
+   "at": 0,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "q0wired-quiet-r4": {
+   "late": 14,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 0.0,
+    "opi20": 0.0,
+    "opi21": 1.0
+   },
+   "replayed": 14,
+   "at": 8,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "q0wired-quiet-r5": {
+   "late": 73,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 8.0,
+    "opi20": 2.0,
+    "opi21": 1.0
+   },
+   "replayed": 73,
+   "at": 40,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "q0wired-quiet-r6": {
+   "late": 45,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 1.0,
+    "opi20": 2.0,
+    "opi21": 0.0
+   },
+   "replayed": 45,
+   "at": 24,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "q0wired-quiet-r7": {
+   "late": 149,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 14.0,
+    "opi20": 2.0,
+    "opi21": 2.0
+   },
+   "replayed": 149,
+   "at": 69,
+   "moved": [
+    0,
+    0
+   ]
+  },
+  "q0wired-quiet-r8": {
+   "late": 137,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 8.0,
+    "opi20": 5.0,
+    "opi21": 1.0
+   },
+   "replayed": 137,
+   "at": 74,
+   "moved": [
+    6,
+    0
+   ]
+  },
+  "q0wired-quiet-r9": {
+   "late": 255,
+   "commands": 28800,
+   "givenUpPerMin": {
+    "opi14": 3.0,
+    "opi20": 2.0,
+    "opi21": 1.0
+   },
+   "replayed": 255,
+   "at": 59,
+   "moved": [
+    0,
+    0
+   ]
+  }
+ },
+ "firstUplinkMs": [
+  1.18,
+  1.19,
+  1.25,
+  1.2,
+  1.2,
+  1.04,
+  1.02,
+  1.21,
+  1.34,
+  0.9,
+  0.86,
+  0.74,
+  0.73,
+  1.22,
+  1.13,
+  1.15,
+  0.91,
+  1.01,
+  1.4,
+  1.26
+ ],
+ "driftPpm": [
+  91.6,
+  81.7,
+  85.9,
+  86.3,
+  84.9,
+  84.4,
+  86.7,
+  84.4,
+  87.1,
+  86.6,
+  82.0,
+  82.8,
+  87.7,
+  84.6,
+  84.0,
+  87.0,
+  86.9,
+  89.2,
+  83.3,
+  83.3,
+  82.9,
+  83.1,
+  83.5,
+  87.1,
+  82.0,
+  82.6,
+  84.2,
+  84.3,
+  84.7,
+  86.5,
+  86.0,
+  84.9,
+  84.8,
+  84.2,
+  84.6,
+  80.9,
+  84.3,
+  84.5,
+  85.5,
+  86.5,
+  86.4,
+  85.5,
+  82.9,
+  86.9,
+  86.7,
+  87.7,
+  84.4,
+  80.7,
+  83.2,
+  86.0,
+  89.4,
+  84.9,
+  84.9,
+  85.7,
+  83.8,
+  86.2,
+  86.6,
+  86.2,
+  82.6,
+  81.2
+ ],
+ "perMinute": {
+  "ef-quiet": {
+   "apRtsToPis": 14806.0,
+   "piBlockAcks": 11862.5,
+   "acksToAp": 112.7,
+   "apDataToPis": 3145.9
+  },
+  "efpsoff-quiet": {
+   "apRtsToPis": 14690.8,
+   "piBlockAcks": 11888.9,
+   "acksToAp": 116.2,
+   "apDataToPis": 3339.4
+  },
+  "efwired-quiet": {
+   "apRtsToPis": 11455.5,
+   "piBlockAcks": 11291.0,
+   "acksToAp": 106.6,
+   "apDataToPis": 5446.7
+  },
+  "psoff-quiet": {
+   "apRtsToPis": 10070.7,
+   "piBlockAcks": 10318.5,
+   "acksToAp": 110.2,
+   "apDataToPis": 1363.1
+  },
+  "q0-quiet": {
+   "apRtsToPis": 10121.4,
+   "piBlockAcks": 10465.2,
+   "acksToAp": 113.5,
+   "apDataToPis": 502.4
+  },
+  "q0wired-quiet": {
+   "apRtsToPis": 10542.2,
+   "piBlockAcks": 10326.2,
+   "acksToAp": 107.3,
+   "apDataToPis": 1019.2
+  }
+ },
+ "openedBy": {
+  "ef-quiet": {
+   "ACK: its RTS": 48,
+   "ACK: its CTS to itself": 10,
+   "ACK: not seen": 1073,
+   "Block Ack: its RTS": 66729,
+   "Block Ack: its CTS to itself": 42901,
+   "Block Ack: not seen": 9440
+  },
+  "efpsoff-quiet": {
+   "ACK: its RTS": 58,
+   "ACK: its CTS to itself": 10,
+   "ACK: not seen": 1099,
+   "Block Ack: its RTS": 68187,
+   "Block Ack: its CTS to itself": 41984,
+   "Block Ack: not seen": 9197
+  },
+  "efwired-quiet": {
+   "ACK: its RTS": 2,
+   "ACK: its CTS to itself": 9,
+   "ACK: not seen": 1059,
+   "Block Ack: its RTS": 94689,
+   "Block Ack: its CTS to itself": 18304,
+   "Block Ack: not seen": 331
+  },
+  "psoff-quiet": {
+   "ACK: its RTS": 4,
+   "ACK: its CTS to itself": 0,
+   "ACK: not seen": 1102,
+   "Block Ack: its RTS": 91375,
+   "Block Ack: its CTS to itself": 11441,
+   "Block Ack: not seen": 761
+  },
+  "q0-quiet": {
+   "ACK: its RTS": 1,
+   "ACK: its CTS to itself": 7,
+   "ACK: not seen": 1131,
+   "Block Ack: its RTS": 93183,
+   "Block Ack: its CTS to itself": 11053,
+   "Block Ack: not seen": 782
+  },
+  "q0wired-quiet": {
+   "ACK: its RTS": 1,
+   "ACK: its CTS to itself": 16,
+   "ACK: not seen": 1060,
+   "Block Ack: its RTS": 95183,
+   "Block Ack: its CTS to itself": 8175,
+   "Block Ack: not seen": 244
+  }
+ },
+ "frameWaitMs": [
+  1.72,
+  1.75,
+  1.84,
+  1.85,
+  1.85,
+  1.88,
+  2.08,
+  2.22,
+  2.28,
+  2.34,
+  2.84
+ ],
+ "signalDbm": {
+  "ef-quiet": {
+   "laptopRts": -40.0,
+   "apRts": -53.0,
+   "cfEnd": -41.0
+  },
+  "efpsoff-quiet": {
+   "laptopRts": -40.0,
+   "apRts": -53.0,
+   "cfEnd": -41.0
+  },
+  "efwired-quiet": {
+   "laptopRts": -40.0,
+   "apRts": -53.0,
+   "cfEnd": null
+  },
+  "psoff-quiet": {
+   "laptopRts": -40.0,
+   "apRts": -53.0,
+   "cfEnd": -42.5
+  },
+  "q0-quiet": {
+   "laptopRts": -40.0,
+   "apRts": -53.0,
+   "cfEnd": -41.0
+  },
+  "q0wired-quiet": {
+   "laptopRts": -40.0,
+   "apRts": -53.0,
+   "cfEnd": null
+  }
+ }
+}

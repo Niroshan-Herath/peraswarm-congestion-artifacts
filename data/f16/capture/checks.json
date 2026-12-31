@@ -1,0 +1,137 @@
+{
+ "nav": {
+  "ef-quiet": {
+   "all": [
+    4862,
+    3963
+   ],
+   "own BAR to another computer": [
+    3189,
+    3184
+   ],
+   "setters": {
+    "BAR of ap to opi14": [
+     1615,
+     1613
+    ],
+    "BAR of ap to opi20": [
+     1219,
+     1216
+    ],
+    "RTS of laptop to ap": [
+     732,
+     399
+    ],
+    "BAR of ap to esp0": [
+     520,
+     120
+    ],
+    "BAR of ap to opi21": [
+     355,
+     355
+    ],
+    "BAR of esp0 to ap": [
+     61,
+     51
+    ],
+    "Block Ack of ap to laptop": [
+     58,
+     13
+    ],
+    "BAR of ap to esp2": [
+     56,
+     28
+    ],
+    "data or other frame of laptop to ap": [
+     45,
+     35
+    ],
+    "BAR of esp2 to ap": [
+     38,
+     31
+    ],
+    "RTS of opi14 to ap": [
+     31,
+     24
+    ],
+    "CTS to laptop": [
+     26,
+     7
+    ],
+    "data or other frame of opi14 to ap": [
+     22,
+     18
+    ],
+    "data or other frame of opi21 to ap": [
+     20,
+     15
+    ],
+    "Block Ack of laptop to ap": [
+     15,
+     5
+    ],
+    "data or other frame of opi20 to ap": [
+     11,
+     8
+    ],
+    "data or other frame of ap to opi14": [
+     8,
+     8
+    ],
+    "ACK to laptop": [
+     7,
+     3
+    ],
+    "data or other frame of ap to esp0": [
+     6,
+     5
+    ],
+    "RTS of ap to laptop": [
+     5,
+     1
+    ],
+    "data or other frame of ap to laptop": [
+     4,
+     4
+    ],
+    "data or other frame of ap to esp2": [
+     4,
+     4
+    ],
+    "RTS of opi20 to ap": [
+     2,
+     0
+    ],
+    "CTS to opi20": [
+     1,
+     0
+    ],
+    "Block Ack of opi20 to ap": [
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "seen": {
+  "ef-quiet": {
+   "runs": 10,
+   "answered": 55811,
+   "seen": 54832,
+   "least": 92.5,
+   "most": 99.8
+  }
+ },
+ "unexplained": {
+  "ef-quiet": {
+   "late": 137558,
+   "unexplained": 4307,
+   "quartiles": [
+    94,
+    142,
+    242
+   ],
+   "timer": 395
+  }
+ }
+}

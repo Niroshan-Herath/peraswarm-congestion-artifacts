@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Command-stream probe for the paper-2 experiments (experiments/fresh/README.md).
+"""Command-stream probe for the experiments (README.md).
 
 Publishes velocity commands for N robots at a fixed rate the way the PeraSwarm back end does
 (one connection for all robots, the same topic and payload shapes), receives them on one

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Nagle's algorithm at the sender, on this host alone (paper 2, Section S3). As root, in WSL:
+# Nagle's algorithm at the sender, on this host alone (the article's supplement). As root, in WSL:
 #   bash nagle_local.sh
 # A fresh EMQX 5.8.8 broker in Docker on one core (as f6.py's), then
 #   1. f6.py's stream, QoS 0 with Nagle's algorithm on and off and QoS 1, three runs of 30 s each,

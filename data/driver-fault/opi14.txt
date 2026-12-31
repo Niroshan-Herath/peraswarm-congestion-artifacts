@@ -1,0 +1,230 @@
+The single-board computer opi14 on 28 December 2026 (its clock, UTC+5:30), as it kept it on its own disk.
+
+== The kernel's messages when its Wi-Fi driver gave its Block Ack agreement up
+2026-12-28T11:30:15+0530 kernel: Unable to handle kernel NULL pointer dereference at virtual address 0000000000000040
+2026-12-28T11:30:15+0530 kernel: Mem abort info:
+2026-12-28T11:30:15+0530 kernel:   ESR = 0x0000000096000004
+2026-12-28T11:30:15+0530 kernel:   EC = 0x25: DABT (current EL), IL = 32 bits
+2026-12-28T11:30:15+0530 kernel:   SET = 0, FnV = 0
+2026-12-28T11:30:15+0530 kernel:   EA = 0, S1PTW = 0
+2026-12-28T11:30:15+0530 kernel:   FSC = 0x04: level 0 translation fault
+2026-12-28T11:30:15+0530 kernel: Data abort info:
+2026-12-28T11:30:15+0530 kernel:   ISV = 0, ISS = 0x00000004
+2026-12-28T11:30:15+0530 kernel:   CM = 0, WnR = 0
+2026-12-28T11:30:15+0530 kernel: user pgtable: 4k pages, 48-bit VAs, pgdp=000000010ca3a000
+2026-12-28T11:30:15+0530 kernel: [0000000000000040] pgd=0000000000000000, p4d=0000000000000000
+2026-12-28T11:30:15+0530 kernel: Internal error: Oops: 0000000096000004 [#1] SMP
+2026-12-28T11:30:15+0530 kernel: Modules linked in: rfcomm algif_hash algif_skcipher af_alg bnep overlay hci_uart btqca btrtl btbcm btintel bluetooth ecdh_generic ecc sch_fq_codel lz4hc lz4 sprdbt_tty polyval_ce sunxi_cedrus(C) polyval_generic sunxi_cir rc_core videobuf2_dma_contig v4l2_mem2mem videobuf2_memops videobuf2_v4l2 videobuf2_common videodev mc zram binfmt_misc sprdwl_ng sunxi_addr cfg80211 rfkill uwe5622_bsp_sdio fuse motorcomm dw_hdmi_cec dwmac_sun8i mdio_mux display_connector
+2026-12-28T11:30:15+0530 kernel: CPU: 3 PID: 19477 Comm: kworker/u9:2 Tainted: G         C         6.1.31-sun50iw9 #1.0.2
+2026-12-28T11:30:15+0530 kernel: Hardware name: OrangePi Zero3 (DT)
+2026-12-28T11:30:15+0530 kernel: Workqueue: sprdwl_work sprdwl_do_work [sprdwl_ng]
+2026-12-28T11:30:15+0530 kernel: pstate: 80000005 (Nzcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+2026-12-28T11:30:15+0530 kernel: pc : find_ba_node+0x20/0xd8 [sprdwl_ng]
+2026-12-28T11:30:15+0530 kernel: lr : sprdwl_active_ba_node+0x24/0x130 [sprdwl_ng]
+2026-12-28T11:30:15+0530 kernel: sp : ffff80000bfa3d00
+2026-12-28T11:30:15+0530 kernel: x29: ffff80000bfa3d00 x28: dead000000000100 x27: ffff0000c259b080
+2026-12-28T11:30:15+0530 kernel: x26: ffff800000ee9c20 x25: ffff0000c33fcab8 x24: 0080000000000000
+2026-12-28T11:30:15+0530 kernel: x23: ffff0000c33fc8e0 x22: ffff0000c33fca98 x21: 0000000000000005
+2026-12-28T11:30:15+0530 kernel: x20: ffff800000eb9238 x19: ffff0000c33fca90 x18: 0000000000000000
+2026-12-28T11:30:15+0530 kernel: x17: 0000000000000011 x16: 0000000000000001 x15: 0000000000000000
+2026-12-28T11:30:15+0530 kernel: x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000001
+2026-12-28T11:30:15+0530 kernel: x11: 000000000000001b x10: 0000000000000990 x9 : ffff80000bfa3ae0
+2026-12-28T11:30:15+0530 kernel: x8 : ffff0000ff761c40 x7 : 0000000105000000 x6 : 0000004cfb184f1a
+2026-12-28T11:30:15+0530 kernel: x5 : 00ffffffffffffff x4 : ffff0000c259b0a0 x3 : 0000000000000000
+2026-12-28T11:30:15+0530 kernel: x2 : 0000000000000005 x1 : 0000000000000000 x0 : 0000000000000000
+2026-12-28T11:30:15+0530 kernel: Call trace:
+2026-12-28T11:30:15+0530 kernel:  find_ba_node+0x20/0xd8 [sprdwl_ng]
+2026-12-28T11:30:15+0530 kernel:  sprdwl_active_ba_node+0x24/0x130 [sprdwl_ng]
+2026-12-28T11:30:15+0530 kernel:  sprdwl_do_work+0x3f0/0x448 [sprdwl_ng]
+2026-12-28T11:30:15+0530 kernel:  process_one_work+0x204/0x3b0
+2026-12-28T11:30:15+0530 kernel:  worker_thread+0x148/0x4c0
+2026-12-28T11:30:15+0530 kernel:  kthread+0xdc/0xe8
+2026-12-28T11:30:15+0530 kernel:  ret_from_fork+0x10/0x20
+2026-12-28T11:30:15+0530 kernel: Code: f9000bf3 71001c5f 12001c21 54000308 (f9402013) 
+2026-12-28T11:30:15+0530 kernel: ---[ end trace 0000000000000000 ]---
+
+== The driver without send buffers: the first messages, of 107 such times until the power was cut
+2026-12-28T11:37:25+0530 kernel: [+]buf_list_alloc err, chn:10 num 1, free 0)
+2026-12-28T11:37:25+0530 kernel: sprdwl:sprdwl_intf_tx_list, 439, mbuf alloc fail
+2026-12-28T11:37:25+0530 kernel: buf_list_free(10, 0x800038200000, 0x800038200000, 0)
+2026-12-28T11:37:25+0530 kernel: sprdwl:sprdwl_handle_tx_return tx err:-12
+2026-12-28T11:37:25+0530 kernel: sprdwl:sprdwl_handle_to_send_list, 893: tx return err!
+2026-12-28T11:37:25+0530 kernel: [+]buf_list_alloc err, chn:10 num 1, free 0)
+2026-12-28T11:37:25+0530 kernel: sprdwl:sprdwl_intf_tx_list, 439, mbuf alloc fail
+2026-12-28T11:37:25+0530 kernel: buf_list_free(10, 0x800038200000, 0x800038200000, 0)
+2026-12-28T11:37:25+0530 kernel: sprdwl:sprdwl_handle_tx_return tx err:-12
+2026-12-28T11:37:25+0530 kernel: sprdwl:sprdwl_handle_to_send_list, 893: tx return err!
+
+== Every 5 s: the time, the seconds since its start, the load, and the frames that its Wi-Fi interface had received and sent
+11:28:46 up 13682 load 1.08 rx 1209968 tx 772953 dropped 0
+11:28:51 up 13687 load 1.07 rx 1210005 tx 772989 dropped 0
+11:28:57 up 13692 load 1.07 rx 1210009 tx 772994 dropped 0
+11:29:02 up 13697 load 1.06 rx 1210015 tx 773000 dropped 0
+11:29:07 up 13702 load 1.06 rx 1210021 tx 773006 dropped 0
+11:29:12 up 13707 load 1.05 rx 1210026 tx 773011 dropped 0
+11:29:17 up 13712 load 1.05 rx 1210131 tx 773114 dropped 0
+11:29:22 up 13717 load 1.04 rx 1210165 tx 773148 dropped 0
+11:29:27 up 13723 load 1.04 rx 1210170 tx 773152 dropped 0
+11:29:32 up 13728 load 1.04 rx 1210186 tx 773166 dropped 0
+11:29:37 up 13733 load 1.03 rx 1210198 tx 773175 dropped 0
+11:29:42 up 13738 load 1.03 rx 1210205 tx 773182 dropped 0
+11:29:47 up 13743 load 1.03 rx 1210215 tx 773188 dropped 0
+11:29:52 up 13748 load 1.02 rx 1210314 tx 773289 dropped 0
+11:29:57 up 13753 load 1.02 rx 1210480 tx 773383 dropped 0
+11:30:02 up 13758 load 1.02 rx 1211333 tx 773388 dropped 0
+11:30:07 up 13763 load 1.02 rx 1212162 tx 773396 dropped 0
+11:30:13 up 13768 load 1.02 rx 1213005 tx 773399 dropped 0
+11:30:18 up 13773 load 1.02 rx 1213900 tx 773404 dropped 0
+11:30:23 up 13778 load 1.01 rx 1214826 tx 773418 dropped 0
+11:30:28 up 13783 load 1.01 rx 1215743 tx 773423 dropped 0
+11:30:33 up 13788 load 1.01 rx 1216660 tx 773428 dropped 0
+11:30:38 up 13793 load 1.01 rx 1217580 tx 773436 dropped 0
+11:30:43 up 13799 load 1.01 rx 1218501 tx 773443 dropped 0
+11:30:48 up 13804 load 1.09 rx 1219419 tx 773446 dropped 0
+11:30:53 up 13809 load 1.08 rx 1220339 tx 773458 dropped 0
+11:30:58 up 13814 load 1.07 rx 1221080 tx 773463 dropped 0
+11:31:03 up 13819 load 1.07 rx 1221127 tx 773492 dropped 0
+11:31:08 up 13824 load 1.06 rx 1221290 tx 773619 dropped 0
+11:31:13 up 13829 load 1.06 rx 1221455 tx 773796 dropped 0
+11:31:18 up 13834 load 1.05 rx 1221470 tx 773809 dropped 0
+11:31:23 up 13839 load 1.05 rx 1221487 tx 773830 dropped 0
+11:31:28 up 13844 load 1.04 rx 1221518 tx 773865 dropped 0
+11:31:34 up 13849 load 1.04 rx 1221528 tx 773875 dropped 0
+11:31:39 up 13854 load 1.04 rx 1221537 tx 773885 dropped 0
+11:31:44 up 13859 load 1.03 rx 1221550 tx 773895 dropped 0
+11:31:49 up 13864 load 1.03 rx 1221564 tx 773905 dropped 0
+11:31:54 up 13869 load 1.03 rx 1221573 tx 773913 dropped 0
+11:31:59 up 13874 load 1.03 rx 1221585 tx 773923 dropped 0
+11:32:04 up 13880 load 1.02 rx 1221593 tx 773927 dropped 0
+11:32:09 up 13885 load 1.02 rx 1221604 tx 773930 dropped 0
+11:32:14 up 13890 load 1.02 rx 1221615 tx 773938 dropped 0
+11:32:19 up 13895 load 1.02 rx 1221620 tx 773942 dropped 0
+11:32:24 up 13900 load 1.02 rx 1221629 tx 773949 dropped 0
+11:32:29 up 13905 load 1.01 rx 1221633 tx 773952 dropped 0
+11:32:34 up 13910 load 1.01 rx 1221641 tx 773955 dropped 0
+11:32:39 up 13915 load 1.01 rx 1221646 tx 773958 dropped 0
+11:32:44 up 13920 load 1.01 rx 1221653 tx 773962 dropped 0
+11:32:49 up 13925 load 1.01 rx 1221657 tx 773966 dropped 0
+11:32:55 up 13930 load 1.01 rx 1221661 tx 773969 dropped 0
+11:33:00 up 13935 load 1.01 rx 1221678 tx 773973 dropped 0
+11:33:05 up 13940 load 1.01 rx 1221682 tx 773976 dropped 0
+11:33:10 up 13945 load 1.01 rx 1221686 tx 773980 dropped 0
+11:33:15 up 13950 load 1.00 rx 1221690 tx 773984 dropped 0
+11:33:20 up 13956 load 1.00 rx 1221693 tx 773987 dropped 0
+11:33:25 up 13961 load 1.00 rx 1221697 tx 773990 dropped 0
+11:33:30 up 13966 load 1.00 rx 1221700 tx 773993 dropped 0
+11:33:35 up 13971 load 1.16 rx 1221705 tx 773997 dropped 0
+11:33:40 up 13976 load 1.14 rx 1221709 tx 774001 dropped 0
+11:33:45 up 13981 load 1.13 rx 1221714 tx 774004 dropped 0
+11:33:50 up 13986 load 1.12 rx 1221718 tx 774007 dropped 0
+11:33:55 up 13991 load 1.11 rx 1221722 tx 774010 dropped 0
+11:34:00 up 13996 load 1.10 rx 1221728 tx 774014 dropped 0
+11:34:06 up 14001 load 1.09 rx 1221732 tx 774018 dropped 0
+11:34:11 up 14006 load 1.08 rx 1221736 tx 774021 dropped 0
+11:34:16 up 14011 load 1.08 rx 1221739 tx 774024 dropped 0
+11:34:21 up 14016 load 1.07 rx 1221742 tx 774027 dropped 0
+11:34:26 up 14021 load 1.06 rx 1221747 tx 774031 dropped 0
+11:34:31 up 14026 load 1.06 rx 1221751 tx 774035 dropped 0
+11:34:36 up 14032 load 1.05 rx 1221755 tx 774038 dropped 0
+11:34:41 up 14037 load 1.05 rx 1221758 tx 774041 dropped 0
+11:34:46 up 14042 load 1.04 rx 1221762 tx 774044 dropped 0
+11:34:51 up 14047 load 1.04 rx 1221767 tx 774048 dropped 0
+11:34:56 up 14052 load 1.04 rx 1221772 tx 774052 dropped 0
+11:35:01 up 14057 load 1.03 rx 1221776 tx 774056 dropped 0
+11:35:06 up 14062 load 1.03 rx 1221782 tx 774059 dropped 0
+11:35:11 up 14067 load 1.03 rx 1221785 tx 774062 dropped 0
+11:35:16 up 14072 load 1.03 rx 1221790 tx 774066 dropped 0
+11:35:22 up 14077 load 1.02 rx 1221794 tx 774070 dropped 0
+11:35:27 up 14082 load 1.02 rx 1221798 tx 774073 dropped 0
+11:35:32 up 14087 load 1.02 rx 1221801 tx 774076 dropped 0
+11:35:37 up 14092 load 1.02 rx 1221804 tx 774079 dropped 0
+11:35:42 up 14097 load 1.02 rx 1221807 tx 774082 dropped 0
+11:35:47 up 14103 load 1.01 rx 1221811 tx 774085 dropped 0
+11:35:52 up 14108 load 1.01 rx 1221814 tx 774088 dropped 0
+11:35:57 up 14113 load 1.01 rx 1221819 tx 774092 dropped 0
+11:36:02 up 14118 load 1.01 rx 1221823 tx 774096 dropped 0
+11:36:07 up 14123 load 1.01 rx 1221826 tx 774099 dropped 0
+11:36:12 up 14128 load 1.01 rx 1221831 tx 774102 dropped 0
+11:36:17 up 14133 load 1.01 rx 1221834 tx 774105 dropped 0
+11:36:22 up 14138 load 1.01 rx 1221838 tx 774108 dropped 0
+11:36:27 up 14143 load 1.01 rx 1221841 tx 774111 dropped 0
+11:36:33 up 14148 load 1.00 rx 1221845 tx 774114 dropped 0
+11:36:38 up 14153 load 1.00 rx 1221849 tx 774118 dropped 0
+11:36:43 up 14158 load 1.00 rx 1221852 tx 774121 dropped 0
+11:36:48 up 14163 load 1.00 rx 1221856 tx 774125 dropped 0
+11:36:53 up 14168 load 1.08 rx 1221885 tx 774153 dropped 0
+11:36:58 up 14173 load 1.08 rx 1221888 tx 774156 dropped 0
+11:37:03 up 14179 load 1.07 rx 1221892 tx 774159 dropped 0
+11:37:08 up 14184 load 1.06 rx 1221918 tx 774185 dropped 0
+11:37:13 up 14189 load 1.06 rx 1221926 tx 774190 dropped 0
+11:37:18 up 14194 load 1.05 rx 1221931 tx 774194 dropped 0
+11:37:23 up 14199 load 1.05 rx 1221934 tx 774197 dropped 0
+11:37:28 up 14204 load 1.05 rx 1221941 tx 774204 dropped 0
+11:37:33 up 14209 load 1.04 rx 1221949 tx 774216 dropped 0
+11:37:38 up 14214 load 1.04 rx 1221954 tx 774220 dropped 0
+11:37:43 up 14219 load 1.03 rx 1221959 tx 774229 dropped 0
+11:37:49 up 14224 load 1.03 rx 1221967 tx 774237 dropped 0
+11:37:54 up 14229 load 1.03 rx 1221972 tx 774246 dropped 0
+11:37:59 up 14234 load 1.03 rx 1221976 tx 774258 dropped 0
+11:38:04 up 14239 load 1.02 rx 1221976 tx 774263 dropped 0
+11:38:09 up 14244 load 1.02 rx 1221978 tx 774263 dropped 0
+11:38:14 up 14249 load 1.02 rx 1221986 tx 774269 dropped 0
+11:38:19 up 14254 load 1.02 rx 1221986 tx 774271 dropped 0
+11:38:24 up 14260 load 1.02 rx 1221987 tx 774271 dropped 0
+11:38:29 up 14265 load 1.02 rx 1221987 tx 774271 dropped 0
+11:38:34 up 14270 load 1.01 rx 1221992 tx 774271 dropped 0
+11:38:39 up 14275 load 1.01 rx 1221993 tx 774271 dropped 0
+11:38:44 up 14280 load 1.01 rx 1221994 tx 774272 dropped 0
+11:38:49 up 14285 load 1.01 rx 1221994 tx 774272 dropped 0
+11:38:54 up 14290 load 1.01 rx 1221998 tx 774272 dropped 0
+11:38:59 up 14295 load 1.01 rx 1222004 tx 774272 dropped 0
+11:39:04 up 14300 load 1.01 rx 1222012 tx 774272 dropped 0
+11:39:10 up 14305 load 1.01 rx 1222017 tx 774272 dropped 0
+11:39:15 up 14310 load 1.01 rx 1222020 tx 774272 dropped 0
+11:39:20 up 14315 load 1.00 rx 1222024 tx 774272 dropped 0
+11:39:25 up 14320 load 1.00 rx 1222027 tx 774272 dropped 0
+11:39:30 up 14325 load 1.00 rx 1222028 tx 774272 dropped 0
+11:39:35 up 14331 load 1.00 rx 1222028 tx 774272 dropped 0
+11:39:40 up 14336 load 1.00 rx 1222034 tx 774278 dropped 0
+11:39:45 up 14341 load 1.00 rx 1222034 tx 774279 dropped 0
+11:39:50 up 14346 load 1.00 rx 1222035 tx 774279 dropped 0
+11:39:55 up 14351 load 1.00 rx 1222035 tx 774279 dropped 0
+11:40:00 up 14356 load 1.00 rx 1222040 tx 774279 dropped 0
+11:40:05 up 14361 load 1.00 rx 1222041 tx 774279 dropped 0
+11:40:10 up 14366 load 1.24 rx 1222042 tx 774279 dropped 0
+11:40:15 up 14371 load 1.20 rx 1222042 tx 774279 dropped 0
+11:40:21 up 14376 load 1.19 rx 1222045 tx 774282 dropped 0
+11:40:26 up 14381 load 1.17 rx 1222048 tx 774286 dropped 0
+11:40:31 up 14386 load 1.16 rx 1222048 tx 774286 dropped 0
+11:40:36 up 14391 load 1.14 rx 1222049 tx 774286 dropped 0
+11:40:41 up 14396 load 1.13 rx 1222049 tx 774286 dropped 0
+11:40:46 up 14401 load 1.12 rx 1222056 tx 774286 dropped 0
+11:40:51 up 14407 load 1.11 rx 1222056 tx 774286 dropped 0
+11:40:56 up 14412 load 1.10 rx 1222057 tx 774286 dropped 0
+11:41:01 up 14417 load 1.09 rx 1222057 tx 774286 dropped 0
+11:41:06 up 14422 load 1.09 rx 1222061 tx 774286 dropped 0
+11:41:11 up 14427 load 1.08 rx 1222066 tx 774290 dropped 0
+11:41:16 up 14432 load 1.07 rx 1222066 tx 774291 dropped 0
+11:41:21 up 14437 load 1.07 rx 1222068 tx 774292 dropped 0
+11:41:26 up 14442 load 1.06 rx 1222070 tx 774297 dropped 0
+11:41:31 up 14447 load 1.06 rx 1222073 tx 774303 dropped 0
+11:41:36 up 14452 load 1.05 rx 1222073 tx 774303 dropped 0
+11:41:42 up 14457 load 1.05 rx 1222073 tx 774303 dropped 0
+11:41:47 up 14462 load 1.04 rx 1222073 tx 774303 dropped 0
+11:41:52 up 14467 load 1.04 rx 1222079 tx 774303 dropped 0
+11:41:57 up 14472 load 1.04 rx 1222079 tx 774303 dropped 0
+11:42:02 up 14477 load 1.03 rx 1222080 tx 774303 dropped 0
+11:42:07 up 14483 load 1.03 rx 1222080 tx 774303 dropped 0
+11:42:12 up 14488 load 1.03 rx 1222085 tx 774303 dropped 0
+11:42:17 up 14493 load 1.02 rx 1222089 tx 774307 dropped 0
+11:42:22 up 14498 load 1.02 rx 1222090 tx 774308 dropped 0
+11:42:27 up 14503 load 1.02 rx 1222091 tx 774308 dropped 0
+11:42:32 up 14508 load 1.02 rx 1222093 tx 774308 dropped 0
+11:42:37 up 14513 load 1.02 rx 1222098 tx 774308 dropped 0
+11:42:42 up 14518 load 1.02 rx 1222098 tx 774308 dropped 0
+11:42:47 up 14523 load 1.01 rx 1222099 tx 774308 dropped 0
+11:42:52 up 14528 load 1.01 rx 1222100 tx 774308 dropped 0
+11:42:58 up 14533 load 1.01 rx 1222105 tx 774308 dropped 0
+11:43:03 up 14538 load 1.01 rx 1222105 tx 774308 dropped 0
+11:43:08 up 14543 load 1.01 rx 1222106 tx 774308 dropped 0
+11:43:13 up 14548 load 1.01 rx 1222106 tx 774308 dropped 0

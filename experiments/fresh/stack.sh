@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Isolated PeraSwarm stacks for the paper-2 experiments (experiments/fresh/README.md). They are
-# separate from the AoI paper's stacks (experiments/aoi/stack.sh: px*), which stay untouched.
+# Isolated PeraSwarm stacks for the emulation (README.md). They are
+# separate from our earlier study's stacks (experiments/aoi/stack.sh: px*), which stay untouched.
 #
 # Stack k = its own EMQX broker (pf<k>-mq) and back end (pf<k>-api) on fixed CPUs, plus one
 # shared PostgreSQL (pf-db, a database per stack; it is only used between runs).
 #
 # The broker's listeners (bottleneck.sh emulates the robots' link on all robot ports):
 #   1883  the back end's own connection (not emulated)
-#   1884  robots, EMQX's default session settings (as in the AoI paper)
+#   1884  robots, EMQX's default session settings (as in our earlier study)
 #   1885  robots, newest command only: one QoS 1 message in flight and a queue of one, so a
 #         queued command is replaced by the next (EMQX drops the oldest message of a full queue)
 #   1886  robots, as 1884 but messages expire after EXPIRY (default 100ms) in the session

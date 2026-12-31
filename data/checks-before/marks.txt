@@ -1,0 +1,7 @@
+Service bytes set in WSL and as they arrived at the single-board computer opi14 over the Wi-Fi, 24 December 2026:
+UDP packets, 20 for each mark, as the receiver counted them.
+
+sent BE00 -> received tos 0x00 x 20
+sent CS1_ -> received tos 0x20 x 20
+sent CS7_ -> received tos 0xe0 x 20
+sent EF46 -> received tos 0xb8 x 20

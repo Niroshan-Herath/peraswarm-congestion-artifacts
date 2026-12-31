@@ -1,0 +1,945 @@
+{
+"joins": [],
+"runs": {
+"q0wired-quiet-r1": {
+"opi14": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3639,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 2928
+},
+"opi20": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3618,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 2820
+},
+"opi21": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3241,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 2482
+},
+"esp0": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2668,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 837
+},
+"esp2": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2564,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 1013
+}
+},
+"ef-quiet-r1": {
+"opi14": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3933,
+"bars": 266,
+"asked": 0,
+"declined": 0,
+"rts": 4757
+},
+"opi20": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3711,
+"bars": 303,
+"asked": 0,
+"declined": 0,
+"rts": 4814
+},
+"opi21": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3357,
+"bars": 201,
+"asked": 0,
+"declined": 0,
+"rts": 3753
+},
+"esp0": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 2751,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 770
+},
+"esp2": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 2639,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 896
+}
+},
+"efwired-quiet-r1": {
+"opi14": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4462,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 3241
+},
+"opi20": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4425,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 3118
+},
+"opi21": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3784,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 2767
+},
+"esp0": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3101,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 486
+},
+"esp2": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3147,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 442
+}
+},
+"q0-quiet-r1": {
+"opi14": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3755,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 2974
+},
+"opi20": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3711,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 2836
+},
+"opi21": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3413,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 2597
+},
+"esp0": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2832,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 690
+},
+"esp2": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2681,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 905
+}
+},
+"efwired-quiet-r2": {
+"opi14": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4323,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 3280
+},
+"opi20": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4444,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 3119
+},
+"opi21": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3704,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 2799
+},
+"esp0": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3178,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 410
+},
+"esp2": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3125,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 462
+}
+},
+"ef-quiet-r2": {
+"opi14": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4170,
+"bars": 293,
+"asked": 0,
+"declined": 0,
+"rts": 5159
+},
+"opi20": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3999,
+"bars": 325,
+"asked": 0,
+"declined": 0,
+"rts": 5280
+},
+"opi21": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3541,
+"bars": 191,
+"asked": 0,
+"declined": 0,
+"rts": 3610
+},
+"esp0": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 2794,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 793
+},
+"esp2": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 2798,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 793
+}
+},
+"q0wired-quiet-r2": {
+"opi14": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3736,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 2970
+},
+"opi20": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3790,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 2908
+},
+"opi21": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3306,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 2597
+},
+"esp0": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2888,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 635
+},
+"esp2": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2755,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 827
+}
+},
+"q0-quiet-r2": {
+"opi14": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3644,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 2904
+},
+"opi20": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3694,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 2925
+},
+"opi21": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3316,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 2621
+},
+"esp0": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2908,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 626
+},
+"esp2": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2751,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 837
+}
+},
+"ef-quiet-r3": {
+"opi14": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4055,
+"bars": 295,
+"asked": 0,
+"declined": 0,
+"rts": 4990
+},
+"opi20": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4078,
+"bars": 314,
+"asked": 0,
+"declined": 0,
+"rts": 5156
+},
+"opi21": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3457,
+"bars": 174,
+"asked": 0,
+"declined": 0,
+"rts": 3544
+},
+"esp0": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 2739,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 848
+},
+"esp2": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 2800,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 788
+}
+},
+"q0-quiet-r3": {
+"opi14": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3640,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 2904
+},
+"opi20": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3817,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 2909
+},
+"opi21": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3201,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 2642
+},
+"esp0": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2803,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 710
+},
+"esp2": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2714,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 866
+}
+},
+"efwired-quiet-r3": {
+"opi14": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4384,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 3310
+},
+"opi20": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4595,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 3104
+},
+"opi21": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3940,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 2677
+},
+"esp0": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3219,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 373
+},
+"esp2": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3104,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 485
+}
+},
+"q0wired-quiet-r3": {
+"opi14": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3773,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 3028
+},
+"opi20": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3699,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 2873
+},
+"opi21": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3422,
+"bars": 3,
+"asked": 0,
+"declined": 0,
+"rts": 2595
+},
+"esp0": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2853,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 678
+},
+"esp2": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2673,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 917
+}
+},
+"efwired-quiet-r4": {
+"opi14": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4567,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 3448
+},
+"opi20": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4245,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 3225
+},
+"opi21": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3748,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 2979
+},
+"esp0": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3331,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 265
+},
+"esp2": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3253,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 338
+}
+},
+"q0wired-quiet-r4": {
+"opi14": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3830,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 3021
+},
+"opi20": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3837,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 2935
+},
+"opi21": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3504,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 2672
+},
+"esp0": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2897,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 631
+},
+"esp2": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2749,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 834
+}
+},
+"q0-quiet-r4": {
+"opi14": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3632,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 2922
+},
+"opi20": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3680,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 2899
+},
+"opi21": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3247,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 2620
+},
+"esp0": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2706,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 792
+},
+"esp2": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2823,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 763
+}
+},
+"ef-quiet-r4": {
+"opi14": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3988,
+"bars": 261,
+"asked": 0,
+"declined": 0,
+"rts": 4790
+},
+"opi20": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3864,
+"bars": 309,
+"asked": 0,
+"declined": 0,
+"rts": 4854
+},
+"opi21": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3429,
+"bars": 180,
+"asked": 0,
+"declined": 0,
+"rts": 3486
+},
+"esp0": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 2685,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 867
+},
+"esp2": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 2776,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 783
+}
+},
+"q0-quiet-r5": {
+"opi14": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3897,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 3108
+},
+"opi20": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3891,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 3071
+},
+"opi21": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3523,
+"bars": 3,
+"asked": 0,
+"declined": 0,
+"rts": 2880
+},
+"esp0": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3019,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 512
+},
+"esp2": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2955,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 621
+}
+},
+"ef-quiet-r5": {
+"opi14": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3985,
+"bars": 269,
+"asked": 0,
+"declined": 0,
+"rts": 4833
+},
+"opi20": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3913,
+"bars": 285,
+"asked": 0,
+"declined": 0,
+"rts": 4872
+},
+"opi21": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3494,
+"bars": 178,
+"asked": 0,
+"declined": 0,
+"rts": 3473
+},
+"esp0": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 2804,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 780
+},
+"esp2": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 2809,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 784
+}
+},
+"q0wired-quiet-r5": {
+"opi14": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3656,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 3042
+},
+"opi20": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3899,
+"bars": 1,
+"asked": 0,
+"declined": 0,
+"rts": 2991
+},
+"opi21": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 3369,
+"bars": 2,
+"asked": 0,
+"declined": 0,
+"rts": 2614
+},
+"esp0": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2805,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 712
+},
+"esp2": {
+"tid": 0,
+"agreement": true,
+"blockAcks": 2829,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 744
+}
+},
+"efwired-quiet-r5": {
+"opi14": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4330,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 3286
+},
+"opi20": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 4331,
+"bars": 3,
+"asked": 0,
+"declined": 0,
+"rts": 3117
+},
+"opi21": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3843,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 2694
+},
+"esp0": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3195,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 403
+},
+"esp2": {
+"tid": 5,
+"agreement": true,
+"blockAcks": 3023,
+"bars": 0,
+"asked": 0,
+"declined": 0,
+"rts": 565
+}
+}
+}
+}

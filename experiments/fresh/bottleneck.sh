@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The robots' access link for the paper-2 experiments (experiments/fresh/README.md).
+# The robots' access link in the emulation (README.md).
 #
 # Broker -> robots: on the broker container's eth0, the robots' traffic (source ports in
 # ROBOT_PORTS: the MQTT listeners 1884-1887 over TCP, the MQTT-SN gateway 1888 over UDP) and the
@@ -7,14 +7,14 @@
 # class sets the link rate; under it, netem adds the propagation delay and the loss, and then
 # comes the queue under test:
 #   fifo     tail-drop FIFO of `limit` packets (default 1000, Linux's default txqueuelen and the
-#            depth of the AoI paper's netem link)
+#            depth of our earlier study's netem link)
 #   fqcodel  fq_codel with the same limit; target and interval scaled to the rate as OpenWrt's
 #            SQM does (target at least 1.5 MTU times, interval 100 ms plus the excess)
 #   prio     strict priority: DSCP EF first, everything else after, each a FIFO of `limit`
 # mark=ef also marks the robot listeners' packets with DSCP EF (iptables, broker side).
 #
 # Robots -> broker: on the receiving container's eth0, netem with the same delay, loss and rate,
-# as in the AoI paper's link (it carries acknowledgements, so it does not congest).
+# as in our earlier study's link (it carries acknowledgements, so it does not congest).
 # Everything else (the back end's own connection to port 1883, the EMQX API) is not impaired.
 #
 #   bottleneck.sh set   <broker> <receiver|-> "rate=1mbit delay=5ms loss=0% queue=fifo [limit=1000] [mark=ef]"

@@ -121,7 +121,39 @@ with the algorithm off, and q0-nagle and ef-nagle with it on, five times each, i
 per repeat, with the over-the-air capture (F10's build) alongside. The report adds EF's ratio to
 q0 with the algorithm on and EF with it off against on (EXTRA_PAIRS).
 
-    ~/pxenv/bin/python f8.py run [--exp f8|f8b|f8c|f8d|f8e|f9|f10|f12] [--pi-ps auto|manual] [--repeats 5] [--secs 60] [--only fq-bulk,...] [--receivers esp0,esp2]
+F13 (--exp f13) runs every mechanism and marking of F6, F8, F8b, F8d, F8e, F9 and F12 again in one
+experiment, ten times each, so that no comparison crosses experiments run hours apart, no setting
+rests on five runs, and the sender is as in emulation (TCP_NODELAY, except in the -nagle settings).
+Each repeat holds its 32 settings once, in a random order; 320 runs, about 9.5 hours. The broker
+runs with its MQTT-SN gateway throughout, as in F9, and the over-the-air capture alongside. The
+shaper's rate (12 Mbit/s) is some 60% of what the download reached without it, as in F8. sniff_split.py splits the
+capture into one part per repeat.
+
+F14 (--exp f14) does the same for F10 and F8c: unmarked and EF, out by the laptop's Wi-Fi and by its
+Ethernet, and out by the Wi-Fi with the Pis' power saving off.
+
+F16 (--exp f16) is q0 and ef on the quiet network with opi14 moved beside the laptop and the sniffer,
+where it must hear the laptop's CF-Ends: whether a Pi misses them or ignores them.
+
+F17 (--exp f17) runs F13's marked settings again under the other set of Block Ack agreements. After
+it joins the Wi-Fi, a device accepts an agreement for only the first few traffic identifiers (TIDs)
+the access point asks it about, the Pis for four and the robots for two, and declines the rest until
+it joins again. Other traffic takes three of the Pis' places and one of the robots', so only one
+priority class gets one: the first one used. In F13's first two repeats the Pis had an agreement for
+EF (TID 5) and none for voice (TID 6); from the third on, after the devices had joined again, it was
+the other way round, and what each class cost on the quiet network had changed places as well. F17
+gives EF the place: q0, ef, newest-ef, cs4, cs6 and snef on the quiet network, q0, ef, cs6 and sncs6
+under the two loads, ten times each. In F14, F16 and F17 two pings marked EF go to every device before
+each run (first), so that a device that has joined again gives EF its place, whatever run comes next.
+F17 also has ef-r2first on the quiet network, which publishes robot 2's command first in every tick
+(lead) and robot 0's second: in F13 every class in which the laptop reserves the air made the commands of
+robot 0, the first of each tick, older, and those of robot 2 not.
+
+F18 (--exp f18) is F17's counterpart on the quiet network: voice (TID 6) has the place, as in F13's
+last repeats, and the pings are marked CS6. Each of the two priority categories then has one TID with
+an agreement and one without: video CS4 (TID 4) and EF (TID 5), voice CS6 (TID 6) and CS7 (TID 7).
+
+    ~/pxenv/bin/python f8.py run [--exp f8|f8b|f8c|f8d|f8e|f9|f10|f12|f13|f14|f16|f17|f18] [--pi-ps auto|manual] [--repeats 5] [--secs 60] [--only fq-bulk,...] [--receivers esp0,esp2]
     ~/pxenv/bin/python f8.py report [<data dir>]
     ~/pxenv/bin/python f8.py compare <data dir A> <data dir B>   # each setting against q0 in A and in B (F10)
     ~/pxenv/bin/python f8.py resummarise <data dir>   # results.jsonl afresh from the runs (after a change to the summary)
@@ -153,12 +185,20 @@ PIBULK = ("opi20", "opi21", "192.168.1.21")  # the Pis' transfer: sender, receiv
 # queue: what Shaper.on() puts at the root of the Wi-Fi interface (None: its own queues)
 # pi_ps: the Pis' Wi-Fi power saving, set only in experiments that control it (f8c)
 CONDS = {"q0": dict(qos=0, ef=False, queue=None, pi_ps="on"),
+         # F6's settings of the broker (f6.CONDS and f6.ZONES), for the experiment that runs them all (F13)
+         "q1": dict(qos=1, ef=False, queue=None),
+         "newest": dict(qos=1, ef=False, queue=None, zone="newest"),
+         "expire": dict(qos=1, ef=False, queue=None, zone="expire"),
+         "newest-ef": dict(qos=1, ef=True, queue=None, zone="newest"),
          "ef": dict(qos=0, ef=True, queue=None, pi_ps="on"),
+         # lead: the robot (its number in the list) whose command is published first in every tick
+         "ef-r2first": dict(qos=0, ef=True, queue=None, lead=1),
          "psoff": dict(qos=0, ef=False, queue=None, pi_ps="off"),
          "efpsoff": dict(qos=0, ef=True, queue=None, pi_ps="off"),
          "cs1": dict(qos=0, ef="CS1", queue=None),
          "cs4": dict(qos=0, ef="CS4", queue=None),
          "cs6": dict(qos=0, ef="CS6", queue=None),
+         "cs7": dict(qos=0, ef="CS7", queue=None),
          # sn: the Pis' receivers take the commands over MQTT-SN (F9)
          "sn": dict(qos=0, ef=False, queue=None, sn=True),
          "snef": dict(qos=0, ef=True, queue=None, sn=True),
@@ -186,13 +226,36 @@ EXPERIMENTS = {"f8": dict(conds=("q0", "ef", "fq"), loads=LOADS, seed=20261227),
                # paths: every run sets the commands' way out of WSL, the Wi-Fi unless its setting says otherwise
                "f10": dict(conds=("q0", "ef", "q0wired", "efwired"), loads=("quiet",), seed=20261233, paths="wifi"),
                # nodelay: TCP_NODELAY on the publisher's socket, except in the settings marked nagle
-               "f12": dict(conds=("q0", "ef", "q0-nagle", "ef-nagle"), loads=("quiet",), seed=20261234, nodelay=True)}
+               "f12": dict(conds=("q0", "ef", "q0-nagle", "ef-nagle"), loads=("quiet",), seed=20261234, nodelay=True),
+               # F13: every mechanism, marking and load in one experiment, with the sender as in emulation.
+               # shape: the shaper's rate (Mbit/s), under the download's on the day
+               "f13": dict(cells=[(c, "quiet") for c in ("q0", "q1", "newest", "expire", "ef", "newest-ef", "fq", "cs1",
+                                                         "cs4", "cs6", "sn", "snef", "q0-nagle", "ef-nagle")]
+                           + [(c, "bulk") for c in ("q0", "q1", "newest", "expire", "ef", "newest-ef", "fqroot", "sfifo",
+                                                    "fq", "cs6", "sn", "sncs6")]
+                           + [(c, "pibulk") for c in ("q0", "ef", "fq", "cs6", "sn", "sncs6")],
+                           seed=20261235, gateway=True, nodelay=True, shape=12),
+               # F14: F10's paths and F8c's power saving in one experiment, with the sender as in emulation
+               "f14": dict(conds=("q0", "ef", "q0wired", "efwired", "psoff", "efpsoff"), loads=("quiet",), seed=20261236,
+                           paths="wifi", pi_ps=True, nodelay=True, first="EF"),
+               # F16: opi14 beside the laptop (moved by hand); otherwise F12's q0 and ef
+               "f16": dict(conds=("q0", "ef"), loads=("quiet",), seed=20261238, nodelay=True, first="EF"),
+               # F17: F13's marked settings with the Pis' agreement for EF. first: the class every device is sent
+               # before each run, so that it takes the place left if the device has joined the Wi-Fi again
+               "f17": dict(cells=[(c, "quiet") for c in ("q0", "ef", "ef-r2first", "newest-ef", "cs4", "cs6", "snef")]
+                           + [(c, ld) for ld in ("bulk", "pibulk") for c in ("q0", "ef", "cs6", "sncs6")],
+                           seed=20261239, gateway=True, nodelay=True, first="EF"),
+               # F18: the place for voice; each priority category has a TID with an agreement and one without
+               "f18": dict(conds=("q0", "ef", "cs4", "cs6", "cs7"), loads=("quiet",), seed=20261240, gateway=True,
+                           nodelay=True, first="CS6")}
 # Each pair (setting, control) also gets its own paired comparison in the report
 EXTRA_PAIRS = (("sfifo", "fq"), ("efpsoff", "psoff"), ("cs6", "ef"), ("snef", "ef"), ("sncs6", "cs6"),
-               ("efwired", "q0wired"), ("ef-nagle", "q0-nagle"), ("ef", "ef-nagle"))
+               ("efwired", "q0wired"), ("ef-nagle", "q0-nagle"), ("ef", "ef-nagle"), ("ef-r2first", "ef"))
 GATEWAY = False  # the broker runs with its MQTT-SN gateway (set by run() for experiments with gateway)
 PATHS = None  # the path of settings that give none, in experiments that set paths (set by run())
 NODELAY = False  # TCP_NODELAY on the publisher's socket (set by run() for experiments with nodelay)
+FIRST = None  # the class sent to every device before each run (set by run() for experiments with first)
+DSCP = {"EF": 46, "CS1": 8, "CS4": 32, "CS6": 48}
 RECV_SN = f"/home/orangepi/{PI_DIR}/pxrecv_sn.py"
 RECV_SN_PATTERN = "[p]ython3 " + RECV_SN  # matches the receivers, not the shell that runs pkill
 IW = "/usr/sbin/iw"
@@ -211,11 +274,26 @@ def use_data(name):
     f6.DATA = DATA
 
 
+def pi_iw(host, command, check=True, times=3) -> str:
+    """A command on a Pi between two runs, tried again when no connection comes about: over the Wi-Fi one can
+    time out."""
+    for n in range(1, times + 1):
+        try:
+            text = ssh(host, command, timeout=15, check=check)
+            if check or text.strip() or n == times:
+                return text
+        except Exception as e:  # noqa: BLE001
+            if n == times:
+                raise
+            log(f"{host}: {str(e)[-60:]}; again")
+        time.sleep(2)
+
+
 def pi_ps_get() -> dict:
     """Each Pi's Wi-Fi power saving as iw reports it, "on" or "off" (None if unreadable)."""
     out = {}
     for host in f6.PIS:
-        text = ssh(host, f"{IW} dev wlan0 get power_save", timeout=15, check=False)
+        text = pi_iw(host, f"{IW} dev wlan0 get power_save", check=False)
         out[host] = text.split(":", 1)[1].strip() if ":" in text else None
     return out
 
@@ -238,7 +316,7 @@ def pi_ps_set(state):
     for host in f6.PIS:
         s = state[host] if isinstance(state, dict) else state
         if s in ("on", "off"):
-            ssh(host, f"sudo -n {IW} dev wlan0 set power_save {s}", timeout=15)
+            pi_iw(host, f"sudo -n {IW} dev wlan0 set power_save {s}")
 
 
 def egress_dev() -> str:
@@ -435,9 +513,9 @@ class SnBus(Bus):
     """f6's Bus for F9: a listen request can send a Pi's receiver to the MQTT-SN gateway, and the
     receivers' MQTT-SN counters come back after each dump (pxrecv_sn.py's <prefix>/listen/sn)."""
 
-    def __init__(self, host):
+    def __init__(self, host, nodelay=False):
         self.sn_stats = {}
-        super().__init__(host)
+        super().__init__(host, nodelay=nodelay)
 
     def on_connect(self, c, *a):
         super().on_connect(c, *a)
@@ -555,7 +633,9 @@ def set_path(path):
     sends the subnet to a table of its own, whose one route picks the interface: WSL's mirrored
     networking keeps the main table in step with Windows' (where the Ethernet comes first) and
     removed host routes put there, but leaves this table alone. Packets from the Wi-Fi address leave
-    by either interface (checked on the adapters' counters, 25 December 2026)."""
+    by either interface (checked on the adapters' counters, 25 December 2026). Only connections that
+    the devices opened work on the cable's path: what WSL itself opens to a device there (ssh, pings)
+    gets no answer (27 December 2026), so all of that goes over the Wi-Fi's, before the path is set."""
     sh("ip", "route", "replace", lan_net(), "dev", PATH_DEVS[path], "src", f6.HOST_IP, "table", PATH_TABLE)
     if f"lookup {PATH_TABLE}" not in sh("ip", "rule", "show"):
         sh("ip", "rule", "add", "to", lan_net(), "lookup", PATH_TABLE, "priority", PATH_PRIO)
@@ -715,6 +795,12 @@ class PiBulk:
             return None
 
 
+def send_first(ips) -> list:
+    """Two pings marked with the class FIRST to every device; the addresses that did not answer."""
+    return [ip for ip in ips if " 0% packet loss" not in
+            sh("ping", "-c", "2", "-i", "0.2", "-W", "1", "-Q", str(DSCP[FIRST] << 2), ip, check=False)]
+
+
 def run_one(broker: Broker, shaper: Shaper, cond_name: str, load: str, rep: int, secs: float, pi_ps=None):
     """F6's run (f6.run_one), with the shaper, the Pis' transfer and one-segment packets. pi_ps:
     the Pis' power saving as read before the run, kept with it."""
@@ -724,12 +810,17 @@ def run_one(broker: Broker, shaper: Shaper, cond_name: str, load: str, rep: int,
     run_dir = DATA / "runs" / rid
     run_dir.mkdir(parents=True, exist_ok=True)
     path = cond.get("path", PATHS) if PATHS else None
+    with_pis = any(r["kind"] == "pi" for r in f6.RECEIVERS)
+    wifi = None
     if path:
+        if with_pis:  # over ssh, so before the path is set
+            set_path("wifi")
+            wifi = f6.wifi_state()
         set_path(path)
         shaper = Shaper(PATH_DEVS[path])  # its statistics and samples then come from the path's interface
     guard = None
     shaper.off()
-    broker.up(None, cond["ef"] is True, gateway=GATEWAY)
+    broker.up(cond.get("zone"), cond["ef"] is True, gateway=GATEWAY)
     mark_rule = mark(broker, cond["ef"]) if isinstance(cond["ef"], str) else None
     # With the gateway, a marking marks its datagrams as well (after the TCP rule, which marked() reads)
     udp_rule = mark_udp(broker, "EF" if cond["ef"] is True else cond["ef"]) if GATEWAY and cond["ef"] else None
@@ -747,11 +838,12 @@ def run_one(broker: Broker, shaper: Shaper, cond_name: str, load: str, rep: int,
         sessions = {n: {k: by_cid.get(cid, {}).get(k) for k in f6.SESSION_FIELDS} for n, cid in cids.items()}
         peers = {f"{by_cid[cid]['ip_address']}:{by_cid[cid]['port']}": n for n, cid in cids.items()
                  if cid in by_cid and by_cid[cid].get("ip_address")}
-        bus = SnBus(broker.ip) if GATEWAY else Bus(broker.ip, nodelay=nodelay)
+        bus = (SnBus if GATEWAY else Bus)(broker.ip, nodelay=nodelay)
         order = list(f6.BY_NAME)  # robot k's commands go to receiver k of the full list, as in F6
         plan = {r["name"]: f6.TOPICS[order.index(r["name"])] for r in f6.RECEIVERS}
         acks = bus.listen(plan, cond["qos"], sn=sn_names) if GATEWAY else bus.listen(plan, cond["qos"])
-        wifi = f6.wifi_state() if any(r["kind"] == "pi" for r in f6.RECEIVERS) else {}
+        if wifi is None:
+            wifi = f6.wifi_state() if with_pis else {}
         route = routes_now()
         if path:
             guard = PathGuard(path).start()
@@ -772,7 +864,7 @@ def run_one(broker: Broker, shaper: Shaper, cond_name: str, load: str, rep: int,
         capture_mark(f"start {rid} {now_us()}")
         wall0 = time.time()
         t_start = now_us()
-        stamps, late = bus.stream(cond["qos"], secs)
+        stamps, late = bus.stream(cond["qos"], secs, cond.get("lead", 0))
         t_end = now_us()
         wall1 = time.time()
         capture_mark(f"end {rid} {t_end}")
@@ -810,7 +902,7 @@ def run_one(broker: Broker, shaper: Shaper, cond_name: str, load: str, rep: int,
         raise RuntimeError(f"incomplete recordings from {incomplete}")
     diff = {k: m1[k] - m0.get(k, 0) for k in m1 if isinstance(m1[k], (int, float)) and m1[k] != m0.get(k, 0)}
     shape = bool(cond["queue"] and cond["queue"].startswith("htb"))
-    run = dict(id=rid, cond=cond_name, load=load, rep=rep, qos=cond["qos"], zone=None, ef=cond["ef"], shape=shape,
+    run = dict(id=rid, cond=cond_name, load=load, rep=rep, qos=cond["qos"], zone=cond.get("zone"), ef=cond["ef"], shape=shape,
                shapeMbit=SHAPE_MBIT if shape else None, queue=cond["queue"], dev=shaper.dev, hz=f6.HZ, n=len(plan), secs=secs,
                startedUs=t_start, endedUs=t_end, stamps=stamps, lateTicksMs=late, acks=acks, sessions=sessions,
                receivers={r["name"]: {k: v for k, v in r.items() if k != "name"} for r in f6.RECEIVERS},
@@ -820,7 +912,7 @@ def run_one(broker: Broker, shaper: Shaper, cond_name: str, load: str, rep: int,
                qdisc=qdisc_delta(q0, q1, t_end - t_start), qSamples=q_samples, qBacklog=backlog_summary(q_samples),
                piPs=pi_ps, markRule=mark_rule, peers=peers, tcpPre=tcp0, tcpPost=tcp1, tcp=tcp_delta(tcp0, tcp1, peers),
                hostIp=f6.HOST_IP, route=route, path=path, pathDev=PATH_DEVS.get(path), pathFixesUs=fixes,
-               senderNodelay=nodelay, wall=[wall0, wall1], at=time.strftime("%FT%T"))
+               senderNodelay=nodelay, firstClass=FIRST, lead=cond.get("lead", 0), wall=[wall0, wall1], at=time.strftime("%FT%T"))
     if GATEWAY:
         run.update(sn=bool(cond.get("sn")), snNames=sn_names, snStats=sn_stats, gwPre=gw0, gwPost=gw1, udpPre=udp0,
                    udpPost=udp1, markRuleUdp=udp_rule,
@@ -835,7 +927,8 @@ def summary(r):
            "bulkFrom": r["bulkFrom"], "bulkTcp": r["bulkTcp"], "qdisc": r["qdisc"], "qBacklog": r["qBacklog"],
            "piPs": r["piPs"], "streamUs": r["endedUs"] - r["startedUs"], "markRule": r.get("markRule"),
            "brokerTcp": tcp_by_device(r), "hostIp": r.get("hostIp"), "route": r.get("route"), "path": r.get("path"),
-           "pathFixes": len(r.get("pathFixesUs") or []), "wall": r.get("wall"), "senderNodelay": r.get("senderNodelay")}
+           "pathFixes": len(r.get("pathFixesUs") or []), "wall": r.get("wall"), "senderNodelay": r.get("senderNodelay"),
+           "firstClass": r.get("firstClass")}
     if "sn" in r:  # F9
         pre, post = r.get("udpPre") or {}, r.get("udpPost") or {}
         out.update(sn=r["sn"], markRuleUdp=r.get("markRuleUdp"), markedUdp=r.get("markedUdp"), snStats=r.get("snStats"),
@@ -864,11 +957,13 @@ def sn_brief(s) -> str:
 
 
 def run(a):
-    global GATEWAY, PATHS, NODELAY
+    global GATEWAY, PATHS, NODELAY, FIRST, SHAPE_MBIT
     exp = EXPERIMENTS[a.exp]
     GATEWAY = bool(exp.get("gateway"))
     PATHS = exp.get("paths")
     NODELAY = bool(exp.get("nodelay"))
+    FIRST = exp.get("first")
+    SHAPE_MBIT = exp.get("shape", SHAPE_MBIT)
     use_data(a.exp)
     DATA.mkdir(parents=True, exist_ok=True)
     if a.receivers:
@@ -923,6 +1018,11 @@ def run(a):
         broker.up(None, False, gateway=GATEWAY)
         if with_pis:
             (sn_receivers_start if GATEWAY else f6.pi_receivers_start)()
+        ips = []
+        if FIRST:
+            cids = broker.wait_receivers([r["name"] for r in f6.RECEIVERS])
+            ips = sorted({c["ip_address"] for c in broker.clients() if c["clientid"] in cids.values()})
+            log(f"{FIRST} goes first: two pings marked with it to each of {len(ips)} devices before every run")
         for i, (c, ld, rep) in enumerate(jobs, 1):
             rid = f6.run_id(c, ld, rep)
             if rid in done:
@@ -930,8 +1030,10 @@ def run(a):
             if (DATA / "STOP").exists():
                 log("STOP")
                 break
+            if PATHS:
+                set_path("wifi")  # for the power saving's ssh and the pings, whatever path the last run took
             ps = None
-            want = CONDS[c].get("pi_ps") if exp.get("pi_ps") else None
+            want = CONDS[c].get("pi_ps", "on") if exp.get("pi_ps") else None
             if want:
                 if a.pi_ps == "auto":
                     pi_ps_set(want)
@@ -940,6 +1042,10 @@ def run(a):
                 if any(v != want for v in ps.values()):
                     log(f"[{i}/{len(jobs)}] {rid}: the Pis' power saving is {ps}, not {want}; stopping")
                     break
+            if ips:
+                quiet = send_first(ips)
+                if quiet:
+                    log(f"[{i}/{len(jobs)}] {rid}: {len(quiet)} devices did not answer both pings")
             t0 = time.monotonic()
             for attempt in (1, 2):
                 try:
@@ -962,6 +1068,9 @@ def run(a):
                             f.write(json.dumps({"id": rid, "error": str(e)[:500], "at": time.strftime("%FT%T")}) + "\n")
                     time.sleep(5)
     finally:
+        if PATHS:
+            clear_path()
+            log(f"paths cleared; WSL's routes now: {routes_now()}")
         if ps0 and a.pi_ps == "auto":
             try:
                 pi_ps_set(ps0)
@@ -973,9 +1082,6 @@ def run(a):
         shaper.off()
         for d, n in gso0.items():
             set_gso_max_segs(d, n)
-        if PATHS:
-            clear_path()
-            log(f"paths cleared; WSL's routes now: {routes_now()}")
         bus = None
         try:
             broker.up(None, False, gateway=GATEWAY)
@@ -1048,9 +1154,10 @@ def report_transfers(path: Path, rows):
     shaped = [r for r in loaded if r.get("shape") and r["load"] == "bulk"]
     rates = [x for x in (queue_mbps(path, r) for r in shaped) if x]
     if rates:
-        verdict = ("so the shaper was the bottleneck" if min(rates) >= 0.95 * SHAPE_MBIT else
+        rate = max(r["shapeMbit"] for r in shaped)
+        verdict = ("so the shaper was the bottleneck" if min(rates) >= 0.95 * rate else
                    "below its rate in some runs, where the Wi-Fi was the bottleneck instead")
-        print(f"\nBehind the laptop's download, the shaper ({SHAPE_MBIT} Mbit/s) sent {min(rates):.1f}–{max(rates):.1f} "
+        print(f"\nBehind the laptop's download, the shaper ({rate} Mbit/s) sent {min(rates):.1f}–{max(rates):.1f} "
               f"Mbit/s of frames, the commands included, and the download's TCP payload ran at "
               f"{min(r['bulkMbps'] for r in shaped):.1f}–{max(r['bulkMbps'] for r in shaped):.1f} Mbit/s; {verdict}.")
 
@@ -1249,7 +1356,7 @@ def report_paths(rows):
 
     import numpy as np
     from scipy import stats as st
-    shared = str(f6.HERE.parent / "aoi" / "analysis")  # the AoI paper's statistics (stats.py)
+    shared = str(f6.HERE.parent / "aoi" / "analysis")  # our earlier study's statistics (stats.py)
     if shared not in sys.path:
         sys.path.insert(0, shared)
     from stats import holm
@@ -1378,7 +1485,7 @@ def compare(a):
 
     import numpy as np
     from scipy import stats as st
-    shared = str(f6.HERE.parent / "aoi" / "analysis")  # the AoI paper's statistics (stats.py)
+    shared = str(f6.HERE.parent / "aoi" / "analysis")  # our earlier study's statistics (stats.py)
     if shared not in sys.path:
         sys.path.insert(0, shared)
     from stats import holm

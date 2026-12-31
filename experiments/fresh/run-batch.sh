@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Plans and runs a batch of paper-2 experiments on the stacks, resumably, detached from the
+# Plans and runs a batch of the emulation's experiments on the stacks, resumably, detached from the
 # terminal (so it keeps going when the shell that started it ends; WSL itself must be kept
 # running, e.g. by a `wsl.exe ... sleep infinity` on the Windows side).
 #   run-batch.sh <batch name> <stacks> <experiment>...

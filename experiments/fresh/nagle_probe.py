@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Nagle's algorithm at the sender, on this host alone (paper 2, Section S3; nagle_local.sh runs it).
+"""Nagle's algorithm at the sender, on this host alone (the article's supplement; nagle_local.sh runs it).
 
 f6.py's command stream (ten topics a tick at 60 Hz on one connection, the same payloads, paho,
 MQTT 3.1.1) to a broker, received by one paho client per topic, each in a process of its own on

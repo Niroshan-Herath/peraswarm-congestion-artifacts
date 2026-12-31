@@ -6,11 +6,13 @@
 #              QPC (us), UTC (ms), the bytes written so far, the marker's text
 # -Macs names a local file of "name address role" lines (role 0 the access point, 1 a device; # starts
 # a comment). Only the addresses and roles go to the board, which keeps them in RAM only. Stops when
-# -StopFlag appears, or after -Seconds.
+# -StopFlag appears, or after -Seconds. -Undecoded also keeps the times, lengths and strengths of the
+# frames the board sees but cannot decode (F13). -FollowChannel asks Windows every 30 s for the
+# network's channel, and moves the board if the access point has changed it (a marker records each move).
 #   powershell -File sniff_capture.ps1 -Port COM6 -Macs <file> -Channel 7 -Out <dir>\cap -StopFlag <dir>\STOP
 param([string]$Port = 'COM6', [int]$Baud = 921600, [Parameter(Mandatory)][string]$Out,
       [Parameter(Mandatory)][string]$Macs, [int]$Channel = 7, [int]$MarkPort = 5578, [string]$StopFlag = '',
-      [int]$Seconds = 0, [switch]$Reset)
+      [int]$Seconds = 0, [switch]$Reset, [switch]$Undecoded, [switch]$FollowChannel)
 $ErrorActionPreference = 'Stop'
 $sp = New-Object System.IO.Ports.SerialPort $Port, $Baud
 $sp.ReadBufferSize = 4MB
@@ -53,10 +55,16 @@ foreach ($l in Get-Content $Macs) {
   $f = ($l -replace '#.*$', '').Trim() -split '\s+'
   if ($f.Count -ge 3) { Send-Line ("M {0} {1}" -f $f[1], $f[2]) }
 }
+Send-Line "U $([int][bool]$Undecoded)"
 Send-Line '?'
 Send-Line 'G'
 $t0 = Get-Date
 $nextIdx = 0
+$nextCh = (Get-Us) + 30000000
+function Get-Channel {
+  $m = (netsh wlan show interfaces) | Select-String '^\s*Channel\s*:\s*(\d+)' | Select-Object -First 1
+  if ($m) { [int]$m.Matches[0].Groups[1].Value } else { 0 }
+}
 try {
   while ($true) {
     $did = Save-Input
@@ -70,6 +78,16 @@ try {
         $text = $r.ReadLine()
         $mk.WriteLine(("{0},{1},{2},{3}" -f (Get-Us), (Get-UtcMs), $total, $text))
       } catch {} finally { $c.Close() }
+    }
+    if ($FollowChannel -and $now -ge $nextCh) {
+      $ch = 0
+      try { $ch = Get-Channel } catch {}  # a failed look must not end the capture
+      if ($ch -ge 1 -and $ch -le 13 -and $ch -ne $Channel) {
+        $sp.Write("C $ch`n")
+        $mk.WriteLine(("{0},{1},{2},channel {3} to {4}" -f (Get-Us), (Get-UtcMs), $total, $Channel, $ch))
+        $Channel = $ch
+      }
+      $nextCh = (Get-Us) + 30000000
     }
     if ($StopFlag -and (Test-Path $StopFlag)) { break }
     if ($Seconds -gt 0 -and ((Get-Date) - $t0).TotalSeconds -ge $Seconds) { break }

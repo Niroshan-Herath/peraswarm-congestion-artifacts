@@ -15,6 +15,7 @@ authors:
 repository-code: "https://github.com/Niroshan-Herath/peraswarm-congestion-artifacts"
 license: MIT
 version: "1.0.0"
+doi: 10.5281/zenodo.25648959
 keywords:
   - MQTT
   - age of information

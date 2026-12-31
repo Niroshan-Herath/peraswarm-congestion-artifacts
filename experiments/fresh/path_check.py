@@ -1,27 +1,28 @@
-"""F10's check: each run's commands left the laptop by the intended adapter (its byte counters during
-the stream), and every receiver got its commands.
+"""F10's and F14's check: each run's commands left the laptop by the intended adapter (the adapters' byte
+counters, second by second during the stream), and every receiver got its commands. The commands are a steady
+stream, so the median second tells: a burst of the laptop's other traffic does not count.
 
     python3 path_check.py <data dir> <adapters_log.ps1's CSV>
 Exit 1 if any run fails.
 """
 import csv
 import json
+import statistics
 import sys
 from pathlib import Path
 
 data, csv_path = Path(sys.argv[1]), sys.argv[2]
 series = {}
 for row in csv.reader(open(csv_path)):
-    if len(row) == 4 and row[0].isdigit():
+    if len(row) >= 4 and row[0].isdigit():
         series.setdefault(row[1], []).append((int(row[0]) / 1000, int(row[3])))
 
 
 def rate(name, t0, t1):
-    """Bytes sent per second between the first and last samples inside [t0, t1]."""
+    """Bytes sent in the median second of the samples inside [t0, t1]."""
     s = [x for x in series.get(name, []) if t0 <= x[0] <= t1]
-    if len(s) < 2 or s[-1][0] <= s[0][0]:
-        return None
-    return (s[-1][1] - s[0][1]) / (s[-1][0] - s[0][0])
+    v = [(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(s, s[1:]) if b[0] > a[0]]
+    return statistics.median(v) if v else None
 
 
 results = {}

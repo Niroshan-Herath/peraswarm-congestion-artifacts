@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Writes the jobs of one or more paper-2 experiments as JSON lines (runner.mjs runs them).
+// Writes the jobs of one or more of the emulation's experiments as JSON lines (runner.mjs runs them).
 //
 //   node plan.mjs <experiment>... > plan.jsonl
 //
-// All runs: 10 virtual robots, 60 s, the AoI paper's arena; seeds block the comparisons between
+// All runs: 10 virtual robots, 60 s, our earlier study's arena; seeds block the comparisons between
 // links and mechanisms. sample: the queues are sampled during the run (sampler.py).
 //   pilot     one run of each kind, to check the set-up
 //   pilot2    the bulk-transfer links again, after the link was changed to one segment per packet
@@ -21,7 +21,7 @@ import { jobId, LINKS } from './design.mjs'
 
 const seeds = (from, count) => Array.from({ length: count }, (_, i) => from + i)
 const SEEDS = seeds(5001, 10)
-const MOVING = ['walk', 'flock'] // the behaviours the AoI paper found harmed
+const MOVING = ['walk', 'flock'] // the behaviours our earlier study found harmed
 const ALL_LINKS = Object.keys(LINKS)
 const RATE_LIMITED = ['bw1', 'bw05', 'bulk2', 'bulk10']
 

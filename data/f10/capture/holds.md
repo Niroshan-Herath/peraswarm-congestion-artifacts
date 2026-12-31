@@ -55,17 +55,32 @@ The access point's BARs: per setting, device kind and TID, how many; the RTS to 
 
 ## 3. The Pis' late commands against the skipped frames
 
-Each run's clocks aligned by the laptop's uplink of each tick: ef-quiet-r1: 1365/3600 ticks, spread 3.0 ms, drift 73 ppm; ef-quiet-r2: 1506/3600 ticks, spread 3.1 ms, drift 70 ppm; ef-quiet-r3: 1530/3600 ticks, spread 2.9 ms, drift 72 ppm; ef-quiet-r4: 1471/3600 ticks, spread 3.1 ms, drift 70 ppm; ef-quiet-r5: 1518/3600 ticks, spread 3.4 ms, drift 68 ppm.
+The clocks of 20 runs aligned by the capture's own records; the sniffer's drifts 82 to 84 ppm against the host's.
+
+A check, not used for it: in the 10 q0 and ef runs on the quiet network sent by the Wi-Fi, the laptop's first acknowledged uplink came 1.4 to 1.7 ms after a tick's send time (each run's 5th percentile; median 1.5).
 
 Per setting: of the commands over 60 ms late at a Pi's receivers (and of all its commands), the share that arrived 95-125 ms after a frame the access point skipped for that Pi, against the same with the skips moved 25 ms; the share of skips followed 95-125 ms later by a late command at the Pi.
 
 | Setting | Late commands | After a skip | Skips moved | All commands | After a skip | Skips moved | Skips followed by a late command |
 |---|---|---|---|---|---|---|---|
-| ef-quiet | 59110 | 0.297 | 0.069 | 144000 | 0.188 | 0.063 | 0.392 (3804) |
+| ef-quiet | 59110 | 0.621 | 0.046 | 144000 | 0.362 | 0.065 | 0.804 (3804) |
 
 The late commands' arrival less every skip on their Pi in the 300 ms before it, in 2 ms bins from 80 ms (count; with the skips moved in brackets):
 
-- ef-quiet: 80: 1208 (2611), 82: 710 (4112), 84: 486 (3238), 86: 392 (2213), 88: 372 (1266), 90: 345 (609), 92: 342 (390), 94: 370 (311), 96: 461 (213), 98: 730 (217), 100: 591 (220), 102: 285 (230), 104: 1254 (212), 106: 3670 (180), 108: 3901 (147), 110: 2664 (151), 112: 1721 (182), 114: 860 (209), 116: 470 (307), 118: 349 (394), 120: 254 (541), 122: 208 (484), 124: 201 (482), 126: 249 (432), 128: 225 (361), 130: 195 (288), 132: 157 (249), 134: 146 (311), 136: 178 (404), 138: 177 (502)
+- ef-quiet: 80: 109 (8305), 82: 162 (5667), 84: 216 (3249), 86: 187 (1498), 88: 161 (875), 90: 126 (628), 92: 123 (420), 94: 121 (289), 96: 185 (192), 98: 216 (206), 100: 1778 (218), 102: 8072 (192), 104: 9878 (128), 106: 6771 (109), 108: 4470 (110), 110: 2187 (117), 112: 1123 (106), 114: 728 (147), 116: 527 (258), 118: 340 (249), 120: 233 (241), 122: 194 (207), 124: 220 (187), 126: 201 (202), 128: 170 (203), 130: 112 (268), 132: 105 (307), 134: 112 (365), 136: 119 (316), 138: 100 (344)
+
+The driver's logic replayed on the frames each Pi acknowledged (a window of 64 frames, a timeout of 104 ms), in the TID that carried its commands. Of the commands over 60 ms late at the Pis' receivers, the share that arrived -4 to +20 ms from a moment at which it let held frames go, and at a timeout; the same with those moments moved; the range over the runs with 100 late commands or more; how often it let frames go, by the reason; and the timeouts followed by a late command within 20 ms, by their number in a row. Settings with fewer than 100 late commands are left out.
+
+| Setting | Late commands | At a release | At a timeout | Moved 25 ms | Moved 50 ms | Per run | Timeouts | Filled | Window | 1st followed | 2nd | 3rd | later |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ef-quiet | 59110 | 0.968 | 0.968 | 0.008 | 0.005 | 0.942-0.990 (5) | 3799 | 0 | 0 | 0.995 (2882) | 0.970 (668) | 0.952 (168) | 0.889 (81) |
+| q0wired-quiet | 148 | 0.000 | 0.000 | 0.000 | 0.000 | – | 0 | 0 | 0 | – | – | – | – |
+
+The share at a release with the replay's window (frames) or timeout (ms) changed, over the Pis with 100 late commands or more in a run, on the quiet network:
+
+| Setting | Late commands | 16, 104 ms | 32, 104 ms | 48, 104 ms | 96, 104 ms | 128, 104 ms | 64, 96 ms | 64, 100 ms | 64, 108 ms | 64, 112 ms |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ef-quiet | 59110 | 0.851 | 0.967 | 0.968 | 0.968 | 0.968 | 0.723 | 0.904 | 0.520 | 0.111 |
 
 ## 4. Over the air: pauses in the frames newly acknowledged
 
@@ -100,7 +115,7 @@ A CF-End ends a TXOP early and resets the NAV of every station that hears it. Pe
 
 ## 7. The devices' NAV, modelled
 
-Per setting and device kind: the share of the access point's RTS answered (in brackets: how many), for first attempts and retries, when the device's NAV as modelled from the kept frames was idle in both models, idle only because a CF-End reset it (freed by a CF-End), and busy in both. CTS frames are kept without their Duration and frames the sniffer cannot decode are missing, so the model sets the NAV less than the devices may.
+Per setting and device kind: the share of the access point's RTS answered (in brackets: how many), for first attempts and retries, when the device's NAV as modelled from the kept frames was idle in both models, idle only because a CF-End reset it (freed by a CF-End), and busy in both. Frames the sniffer cannot decode are missing (and the captures of F9-F12 keep CTS and ACK frames without their Duration), so the model sets the NAV less than the devices may.
 
 | Setting | Devices | Attempt | Idle in both | Freed by a CF-End | Busy in both |
 |---|---|---|---|---|---|

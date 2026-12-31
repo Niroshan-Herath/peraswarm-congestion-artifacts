@@ -34,10 +34,12 @@ network and behind a bulk download to opi21, in a new random order per repeat. A
 broker container (pf-hw-mq) takes host port 1883, and px1-mq is stopped meanwhile; here one
 broker serves all the runs, and EF is a marking rule switched on and off between runs.
 
-    ~/pxenv/bin/python f7.py run [--repeats 5] [--secs 60] [--only q0-quiet,...] [--no-drive | --serial DIR]
+F15 (--exp f15) repeats F7 with TCP_NODELAY on the sender, as the back end set it in emulation.
+
+    ~/pxenv/bin/python f7.py run [--exp f7|f15] [--repeats 5] [--secs 60] [--only q0-quiet,...] [--no-drive | --serial DIR]
     ~/pxenv/bin/python f7.py report [<data dir>] [--serial DIR]
 
-Data: $PXFRESH/f7 (default ~/pxfresh/f7): results.jsonl, runs/<run>/run.json, robots.json (the
+Data: $PXFRESH/<exp> (default ~/pxfresh/f7): results.jsonl, runs/<run>/run.json, robots.json (the
 programs the robots stored before). Stop after the running run: touch $PXFRESH/f7/STOP.
 """
 import argparse
@@ -46,6 +48,7 @@ import json
 import math
 import os
 import random
+import socket
 import subprocess
 import threading
 import time
@@ -64,6 +67,9 @@ SENSE_HZ = 10
 SYNC_ROUNDS = 120
 BULK_LEAD_S = 10
 CONDS = {"q0": dict(ef=False), "ef": dict(ef=True)}
+# nodelay: TCP_NODELAY on the sender's socket (paho leaves Nagle's algorithm on)
+EXPERIMENTS = {"f7": dict(seed=20261227, nodelay=False), "f15": dict(seed=20261237, nodelay=True)}
+NODELAY = False  # set by run()
 LOADS = ("quiet", "bulk")
 SPEEDS = (0.05, 0.10)  # m/s, switching every SWITCH_MS of the tag
 STILL = (0, 0)  # --no-drive: integers, so that the program's JSON (and so its hash) reads "0"
@@ -160,6 +166,8 @@ class Bus:
             raise RuntimeError("the bus did not connect")
 
     def on_connect(self, c, *_):
+        if NODELAY:
+            c.socket().setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         p = "peraswarm/robot/+/"
         c.subscribe([(p + "log", 0), (p + "status", 0), (p + "program/ack", 1), (p + "tsync/r", 0)])
         self.up.set()
@@ -337,7 +345,8 @@ def run_one(broker, cond_name, load, rep, secs):
     run = dict(id=rid_, cond=cond_name, load=load, rep=rep, ef=cond["ef"], secs=secs, senseHz=SENSE_HZ, program=PROGRAM["hash"],
                speeds=list(SPEEDS), stamps=stamps, lateTicksMs=late, startedUs=started, stoppedUs=stopped, logs=logs, status=status,
                syncPre=sync_pre, syncPost=sync_post, metrics=diff, bulkMbps=bulk_mbps,
-               markedPackets=None if marked1 is None else marked1[0] - marked0[0], at=time.strftime("%FT%T"))
+               markedPackets=None if marked1 is None else marked1[0] - marked0[0], senderNodelay=NODELAY,
+               at=time.strftime("%FT%T"))
     (run_dir / "run.json").write_text(json.dumps(run))
     p = subprocess.run(["docker", "logs", "--since", since, f6.MQ], capture_output=True, text=True, timeout=30)
     (run_dir / "broker.log").write_text((p.stdout + p.stderr)[-20000:])
@@ -365,7 +374,10 @@ def setup(broker):
 
 
 def run(a):
-    global SPEEDS, PROGRAM
+    global SPEEDS, PROGRAM, NODELAY, DATA
+    exp = EXPERIMENTS[a.exp]
+    NODELAY = exp["nodelay"]
+    DATA = f6.DATA = DATA.parent / a.exp
     if a.serial:
         SPEEDS = STILL
         PROGRAM = change_probe()
@@ -373,7 +385,7 @@ def run(a):
         SPEEDS = STILL
         PROGRAM = probe_program(STILL)
     DATA.mkdir(parents=True, exist_ok=True)
-    rnd = random.Random(20261227)
+    rnd = random.Random(exp["seed"])
     only = set(a.only.split(",")) if a.only else None
     jobs = []
     for rep in range(1, a.repeats + 1):
@@ -830,6 +842,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
+    r.add_argument("--exp", choices=EXPERIMENTS, default="f7")
     r.add_argument("--repeats", type=int, default=5)
     r.add_argument("--secs", type=float, default=60)
     r.add_argument("--only", default="")

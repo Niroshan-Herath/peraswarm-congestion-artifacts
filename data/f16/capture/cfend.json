@@ -1,0 +1,11719 @@
+{
+ "runs": {
+  "ef-quiet-r1": {
+   "answers": {
+    "hidden exchange": {
+     "opi14": [
+      135,
+      3
+     ],
+     "opi20": [
+      212,
+      21
+     ],
+     "opi21": [
+      159,
+      43
+     ]
+    },
+    "hidden exchange, after another's unanswered RTS": {
+     "opi14": [
+      3,
+      3
+     ],
+     "opi20": [
+      21,
+      20
+     ],
+     "opi21": [
+      43,
+      43
+     ]
+    },
+    "hidden exchange, first asked": {
+     "opi14": [
+      132,
+      0
+     ],
+     "opi20": [
+      191,
+      1
+     ],
+     "opi21": [
+      116,
+      0
+     ]
+    },
+    "hidden first try": {
+     "opi14": [
+      88,
+      23
+     ],
+     "opi20": [
+      48,
+      26
+     ],
+     "opi21": [
+      24,
+      19
+     ]
+    },
+    "hidden first try, after another's unanswered RTS": {
+     "opi20": [
+      11,
+      11
+     ],
+     "opi21": [
+      9,
+      9
+     ]
+    },
+    "hidden first try, after others' answered RTS": {
+     "opi20": [
+      12,
+      12
+     ],
+     "opi21": [
+      10,
+      10
+     ]
+    },
+    "hidden first try, first asked": {
+     "opi14": [
+      88,
+      23
+     ],
+     "opi20": [
+      25,
+      3
+     ],
+     "opi21": [
+      5,
+      0
+     ]
+    },
+    "hidden first try, to it": {
+     "opi14": [
+      88,
+      23
+     ],
+     "opi20": [
+      25,
+      3
+     ],
+     "opi21": [
+      5,
+      0
+     ]
+    },
+    "hidden try to a robot": {
+     "opi14": [
+      232,
+      6
+     ],
+     "opi20": [
+      150,
+      13
+     ],
+     "opi21": [
+      77,
+      10
+     ]
+    },
+    "hidden try to a robot, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      9,
+      9
+     ],
+     "opi21": [
+      9,
+      9
+     ]
+    },
+    "hidden try to a robot, after others' answered RTS": {
+     "opi20": [
+      2,
+      2
+     ]
+    },
+    "hidden try to a robot, first asked": {
+     "opi14": [
+      231,
+      5
+     ],
+     "opi20": [
+      139,
+      2
+     ],
+     "opi21": [
+      68,
+      1
+     ]
+    },
+    "idle": {
+     "opi14": [
+      38,
+      12
+     ],
+     "opi20": [
+      45,
+      23
+     ],
+     "opi21": [
+      30,
+      23
+     ]
+    },
+    "idle, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      7,
+      6
+     ],
+     "opi21": [
+      11,
+      11
+     ]
+    },
+    "idle, first asked": {
+     "opi14": [
+      37,
+      11
+     ],
+     "opi20": [
+      38,
+      17
+     ],
+     "opi21": [
+      19,
+      12
+     ]
+    },
+    "in a chain": {
+     "opi14": [
+      96,
+      84
+     ],
+     "opi20": [
+      71,
+      70
+     ],
+     "opi21": [
+      80,
+      78
+     ]
+    },
+    "in a chain, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      3,
+      3
+     ],
+     "opi21": [
+      3,
+      3
+     ]
+    },
+    "in a chain, after others' answered RTS": {
+     "opi14": [
+      7,
+      7
+     ],
+     "opi20": [
+      45,
+      45
+     ],
+     "opi21": [
+      71,
+      71
+     ]
+    },
+    "in a chain, first asked": {
+     "opi14": [
+      88,
+      76
+     ],
+     "opi20": [
+      23,
+      22
+     ],
+     "opi21": [
+      6,
+      4
+     ]
+    },
+    "late": {
+     "opi14": [
+      108,
+      24
+     ],
+     "opi20": [
+      123,
+      57
+     ],
+     "opi21": [
+      171,
+      43
+     ]
+    },
+    "late first try": {
+     "opi14": [
+      10,
+      4
+     ],
+     "opi20": [
+      13,
+      6
+     ],
+     "opi21": [
+      7,
+      5
+     ]
+    },
+    "late first try, after another's unanswered RTS": {
+     "opi20": [
+      1,
+      1
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "late first try, after others' answered RTS": {
+     "opi20": [
+      2,
+      2
+     ],
+     "opi21": [
+      2,
+      2
+     ]
+    },
+    "late first try, first asked": {
+     "opi14": [
+      10,
+      4
+     ],
+     "opi20": [
+      10,
+      3
+     ],
+     "opi21": [
+      4,
+      2
+     ]
+    },
+    "late, after another's unanswered RTS": {
+     "opi20": [
+      25,
+      25
+     ],
+     "opi21": [
+      9,
+      9
+     ]
+    },
+    "late, after others' answered RTS": {
+     "opi14": [
+      3,
+      3
+     ],
+     "opi20": [
+      9,
+      9
+     ],
+     "opi21": [
+      15,
+      15
+     ]
+    },
+    "late, first asked": {
+     "opi14": [
+      105,
+      21
+     ],
+     "opi20": [
+      89,
+      23
+     ],
+     "opi21": [
+      146,
+      18
+     ]
+    },
+    "late, in time another's answer reserved": {
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "unclear": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      2,
+      1
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "unclear, after others' answered RTS": {
+     "opi20": [
+      1,
+      1
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "unclear, first asked": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      1,
+      0
+     ]
+    },
+    "waited": {
+     "opi14": [
+      743,
+      742
+     ],
+     "opi20": [
+      763,
+      761
+     ],
+     "opi21": [
+      675,
+      675
+     ]
+    },
+    "waited, after others' answered RTS": {
+     "opi14": [
+      29,
+      29
+     ],
+     "opi20": [
+      345,
+      345
+     ],
+     "opi21": [
+      462,
+      462
+     ]
+    },
+    "waited, first asked": {
+     "opi14": [
+      714,
+      713
+     ],
+     "opi20": [
+      418,
+      416
+     ],
+     "opi21": [
+      213,
+      213
+     ]
+    }
+   },
+   "chains": {
+    "hidden exchange": 352,
+    "hidden first try": 83,
+    "hidden try to a robot": 345,
+    "idle": 61,
+    "in a chain": 1,
+    "late": 220,
+    "late first try": 9,
+    "no CF-End in the 3 ms before": 4,
+    "unclear": 1,
+    "waited": 1
+   },
+   "class": {
+    "hidden exchange": 750,
+    "hidden first try": 118,
+    "hidden try to a robot": 620,
+    "idle": 1254,
+    "in a chain": 121,
+    "late": 435,
+    "late first try": 57,
+    "unclear": 6,
+    "waited": 2259
+   },
+   "left": {
+    "1000": [
+     1,
+     0
+    ],
+    "1050": [
+     3,
+     1
+    ],
+    "1100": [
+     5,
+     2
+    ],
+    "1150": [
+     2,
+     0
+    ],
+    "1200": [
+     4,
+     3
+    ],
+    "1250": [
+     3,
+     2
+    ],
+    "1300": [
+     6,
+     3
+    ],
+    "1350": [
+     8,
+     6
+    ],
+    "1400": [
+     12,
+     9
+    ],
+    "1450": [
+     10,
+     7
+    ],
+    "150": [
+     2,
+     0
+    ],
+    "1500": [
+     7,
+     6
+    ],
+    "1550": [
+     10,
+     10
+    ],
+    "1600": [
+     7,
+     5
+    ],
+    "1650": [
+     6,
+     5
+    ],
+    "1700": [
+     16,
+     13
+    ],
+    "1750": [
+     20,
+     14
+    ],
+    "1800": [
+     19,
+     16
+    ],
+    "1850": [
+     34,
+     24
+    ],
+    "1900": [
+     31,
+     22
+    ],
+    "1950": [
+     25,
+     18
+    ],
+    "2000": [
+     47,
+     40
+    ],
+    "2050": [
+     59,
+     45
+    ],
+    "2100": [
+     44,
+     28
+    ],
+    "2150": [
+     55,
+     43
+    ],
+    "2200": [
+     78,
+     61
+    ],
+    "2250": [
+     45,
+     36
+    ],
+    "2300": [
+     71,
+     62
+    ],
+    "2350": [
+     133,
+     114
+    ],
+    "2400": [
+     68,
+     57
+    ],
+    "2450": [
+     57,
+     46
+    ],
+    "250": [
+     1,
+     0
+    ],
+    "2500": [
+     110,
+     91
+    ],
+    "2550": [
+     263,
+     226
+    ],
+    "2600": [
+     18,
+     14
+    ],
+    "2650": [
+     2,
+     0
+    ],
+    "300": [
+     1,
+     0
+    ],
+    "350": [
+     1,
+     0
+    ],
+    "50": [
+     2,
+     0
+    ],
+    "550": [
+     2,
+     0
+    ],
+    "650": [
+     2,
+     0
+    ],
+    "700": [
+     1,
+     0
+    ],
+    "750": [
+     1,
+     0
+    ],
+    "800": [
+     2,
+     0
+    ],
+    "900": [
+     2,
+     0
+    ],
+    "950": [
+     2,
+     0
+    ]
+   },
+   "left_covered": {
+    "1050": [
+     1,
+     1
+    ],
+    "1100": [
+     2,
+     0
+    ],
+    "1150": [
+     1,
+     0
+    ],
+    "1300": [
+     2,
+     1
+    ],
+    "1400": [
+     1,
+     0
+    ],
+    "1450": [
+     1,
+     1
+    ],
+    "150": [
+     1,
+     0
+    ],
+    "1500": [
+     1,
+     1
+    ],
+    "1550": [
+     4,
+     4
+    ],
+    "1600": [
+     4,
+     4
+    ],
+    "1650": [
+     5,
+     4
+    ],
+    "1700": [
+     10,
+     9
+    ],
+    "1750": [
+     17,
+     11
+    ],
+    "1800": [
+     14,
+     13
+    ],
+    "1850": [
+     28,
+     24
+    ],
+    "1900": [
+     28,
+     19
+    ],
+    "1950": [
+     24,
+     18
+    ],
+    "2000": [
+     41,
+     34
+    ],
+    "2050": [
+     54,
+     41
+    ],
+    "2100": [
+     39,
+     27
+    ],
+    "2150": [
+     54,
+     43
+    ],
+    "2200": [
+     65,
+     52
+    ],
+    "2250": [
+     33,
+     26
+    ],
+    "2300": [
+     61,
+     54
+    ],
+    "2350": [
+     106,
+     91
+    ],
+    "2400": [
+     47,
+     39
+    ],
+    "2450": [
+     42,
+     33
+    ],
+    "2500": [
+     72,
+     56
+    ],
+    "2550": [
+     185,
+     164
+    ],
+    "2600": [
+     4,
+     2
+    ],
+    "2650": [
+     1,
+     0
+    ],
+    "700": [
+     1,
+     0
+    ],
+    "750": [
+     1,
+     0
+    ],
+    "800": [
+     1,
+     0
+    ],
+    "950": [
+     1,
+     0
+    ]
+   },
+   "robots": {
+    "esp0": {
+     "BARs": 117,
+     "BARs after a CF-End": 117,
+     "BARs with an own CTS unanswered since its last acknowledgement": 20,
+     "acknowledged": 2832,
+     "acknowledged, begun with a CF-End": 107,
+     "acknowledged, data frame seen": 2561,
+     "acknowledged, own CTS seen": 1157,
+     "frames seen": 3030,
+     "passed over": 167,
+     "passed over, data frame seen": 20,
+     "sent again": 887,
+     "sent again after a CF-End": 851,
+     "us after a CF-End": 2486072
+    },
+    "esp2": {
+     "BARs": 5,
+     "BARs after a CF-End": 4,
+     "BARs with an own CTS unanswered since its last acknowledgement": 1,
+     "acknowledged": 3564,
+     "acknowledged, begun with a CF-End": 42,
+     "acknowledged, data frame seen": 2577,
+     "acknowledged, own CTS seen": 3390,
+     "frames seen": 2590,
+     "passed over": 5,
+     "passed over, data frame seen": 0,
+     "sent again": 483,
+     "sent again after a CF-End": 460,
+     "us after a CF-End": 2486072
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -60,
+    "esp2": -56,
+    "laptop": -38,
+    "opi14": -49,
+    "opi20": -63,
+    "opi21": -63
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 84,
+     "esp2": 41,
+     "opi14": 368,
+     "opi20": 252,
+     "opi21": 5
+    },
+    "waited for one": {
+     "esp0": 724,
+     "esp2": 463,
+     "opi14": 229,
+     "opi20": 157,
+     "opi21": 99
+    }
+   }
+  },
+  "ef-quiet-r10": {
+   "answers": {
+    "hidden exchange": {
+     "opi14": [
+      145,
+      6
+     ],
+     "opi20": [
+      227,
+      28
+     ],
+     "opi21": [
+      161,
+      42
+     ]
+    },
+    "hidden exchange, after another's unanswered RTS": {
+     "opi14": [
+      4,
+      4
+     ],
+     "opi20": [
+      27,
+      27
+     ],
+     "opi21": [
+      42,
+      42
+     ]
+    },
+    "hidden exchange, first asked": {
+     "opi14": [
+      141,
+      2
+     ],
+     "opi20": [
+      200,
+      1
+     ],
+     "opi21": [
+      119,
+      0
+     ]
+    },
+    "hidden first try": {
+     "opi14": [
+      48,
+      7
+     ],
+     "opi20": [
+      24,
+      10
+     ],
+     "opi21": [
+      12,
+      8
+     ]
+    },
+    "hidden first try, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      6,
+      6
+     ],
+     "opi21": [
+      4,
+      4
+     ]
+    },
+    "hidden first try, after others' answered RTS": {
+     "opi20": [
+      4,
+      4
+     ],
+     "opi21": [
+      4,
+      4
+     ]
+    },
+    "hidden first try, first asked": {
+     "opi14": [
+      47,
+      6
+     ],
+     "opi20": [
+      14,
+      0
+     ],
+     "opi21": [
+      4,
+      0
+     ]
+    },
+    "hidden first try, to it": {
+     "opi14": [
+      47,
+      6
+     ],
+     "opi20": [
+      14,
+      0
+     ],
+     "opi21": [
+      4,
+      0
+     ]
+    },
+    "hidden try to a robot": {
+     "opi14": [
+      308,
+      11
+     ],
+     "opi20": [
+      171,
+      22
+     ],
+     "opi21": [
+      81,
+      15
+     ]
+    },
+    "hidden try to a robot, after another's unanswered RTS": {
+     "opi20": [
+      14,
+      14
+     ],
+     "opi21": [
+      11,
+      11
+     ]
+    },
+    "hidden try to a robot, after others' answered RTS": {
+     "opi20": [
+      5,
+      4
+     ],
+     "opi21": [
+      5,
+      4
+     ]
+    },
+    "hidden try to a robot, first asked": {
+     "opi14": [
+      308,
+      11
+     ],
+     "opi20": [
+      152,
+      4
+     ],
+     "opi21": [
+      65,
+      0
+     ]
+    },
+    "idle": {
+     "opi14": [
+      42,
+      18
+     ],
+     "opi20": [
+      57,
+      31
+     ],
+     "opi21": [
+      33,
+      23
+     ]
+    },
+    "idle, after others' answered RTS": {
+     "opi20": [
+      11,
+      11
+     ],
+     "opi21": [
+      15,
+      15
+     ]
+    },
+    "idle, first asked": {
+     "opi14": [
+      42,
+      18
+     ],
+     "opi20": [
+      46,
+      20
+     ],
+     "opi21": [
+      18,
+      8
+     ]
+    },
+    "in a chain": {
+     "opi14": [
+      126,
+      112
+     ],
+     "opi20": [
+      86,
+      83
+     ],
+     "opi21": [
+      107,
+      105
+     ]
+    },
+    "in a chain, after another's unanswered RTS": {
+     "opi20": [
+      5,
+      5
+     ]
+    },
+    "in a chain, after others' answered RTS": {
+     "opi14": [
+      6,
+      6
+     ],
+     "opi20": [
+      54,
+      54
+     ],
+     "opi21": [
+      99,
+      99
+     ]
+    },
+    "in a chain, first asked": {
+     "opi14": [
+      120,
+      106
+     ],
+     "opi20": [
+      27,
+      24
+     ],
+     "opi21": [
+      8,
+      6
+     ]
+    },
+    "late": {
+     "opi14": [
+      100,
+      27
+     ],
+     "opi20": [
+      100,
+      40
+     ],
+     "opi21": [
+      158,
+      43
+     ]
+    },
+    "late first try": {
+     "opi14": [
+      22,
+      16
+     ],
+     "opi20": [
+      25,
+      13
+     ],
+     "opi21": [
+      15,
+      11
+     ]
+    },
+    "late first try, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ]
+    },
+    "late first try, after others' answered RTS": {
+     "opi20": [
+      6,
+      6
+     ],
+     "opi21": [
+      7,
+      7
+     ]
+    },
+    "late first try, first asked": {
+     "opi14": [
+      21,
+      15
+     ],
+     "opi20": [
+      19,
+      7
+     ],
+     "opi21": [
+      8,
+      4
+     ]
+    },
+    "late, after another's unanswered RTS": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      10,
+      10
+     ],
+     "opi21": [
+      6,
+      6
+     ]
+    },
+    "late, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      9,
+      9
+     ],
+     "opi21": [
+      18,
+      18
+     ]
+    },
+    "late, first asked": {
+     "opi14": [
+      97,
+      24
+     ],
+     "opi20": [
+      81,
+      21
+     ],
+     "opi21": [
+      134,
+      19
+     ]
+    },
+    "unclear": {
+     "opi20": [
+      2,
+      1
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "unclear, after another's unanswered RTS": {
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "unclear, first asked": {
+     "opi20": [
+      2,
+      1
+     ]
+    },
+    "waited": {
+     "opi14": [
+      636,
+      635
+     ],
+     "opi20": [
+      808,
+      807
+     ],
+     "opi21": [
+      811,
+      810
+     ]
+    },
+    "waited, after another's unanswered RTS": {
+     "opi20": [
+      1,
+      1
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "waited, after others' answered RTS": {
+     "opi14": [
+      26,
+      26
+     ],
+     "opi20": [
+      278,
+      278
+     ],
+     "opi21": [
+      495,
+      495
+     ]
+    },
+    "waited, first asked": {
+     "opi14": [
+      609,
+      608
+     ],
+     "opi20": [
+      529,
+      528
+     ],
+     "opi21": [
+      315,
+      314
+     ]
+    },
+    "waited, in time another's answer reserved": {
+     "opi14": [
+      1,
+      1
+     ]
+    }
+   },
+   "chains": {
+    "hidden exchange": 382,
+    "hidden first try": 52,
+    "hidden try to a robot": 414,
+    "idle": 62,
+    "in a chain": 1,
+    "late": 209,
+    "late first try": 15,
+    "no CF-End in the 3 ms before": 13,
+    "waited": 2
+   },
+   "class": {
+    "hidden exchange": 664,
+    "hidden first try": 65,
+    "hidden try to a robot": 675,
+    "idle": 842,
+    "in a chain": 160,
+    "late": 385,
+    "late first try": 92,
+    "unclear": 3,
+    "waited": 2418
+   },
+   "left": {
+    "100": [
+     1,
+     0
+    ],
+    "1000": [
+     1,
+     0
+    ],
+    "1050": [
+     2,
+     0
+    ],
+    "1100": [
+     2,
+     1
+    ],
+    "1150": [
+     9,
+     5
+    ],
+    "1200": [
+     5,
+     2
+    ],
+    "1250": [
+     3,
+     3
+    ],
+    "1300": [
+     9,
+     6
+    ],
+    "1350": [
+     6,
+     5
+    ],
+    "1400": [
+     13,
+     10
+    ],
+    "1450": [
+     6,
+     6
+    ],
+    "150": [
+     1,
+     0
+    ],
+    "1500": [
+     7,
+     7
+    ],
+    "1550": [
+     10,
+     2
+    ],
+    "1600": [
+     5,
+     5
+    ],
+    "1650": [
+     10,
+     10
+    ],
+    "1700": [
+     11,
+     8
+    ],
+    "1750": [
+     33,
+     28
+    ],
+    "1800": [
+     25,
+     22
+    ],
+    "1850": [
+     38,
+     27
+    ],
+    "1900": [
+     41,
+     34
+    ],
+    "1950": [
+     47,
+     33
+    ],
+    "2000": [
+     57,
+     40
+    ],
+    "2050": [
+     59,
+     38
+    ],
+    "2100": [
+     56,
+     43
+    ],
+    "2150": [
+     50,
+     44
+    ],
+    "2200": [
+     87,
+     71
+    ],
+    "2250": [
+     79,
+     54
+    ],
+    "2300": [
+     56,
+     48
+    ],
+    "2350": [
+     161,
+     149
+    ],
+    "2400": [
+     58,
+     49
+    ],
+    "2450": [
+     45,
+     36
+    ],
+    "2500": [
+     63,
+     53
+    ],
+    "2550": [
+     273,
+     244
+    ],
+    "2600": [
+     15,
+     14
+    ],
+    "350": [
+     1,
+     0
+    ],
+    "400": [
+     1,
+     0
+    ],
+    "650": [
+     1,
+     0
+    ],
+    "800": [
+     2,
+     0
+    ],
+    "950": [
+     1,
+     0
+    ]
+   },
+   "left_covered": {
+    "100": [
+     1,
+     0
+    ],
+    "1150": [
+     1,
+     1
+    ],
+    "1500": [
+     2,
+     2
+    ],
+    "1600": [
+     1,
+     1
+    ],
+    "1650": [
+     10,
+     10
+    ],
+    "1700": [
+     7,
+     6
+    ],
+    "1750": [
+     27,
+     24
+    ],
+    "1800": [
+     21,
+     19
+    ],
+    "1850": [
+     36,
+     25
+    ],
+    "1900": [
+     40,
+     33
+    ],
+    "1950": [
+     41,
+     29
+    ],
+    "2000": [
+     55,
+     38
+    ],
+    "2050": [
+     51,
+     35
+    ],
+    "2100": [
+     48,
+     39
+    ],
+    "2150": [
+     45,
+     39
+    ],
+    "2200": [
+     64,
+     53
+    ],
+    "2250": [
+     64,
+     46
+    ],
+    "2300": [
+     49,
+     43
+    ],
+    "2350": [
+     124,
+     114
+    ],
+    "2400": [
+     42,
+     34
+    ],
+    "2450": [
+     37,
+     29
+    ],
+    "2500": [
+     42,
+     36
+    ],
+    "2550": [
+     206,
+     184
+    ],
+    "950": [
+     1,
+     0
+    ]
+   },
+   "robots": {
+    "esp0": {
+     "BARs": 113,
+     "BARs after a CF-End": 112,
+     "BARs with an own CTS unanswered since its last acknowledgement": 14,
+     "acknowledged": 3018,
+     "acknowledged, begun with a CF-End": 157,
+     "acknowledged, data frame seen": 2775,
+     "acknowledged, own CTS seen": 1315,
+     "frames seen": 3055,
+     "passed over": 191,
+     "passed over, data frame seen": 9,
+     "sent again": 992,
+     "sent again after a CF-End": 958,
+     "us after a CF-End": 2023849
+    },
+    "esp2": {
+     "BARs": 4,
+     "BARs after a CF-End": 4,
+     "BARs with an own CTS unanswered since its last acknowledgement": 1,
+     "acknowledged": 3587,
+     "acknowledged, begun with a CF-End": 38,
+     "acknowledged, data frame seen": 2771,
+     "acknowledged, own CTS seen": 3437,
+     "frames seen": 2778,
+     "passed over": 4,
+     "passed over, data frame seen": 0,
+     "sent again": 456,
+     "sent again after a CF-End": 441,
+     "us after a CF-End": 2023849
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -78,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -63
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 132,
+     "esp2": 37,
+     "opi14": 272,
+     "opi20": 220,
+     "opi21": 3
+    },
+    "waited for one": {
+     "esp0": 746,
+     "esp2": 515,
+     "opi14": 300,
+     "opi20": 211,
+     "opi21": 114
+    }
+   }
+  },
+  "ef-quiet-r2": {
+   "answers": {
+    "hidden exchange": {
+     "opi14": [
+      156,
+      4
+     ],
+     "opi20": [
+      219,
+      20
+     ],
+     "opi21": [
+      150,
+      43
+     ]
+    },
+    "hidden exchange, after another's unanswered RTS": {
+     "opi14": [
+      3,
+      3
+     ],
+     "opi20": [
+      18,
+      18
+     ],
+     "opi21": [
+      42,
+      42
+     ]
+    },
+    "hidden exchange, first asked": {
+     "opi14": [
+      153,
+      1
+     ],
+     "opi20": [
+      201,
+      2
+     ],
+     "opi21": [
+      108,
+      1
+     ]
+    },
+    "hidden first try": {
+     "opi14": [
+      76,
+      21
+     ],
+     "opi20": [
+      47,
+      24
+     ],
+     "opi21": [
+      27,
+      23
+     ]
+    },
+    "hidden first try, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      11,
+      11
+     ],
+     "opi21": [
+      8,
+      8
+     ]
+    },
+    "hidden first try, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      10,
+      10
+     ],
+     "opi21": [
+      14,
+      14
+     ]
+    },
+    "hidden first try, first asked": {
+     "opi14": [
+      74,
+      19
+     ],
+     "opi20": [
+      26,
+      3
+     ],
+     "opi21": [
+      5,
+      1
+     ]
+    },
+    "hidden first try, to it": {
+     "opi14": [
+      74,
+      19
+     ],
+     "opi20": [
+      26,
+      3
+     ],
+     "opi21": [
+      5,
+      1
+     ]
+    },
+    "hidden try to a robot": {
+     "opi14": [
+      269,
+      9
+     ],
+     "opi20": [
+      141,
+      11
+     ],
+     "opi21": [
+      57,
+      8
+     ]
+    },
+    "hidden try to a robot, after another's unanswered RTS": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      4,
+      4
+     ],
+     "opi21": [
+      2,
+      2
+     ]
+    },
+    "hidden try to a robot, after others' answered RTS": {
+     "opi20": [
+      3,
+      3
+     ],
+     "opi21": [
+      4,
+      4
+     ]
+    },
+    "hidden try to a robot, first asked": {
+     "opi14": [
+      267,
+      7
+     ],
+     "opi20": [
+      134,
+      4
+     ],
+     "opi21": [
+      51,
+      2
+     ]
+    },
+    "idle": {
+     "opi14": [
+      51,
+      29
+     ],
+     "opi20": [
+      38,
+      25
+     ],
+     "opi21": [
+      36,
+      29
+     ]
+    },
+    "idle, after another's unanswered RTS": {
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "idle, after others' answered RTS": {
+     "opi14": [
+      6,
+      6
+     ],
+     "opi20": [
+      8,
+      8
+     ],
+     "opi21": [
+      22,
+      21
+     ]
+    },
+    "idle, first asked": {
+     "opi14": [
+      45,
+      23
+     ],
+     "opi20": [
+      30,
+      17
+     ],
+     "opi21": [
+      13,
+      7
+     ]
+    },
+    "in a chain": {
+     "opi14": [
+      147,
+      141
+     ],
+     "opi20": [
+      125,
+      122
+     ],
+     "opi21": [
+      120,
+      119
+     ]
+    },
+    "in a chain, after another's unanswered RTS": {
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "in a chain, after others' answered RTS": {
+     "opi14": [
+      7,
+      7
+     ],
+     "opi20": [
+      91,
+      91
+     ],
+     "opi21": [
+      114,
+      114
+     ]
+    },
+    "in a chain, first asked": {
+     "opi14": [
+      140,
+      134
+     ],
+     "opi20": [
+      34,
+      31
+     ],
+     "opi21": [
+      5,
+      4
+     ]
+    },
+    "late": {
+     "opi14": [
+      106,
+      24
+     ],
+     "opi20": [
+      117,
+      35
+     ],
+     "opi21": [
+      175,
+      41
+     ]
+    },
+    "late first try": {
+     "opi14": [
+      32,
+      12
+     ],
+     "opi20": [
+      20,
+      13
+     ],
+     "opi21": [
+      10,
+      7
+     ]
+    },
+    "late first try, after others' answered RTS": {
+     "opi20": [
+      7,
+      7
+     ],
+     "opi21": [
+      4,
+      4
+     ]
+    },
+    "late first try, first asked": {
+     "opi14": [
+      32,
+      12
+     ],
+     "opi20": [
+      13,
+      6
+     ],
+     "opi21": [
+      6,
+      3
+     ]
+    },
+    "late, after another's unanswered RTS": {
+     "opi14": [
+      3,
+      3
+     ],
+     "opi20": [
+      17,
+      17
+     ],
+     "opi21": [
+      13,
+      13
+     ]
+    },
+    "late, after others' answered RTS": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      5,
+      5
+     ],
+     "opi21": [
+      10,
+      10
+     ]
+    },
+    "late, first asked": {
+     "opi14": [
+      101,
+      19
+     ],
+     "opi20": [
+      95,
+      13
+     ],
+     "opi21": [
+      152,
+      18
+     ]
+    },
+    "unclear": {
+     "opi14": [
+      14,
+      0
+     ],
+     "opi20": [
+      2,
+      0
+     ],
+     "opi21": [
+      2,
+      0
+     ]
+    },
+    "unclear, first asked": {
+     "opi14": [
+      14,
+      0
+     ],
+     "opi20": [
+      2,
+      0
+     ],
+     "opi21": [
+      2,
+      0
+     ]
+    },
+    "waited": {
+     "opi14": [
+      728,
+      724
+     ],
+     "opi20": [
+      781,
+      779
+     ],
+     "opi21": [
+      733,
+      732
+     ]
+    },
+    "waited, after another's unanswered RTS": {
+     "opi20": [
+      3,
+      3
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "waited, after others' answered RTS": {
+     "opi14": [
+      26,
+      26
+     ],
+     "opi20": [
+      313,
+      312
+     ],
+     "opi21": [
+      461,
+      461
+     ]
+    },
+    "waited, first asked": {
+     "opi14": [
+      702,
+      698
+     ],
+     "opi20": [
+      465,
+      464
+     ],
+     "opi21": [
+      271,
+      270
+     ]
+    }
+   },
+   "chains": {
+    "hidden exchange": 350,
+    "hidden first try": 72,
+    "hidden try to a robot": 305,
+    "idle": 54,
+    "late": 252,
+    "late first try": 19,
+    "no CF-End in the 3 ms before": 9,
+    "unclear": 11
+   },
+   "class": {
+    "hidden exchange": 756,
+    "hidden first try": 105,
+    "hidden try to a robot": 601,
+    "idle": 1172,
+    "in a chain": 185,
+    "late": 451,
+    "late first try": 98,
+    "unclear": 32,
+    "waited": 2290
+   },
+   "left": {
+    "0": [
+     2,
+     0
+    ],
+    "1000": [
+     1,
+     0
+    ],
+    "1050": [
+     1,
+     0
+    ],
+    "1100": [
+     1,
+     0
+    ],
+    "1150": [
+     3,
+     1
+    ],
+    "1250": [
+     5,
+     1
+    ],
+    "1300": [
+     3,
+     3
+    ],
+    "1350": [
+     10,
+     7
+    ],
+    "1400": [
+     4,
+     2
+    ],
+    "1450": [
+     5,
+     4
+    ],
+    "1500": [
+     9,
+     9
+    ],
+    "1550": [
+     6,
+     5
+    ],
+    "1600": [
+     5,
+     4
+    ],
+    "1650": [
+     10,
+     9
+    ],
+    "1700": [
+     17,
+     14
+    ],
+    "1750": [
+     14,
+     10
+    ],
+    "1800": [
+     15,
+     11
+    ],
+    "1850": [
+     31,
+     21
+    ],
+    "1900": [
+     40,
+     32
+    ],
+    "1950": [
+     57,
+     39
+    ],
+    "2000": [
+     61,
+     41
+    ],
+    "2050": [
+     75,
+     51
+    ],
+    "2100": [
+     67,
+     40
+    ],
+    "2150": [
+     65,
+     53
+    ],
+    "2200": [
+     78,
+     61
+    ],
+    "2250": [
+     76,
+     42
+    ],
+    "2300": [
+     74,
+     53
+    ],
+    "2350": [
+     131,
+     109
+    ],
+    "2400": [
+     75,
+     56
+    ],
+    "2450": [
+     54,
+     38
+    ],
+    "250": [
+     1,
+     0
+    ],
+    "2500": [
+     106,
+     94
+    ],
+    "2550": [
+     231,
+     202
+    ],
+    "2600": [
+     11,
+     8
+    ],
+    "400": [
+     1,
+     0
+    ],
+    "650": [
+     2,
+     1
+    ],
+    "700": [
+     1,
+     0
+    ],
+    "750": [
+     1,
+     0
+    ],
+    "800": [
+     2,
+     0
+    ],
+    "850": [
+     1,
+     0
+    ],
+    "900": [
+     1,
+     0
+    ],
+    "950": [
+     1,
+     0
+    ]
+   },
+   "left_covered": {
+    "1150": [
+     1,
+     1
+    ],
+    "1300": [
+     1,
+     1
+    ],
+    "1350": [
+     1,
+     1
+    ],
+    "1400": [
+     1,
+     1
+    ],
+    "1450": [
+     2,
+     1
+    ],
+    "1550": [
+     3,
+     3
+    ],
+    "1600": [
+     4,
+     3
+    ],
+    "1650": [
+     4,
+     3
+    ],
+    "1700": [
+     7,
+     6
+    ],
+    "1750": [
+     12,
+     8
+    ],
+    "1800": [
+     13,
+     9
+    ],
+    "1850": [
+     27,
+     18
+    ],
+    "1900": [
+     38,
+     30
+    ],
+    "1950": [
+     52,
+     34
+    ],
+    "2000": [
+     53,
+     36
+    ],
+    "2050": [
+     65,
+     43
+    ],
+    "2100": [
+     52,
+     29
+    ],
+    "2150": [
+     52,
+     42
+    ],
+    "2200": [
+     50,
+     35
+    ],
+    "2250": [
+     48,
+     27
+    ],
+    "2300": [
+     50,
+     39
+    ],
+    "2350": [
+     93,
+     79
+    ],
+    "2400": [
+     47,
+     33
+    ],
+    "2450": [
+     42,
+     31
+    ],
+    "250": [
+     1,
+     0
+    ],
+    "2500": [
+     73,
+     63
+    ],
+    "2550": [
+     164,
+     140
+    ],
+    "2600": [
+     1,
+     1
+    ],
+    "400": [
+     1,
+     0
+    ],
+    "750": [
+     1,
+     0
+    ],
+    "800": [
+     2,
+     0
+    ],
+    "850": [
+     1,
+     0
+    ],
+    "900": [
+     1,
+     0
+    ],
+    "950": [
+     1,
+     0
+    ]
+   },
+   "robots": {
+    "esp0": {
+     "BARs": 84,
+     "BARs after a CF-End": 78,
+     "BARs with an own CTS unanswered since its last acknowledgement": 9,
+     "acknowledged": 2787,
+     "acknowledged, begun with a CF-End": 119,
+     "acknowledged, data frame seen": 2418,
+     "acknowledged, own CTS seen": 1466,
+     "frames seen": 2964,
+     "passed over": 101,
+     "passed over, data frame seen": 7,
+     "sent again": 899,
+     "sent again after a CF-End": 864,
+     "us after a CF-End": 2380654
+    },
+    "esp2": {
+     "BARs": 5,
+     "BARs after a CF-End": 5,
+     "BARs with an own CTS unanswered since its last acknowledgement": 0,
+     "acknowledged": 3586,
+     "acknowledged, begun with a CF-End": 56,
+     "acknowledged, data frame seen": 1911,
+     "acknowledged, own CTS seen": 3434,
+     "frames seen": 1917,
+     "passed over": 5,
+     "passed over, data frame seen": 0,
+     "sent again": 387,
+     "sent again after a CF-End": 372,
+     "us after a CF-End": 2380654
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -80,
+    "esp2": -56,
+    "laptop": -38,
+    "opi14": -49,
+    "opi20": -63,
+    "opi21": -63
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 110,
+     "esp2": 56,
+     "opi14": 334,
+     "opi20": 252,
+     "opi21": 4
+    },
+    "waited for one": {
+     "esp0": 700,
+     "esp2": 453,
+     "opi14": 268,
+     "opi20": 163,
+     "opi21": 93
+    }
+   }
+  },
+  "ef-quiet-r3": {
+   "answers": {
+    "hidden exchange": {
+     "opi14": [
+      149,
+      5
+     ],
+     "opi20": [
+      222,
+      21
+     ],
+     "opi21": [
+      197,
+      64
+     ]
+    },
+    "hidden exchange, after another's unanswered RTS": {
+     "opi14": [
+      5,
+      5
+     ],
+     "opi20": [
+      17,
+      17
+     ],
+     "opi21": [
+      64,
+      64
+     ]
+    },
+    "hidden exchange, first asked": {
+     "opi14": [
+      144,
+      0
+     ],
+     "opi20": [
+      205,
+      4
+     ],
+     "opi21": [
+      133,
+      0
+     ]
+    },
+    "hidden first try": {
+     "opi14": [
+      70,
+      13
+     ],
+     "opi20": [
+      57,
+      20
+     ],
+     "opi21": [
+      28,
+      22
+     ]
+    },
+    "hidden first try, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      11,
+      11
+     ],
+     "opi21": [
+      11,
+      11
+     ]
+    },
+    "hidden first try, after others' answered RTS": {
+     "opi20": [
+      8,
+      8
+     ],
+     "opi21": [
+      10,
+      10
+     ]
+    },
+    "hidden first try, first asked": {
+     "opi14": [
+      69,
+      12
+     ],
+     "opi20": [
+      38,
+      1
+     ],
+     "opi21": [
+      7,
+      1
+     ]
+    },
+    "hidden first try, to it": {
+     "opi14": [
+      69,
+      12
+     ],
+     "opi20": [
+      38,
+      1
+     ],
+     "opi21": [
+      7,
+      1
+     ]
+    },
+    "hidden try to a robot": {
+     "opi14": [
+      285,
+      14
+     ],
+     "opi20": [
+      139,
+      15
+     ],
+     "opi21": [
+      63,
+      15
+     ]
+    },
+    "hidden try to a robot, after another's unanswered RTS": {
+     "opi14": [
+      3,
+      3
+     ],
+     "opi20": [
+      6,
+      6
+     ],
+     "opi21": [
+      7,
+      7
+     ]
+    },
+    "hidden try to a robot, after others' answered RTS": {
+     "opi20": [
+      6,
+      6
+     ],
+     "opi21": [
+      7,
+      6
+     ]
+    },
+    "hidden try to a robot, first asked": {
+     "opi14": [
+      282,
+      11
+     ],
+     "opi20": [
+      127,
+      3
+     ],
+     "opi21": [
+      49,
+      2
+     ]
+    },
+    "idle": {
+     "opi14": [
+      33,
+      13
+     ],
+     "opi20": [
+      21,
+      14
+     ],
+     "opi21": [
+      20,
+      13
+     ]
+    },
+    "idle, after another's unanswered RTS": {
+     "opi20": [
+      1,
+      1
+     ]
+    },
+    "idle, after others' answered RTS": {
+     "opi20": [
+      6,
+      6
+     ],
+     "opi21": [
+      10,
+      10
+     ]
+    },
+    "idle, first asked": {
+     "opi14": [
+      33,
+      13
+     ],
+     "opi20": [
+      14,
+      7
+     ],
+     "opi21": [
+      10,
+      3
+     ]
+    },
+    "in a chain": {
+     "opi14": [
+      105,
+      87
+     ],
+     "opi20": [
+      63,
+      61
+     ],
+     "opi21": [
+      62,
+      61
+     ]
+    },
+    "in a chain, after another's unanswered RTS": {
+     "opi20": [
+      3,
+      3
+     ],
+     "opi21": [
+      3,
+      3
+     ]
+    },
+    "in a chain, after others' answered RTS": {
+     "opi14": [
+      5,
+      5
+     ],
+     "opi20": [
+      35,
+      35
+     ],
+     "opi21": [
+      57,
+      57
+     ]
+    },
+    "in a chain, first asked": {
+     "opi14": [
+      100,
+      82
+     ],
+     "opi20": [
+      25,
+      23
+     ],
+     "opi21": [
+      2,
+      1
+     ]
+    },
+    "late": {
+     "opi14": [
+      80,
+      20
+     ],
+     "opi20": [
+      99,
+      44
+     ],
+     "opi21": [
+      133,
+      36
+     ]
+    },
+    "late first try": {
+     "opi14": [
+      23,
+      20
+     ],
+     "opi20": [
+      19,
+      15
+     ],
+     "opi21": [
+      11,
+      9
+     ]
+    },
+    "late first try, after another's unanswered RTS": {
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "late first try, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      7,
+      7
+     ],
+     "opi21": [
+      8,
+      8
+     ]
+    },
+    "late first try, first asked": {
+     "opi14": [
+      22,
+      19
+     ],
+     "opi20": [
+      12,
+      8
+     ],
+     "opi21": [
+      2,
+      0
+     ]
+    },
+    "late, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      12,
+      12
+     ],
+     "opi21": [
+      13,
+      13
+     ]
+    },
+    "late, after others' answered RTS": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      8,
+      8
+     ],
+     "opi21": [
+      13,
+      12
+     ]
+    },
+    "late, first asked": {
+     "opi14": [
+      77,
+      17
+     ],
+     "opi20": [
+      79,
+      24
+     ],
+     "opi21": [
+      107,
+      11
+     ]
+    },
+    "unclear": {
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "unclear, first asked": {
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "waited": {
+     "opi14": [
+      733,
+      729
+     ],
+     "opi20": [
+      735,
+      733
+     ],
+     "opi21": [
+      750,
+      749
+     ]
+    },
+    "waited, after another's unanswered RTS": {
+     "opi21": [
+      3,
+      3
+     ]
+    },
+    "waited, after others' answered RTS": {
+     "opi14": [
+      27,
+      27
+     ],
+     "opi20": [
+      300,
+      299
+     ],
+     "opi21": [
+      492,
+      492
+     ]
+    },
+    "waited, first asked": {
+     "opi14": [
+      706,
+      702
+     ],
+     "opi20": [
+      435,
+      434
+     ],
+     "opi21": [
+      255,
+      254
+     ]
+    }
+   },
+   "chains": {
+    "hidden exchange": 406,
+    "hidden first try": 89,
+    "hidden try to a robot": 327,
+    "idle": 59,
+    "late": 180,
+    "late first try": 4,
+    "no CF-End in the 3 ms before": 14,
+    "waited": 2
+   },
+   "class": {
+    "hidden exchange": 822,
+    "hidden first try": 114,
+    "hidden try to a robot": 630,
+    "idle": 1205,
+    "in a chain": 130,
+    "late": 364,
+    "late first try": 74,
+    "unclear": 4,
+    "waited": 2331
+   },
+   "left": {
+    "100": [
+     1,
+     0
+    ],
+    "1000": [
+     1,
+     0
+    ],
+    "1050": [
+     2,
+     0
+    ],
+    "1150": [
+     2,
+     0
+    ],
+    "1200": [
+     3,
+     2
+    ],
+    "1250": [
+     3,
+     1
+    ],
+    "1300": [
+     5,
+     2
+    ],
+    "1350": [
+     6,
+     6
+    ],
+    "1400": [
+     2,
+     0
+    ],
+    "1450": [
+     1,
+     1
+    ],
+    "1500": [
+     4,
+     3
+    ],
+    "1550": [
+     3,
+     3
+    ],
+    "1600": [
+     3,
+     3
+    ],
+    "1650": [
+     5,
+     5
+    ],
+    "1700": [
+     11,
+     11
+    ],
+    "1750": [
+     19,
+     15
+    ],
+    "1800": [
+     13,
+     9
+    ],
+    "1850": [
+     23,
+     19
+    ],
+    "1900": [
+     30,
+     21
+    ],
+    "1950": [
+     24,
+     14
+    ],
+    "2000": [
+     49,
+     44
+    ],
+    "2050": [
+     71,
+     41
+    ],
+    "2100": [
+     44,
+     35
+    ],
+    "2150": [
+     67,
+     52
+    ],
+    "2200": [
+     85,
+     59
+    ],
+    "2250": [
+     65,
+     45
+    ],
+    "2300": [
+     54,
+     40
+    ],
+    "2350": [
+     130,
+     110
+    ],
+    "2400": [
+     83,
+     67
+    ],
+    "2450": [
+     41,
+     36
+    ],
+    "2500": [
+     125,
+     117
+    ],
+    "2550": [
+     270,
+     242
+    ],
+    "2600": [
+     11,
+     10
+    ],
+    "50": [
+     1,
+     0
+    ],
+    "500": [
+     1,
+     0
+    ],
+    "550": [
+     1,
+     0
+    ],
+    "600": [
+     1,
+     0
+    ],
+    "650": [
+     1,
+     0
+    ],
+    "850": [
+     2,
+     0
+    ],
+    "900": [
+     1,
+     0
+    ],
+    "950": [
+     1,
+     0
+    ]
+   },
+   "left_covered": {
+    "1000": [
+     1,
+     0
+    ],
+    "1050": [
+     1,
+     0
+    ],
+    "1150": [
+     1,
+     0
+    ],
+    "1200": [
+     1,
+     1
+    ],
+    "1550": [
+     1,
+     1
+    ],
+    "1650": [
+     2,
+     2
+    ],
+    "1700": [
+     7,
+     7
+    ],
+    "1750": [
+     16,
+     14
+    ],
+    "1800": [
+     11,
+     8
+    ],
+    "1850": [
+     21,
+     17
+    ],
+    "1900": [
+     28,
+     19
+    ],
+    "1950": [
+     23,
+     13
+    ],
+    "2000": [
+     42,
+     37
+    ],
+    "2050": [
+     60,
+     33
+    ],
+    "2100": [
+     41,
+     34
+    ],
+    "2150": [
+     58,
+     46
+    ],
+    "2200": [
+     81,
+     59
+    ],
+    "2250": [
+     59,
+     39
+    ],
+    "2300": [
+     49,
+     35
+    ],
+    "2350": [
+     110,
+     93
+    ],
+    "2400": [
+     65,
+     52
+    ],
+    "2450": [
+     33,
+     29
+    ],
+    "2500": [
+     97,
+     91
+    ],
+    "2550": [
+     198,
+     178
+    ],
+    "2600": [
+     3,
+     3
+    ],
+    "550": [
+     1,
+     0
+    ]
+   },
+   "robots": {
+    "esp0": {
+     "BARs": 69,
+     "BARs after a CF-End": 63,
+     "BARs with an own CTS unanswered since its last acknowledgement": 3,
+     "acknowledged": 3323,
+     "acknowledged, begun with a CF-End": 125,
+     "acknowledged, data frame seen": 2990,
+     "acknowledged, own CTS seen": 2266,
+     "frames seen": 3086,
+     "passed over": 69,
+     "passed over, data frame seen": 3,
+     "sent again": 845,
+     "sent again after a CF-End": 799,
+     "us after a CF-End": 2536708
+    },
+    "esp2": {
+     "BARs": 7,
+     "BARs after a CF-End": 7,
+     "BARs with an own CTS unanswered since its last acknowledgement": 3,
+     "acknowledged": 3569,
+     "acknowledged, begun with a CF-End": 52,
+     "acknowledged, data frame seen": 3158,
+     "acknowledged, own CTS seen": 3385,
+     "frames seen": 3171,
+     "passed over": 7,
+     "passed over, data frame seen": 0,
+     "sent again": 680,
+     "sent again after a CF-End": 648,
+     "us after a CF-End": 2536708
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -69,
+    "esp2": -56,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -63
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 100,
+     "esp2": 47,
+     "opi14": 365,
+     "opi20": 306,
+     "opi21": 4
+    },
+    "waited for one": {
+     "esp0": 700,
+     "esp2": 669,
+     "opi14": 211,
+     "opi20": 174,
+     "opi21": 70
+    }
+   }
+  },
+  "ef-quiet-r4": {
+   "answers": {
+    "hidden exchange": {
+     "opi14": [
+      167,
+      7
+     ],
+     "opi20": [
+      228,
+      28
+     ],
+     "opi21": [
+      166,
+      46
+     ]
+    },
+    "hidden exchange, after another's unanswered RTS": {
+     "opi14": [
+      6,
+      6
+     ],
+     "opi20": [
+      28,
+      28
+     ],
+     "opi21": [
+      46,
+      46
+     ]
+    },
+    "hidden exchange, first asked": {
+     "opi14": [
+      161,
+      1
+     ],
+     "opi20": [
+      200,
+      0
+     ],
+     "opi21": [
+      120,
+      0
+     ]
+    },
+    "hidden first try": {
+     "opi14": [
+      68,
+      15
+     ],
+     "opi20": [
+      47,
+      22
+     ],
+     "opi21": [
+      26,
+      18
+     ]
+    },
+    "hidden first try, after another's unanswered RTS": {
+     "opi14": [
+      4,
+      4
+     ],
+     "opi20": [
+      12,
+      12
+     ],
+     "opi21": [
+      8,
+      8
+     ]
+    },
+    "hidden first try, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      7,
+      7
+     ],
+     "opi21": [
+      9,
+      9
+     ]
+    },
+    "hidden first try, first asked": {
+     "opi14": [
+      63,
+      10
+     ],
+     "opi20": [
+      28,
+      3
+     ],
+     "opi21": [
+      9,
+      1
+     ]
+    },
+    "hidden first try, to it": {
+     "opi14": [
+      63,
+      10
+     ],
+     "opi20": [
+      28,
+      3
+     ],
+     "opi21": [
+      9,
+      1
+     ]
+    },
+    "hidden try to a robot": {
+     "opi14": [
+      233,
+      11
+     ],
+     "opi20": [
+      115,
+      13
+     ],
+     "opi21": [
+      41,
+      8
+     ]
+    },
+    "hidden try to a robot, after another's unanswered RTS": {
+     "opi14": [
+      3,
+      3
+     ],
+     "opi20": [
+      5,
+      5
+     ],
+     "opi21": [
+      5,
+      5
+     ]
+    },
+    "hidden try to a robot, after others' answered RTS": {
+     "opi20": [
+      5,
+      4
+     ],
+     "opi21": [
+      3,
+      3
+     ]
+    },
+    "hidden try to a robot, first asked": {
+     "opi14": [
+      230,
+      8
+     ],
+     "opi20": [
+      105,
+      4
+     ],
+     "opi21": [
+      33,
+      0
+     ]
+    },
+    "idle": {
+     "opi14": [
+      50,
+      21
+     ],
+     "opi20": [
+      32,
+      22
+     ],
+     "opi21": [
+      19,
+      18
+     ]
+    },
+    "idle, after others' answered RTS": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      9,
+      9
+     ],
+     "opi21": [
+      13,
+      13
+     ]
+    },
+    "idle, first asked": {
+     "opi14": [
+      48,
+      19
+     ],
+     "opi20": [
+      23,
+      13
+     ],
+     "opi21": [
+      6,
+      5
+     ]
+    },
+    "in a chain": {
+     "opi14": [
+      97,
+      87
+     ],
+     "opi20": [
+      76,
+      75
+     ],
+     "opi21": [
+      74,
+      74
+     ]
+    },
+    "in a chain, after another's unanswered RTS": {
+     "opi20": [
+      3,
+      3
+     ],
+     "opi21": [
+      2,
+      2
+     ]
+    },
+    "in a chain, after others' answered RTS": {
+     "opi14": [
+      4,
+      4
+     ],
+     "opi20": [
+      49,
+      49
+     ],
+     "opi21": [
+      70,
+      70
+     ]
+    },
+    "in a chain, first asked": {
+     "opi14": [
+      93,
+      83
+     ],
+     "opi20": [
+      24,
+      23
+     ],
+     "opi21": [
+      2,
+      2
+     ]
+    },
+    "late": {
+     "opi14": [
+      120,
+      22
+     ],
+     "opi20": [
+      134,
+      39
+     ],
+     "opi21": [
+      175,
+      29
+     ]
+    },
+    "late first try": {
+     "opi14": [
+      8,
+      5
+     ],
+     "opi20": [
+      7,
+      6
+     ],
+     "opi21": [
+      8,
+      7
+     ]
+    },
+    "late first try, after another's unanswered RTS": {
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "late first try, after others' answered RTS": {
+     "opi20": [
+      3,
+      3
+     ],
+     "opi21": [
+      5,
+      5
+     ]
+    },
+    "late first try, first asked": {
+     "opi14": [
+      8,
+      5
+     ],
+     "opi20": [
+      4,
+      3
+     ],
+     "opi21": [
+      2,
+      1
+     ]
+    },
+    "late, after another's unanswered RTS": {
+     "opi14": [
+      6,
+      6
+     ],
+     "opi20": [
+      23,
+      23
+     ],
+     "opi21": [
+      11,
+      11
+     ]
+    },
+    "late, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      4,
+      4
+     ],
+     "opi21": [
+      10,
+      10
+     ]
+    },
+    "late, first asked": {
+     "opi14": [
+      113,
+      15
+     ],
+     "opi20": [
+      107,
+      12
+     ],
+     "opi21": [
+      154,
+      8
+     ]
+    },
+    "waited": {
+     "opi14": [
+      737,
+      732
+     ],
+     "opi20": [
+      850,
+      849
+     ],
+     "opi21": [
+      730,
+      728
+     ]
+    },
+    "waited, after another's unanswered RTS": {
+     "opi20": [
+      1,
+      1
+     ],
+     "opi21": [
+      3,
+      3
+     ]
+    },
+    "waited, after others' answered RTS": {
+     "opi14": [
+      47,
+      47
+     ],
+     "opi20": [
+      354,
+      354
+     ],
+     "opi21": [
+      482,
+      481
+     ]
+    },
+    "waited, first asked": {
+     "opi14": [
+      690,
+      685
+     ],
+     "opi20": [
+      495,
+      494
+     ],
+     "opi21": [
+      245,
+      244
+     ]
+    }
+   },
+   "chains": {
+    "hidden exchange": 370,
+    "hidden first try": 74,
+    "hidden try to a robot": 267,
+    "idle": 58,
+    "late": 287,
+    "late first try": 3,
+    "no CF-End in the 3 ms before": 12,
+    "waited": 2
+   },
+   "class": {
+    "hidden exchange": 786,
+    "hidden first try": 100,
+    "hidden try to a robot": 512,
+    "idle": 1239,
+    "in a chain": 127,
+    "late": 495,
+    "late first try": 44,
+    "waited": 2304
+   },
+   "left": {
+    "1000": [
+     1,
+     0
+    ],
+    "1050": [
+     1,
+     0
+    ],
+    "1200": [
+     7,
+     4
+    ],
+    "1250": [
+     5,
+     3
+    ],
+    "1300": [
+     7,
+     5
+    ],
+    "1350": [
+     6,
+     4
+    ],
+    "1400": [
+     3,
+     2
+    ],
+    "1450": [
+     6,
+     4
+    ],
+    "1500": [
+     5,
+     5
+    ],
+    "1550": [
+     5,
+     4
+    ],
+    "1600": [
+     7,
+     6
+    ],
+    "1650": [
+     10,
+     8
+    ],
+    "1700": [
+     14,
+     11
+    ],
+    "1750": [
+     12,
+     9
+    ],
+    "1800": [
+     24,
+     21
+    ],
+    "1850": [
+     33,
+     27
+    ],
+    "1900": [
+     46,
+     33
+    ],
+    "1950": [
+     38,
+     29
+    ],
+    "2000": [
+     48,
+     33
+    ],
+    "2050": [
+     79,
+     48
+    ],
+    "2100": [
+     39,
+     31
+    ],
+    "2150": [
+     58,
+     51
+    ],
+    "2200": [
+     70,
+     43
+    ],
+    "2250": [
+     56,
+     31
+    ],
+    "2300": [
+     42,
+     34
+    ],
+    "2350": [
+     117,
+     101
+    ],
+    "2400": [
+     73,
+     63
+    ],
+    "2450": [
+     45,
+     36
+    ],
+    "2500": [
+     105,
+     91
+    ],
+    "2550": [
+     300,
+     263
+    ],
+    "2600": [
+     20,
+     17
+    ],
+    "2650": [
+     2,
+     0
+    ],
+    "300": [
+     3,
+     0
+    ],
+    "450": [
+     2,
+     0
+    ],
+    "500": [
+     1,
+     0
+    ],
+    "800": [
+     5,
+     0
+    ],
+    "850": [
+     1,
+     0
+    ],
+    "900": [
+     1,
+     0
+    ]
+   },
+   "left_covered": {
+    "1200": [
+     1,
+     1
+    ],
+    "1300": [
+     1,
+     0
+    ],
+    "1500": [
+     1,
+     1
+    ],
+    "1550": [
+     1,
+     1
+    ],
+    "1600": [
+     6,
+     5
+    ],
+    "1650": [
+     9,
+     7
+    ],
+    "1700": [
+     9,
+     6
+    ],
+    "1750": [
+     11,
+     9
+    ],
+    "1800": [
+     19,
+     17
+    ],
+    "1850": [
+     28,
+     24
+    ],
+    "1900": [
+     37,
+     27
+    ],
+    "1950": [
+     33,
+     24
+    ],
+    "2000": [
+     37,
+     24
+    ],
+    "2050": [
+     68,
+     42
+    ],
+    "2100": [
+     30,
+     23
+    ],
+    "2150": [
+     38,
+     35
+    ],
+    "2200": [
+     57,
+     34
+    ],
+    "2250": [
+     41,
+     21
+    ],
+    "2300": [
+     32,
+     27
+    ],
+    "2350": [
+     81,
+     68
+    ],
+    "2400": [
+     51,
+     43
+    ],
+    "2450": [
+     40,
+     33
+    ],
+    "2500": [
+     67,
+     56
+    ],
+    "2550": [
+     198,
+     169
+    ],
+    "2600": [
+     4,
+     4
+    ],
+    "2650": [
+     1,
+     0
+    ],
+    "300": [
+     2,
+     0
+    ],
+    "800": [
+     5,
+     0
+    ],
+    "850": [
+     1,
+     0
+    ],
+    "900": [
+     1,
+     0
+    ]
+   },
+   "robots": {
+    "esp0": {
+     "BARs": 75,
+     "BARs after a CF-End": 72,
+     "BARs with an own CTS unanswered since its last acknowledgement": 8,
+     "acknowledged": 3311,
+     "acknowledged, begun with a CF-End": 159,
+     "acknowledged, data frame seen": 3029,
+     "acknowledged, own CTS seen": 2067,
+     "frames seen": 3117,
+     "passed over": 80,
+     "passed over, data frame seen": 3,
+     "sent again": 1003,
+     "sent again after a CF-End": 964,
+     "us after a CF-End": 2477807
+    },
+    "esp2": {
+     "BARs": 4,
+     "BARs after a CF-End": 4,
+     "BARs with an own CTS unanswered since its last acknowledgement": 1,
+     "acknowledged": 3582,
+     "acknowledged, begun with a CF-End": 52,
+     "acknowledged, data frame seen": 1546,
+     "acknowledged, own CTS seen": 3424,
+     "frames seen": 1555,
+     "passed over": 4,
+     "passed over, data frame seen": 0,
+     "sent again": 269,
+     "sent again after a CF-End": 250,
+     "us after a CF-End": 2477807
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -60,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -64
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 136,
+     "esp2": 49,
+     "opi14": 334,
+     "opi20": 265,
+     "opi21": 2
+    },
+    "waited for one": {
+     "esp0": 871,
+     "esp2": 501,
+     "opi14": 245,
+     "opi20": 150,
+     "opi21": 98
+    }
+   }
+  },
+  "ef-quiet-r5": {
+   "answers": {
+    "hidden exchange": {
+     "opi14": [
+      167,
+      7
+     ],
+     "opi20": [
+      211,
+      40
+     ],
+     "opi21": [
+      147,
+      63
+     ]
+    },
+    "hidden exchange, after another's unanswered RTS": {
+     "opi14": [
+      7,
+      7
+     ],
+     "opi20": [
+      39,
+      39
+     ],
+     "opi21": [
+      63,
+      63
+     ]
+    },
+    "hidden exchange, first asked": {
+     "opi14": [
+      160,
+      0
+     ],
+     "opi20": [
+      172,
+      1
+     ],
+     "opi21": [
+      84,
+      0
+     ]
+    },
+    "hidden first try": {
+     "opi14": [
+      48,
+      13
+     ],
+     "opi20": [
+      37,
+      18
+     ],
+     "opi21": [
+      12,
+      11
+     ]
+    },
+    "hidden first try, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      7,
+      7
+     ],
+     "opi21": [
+      3,
+      3
+     ]
+    },
+    "hidden first try, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      9,
+      9
+     ],
+     "opi21": [
+      8,
+      8
+     ]
+    },
+    "hidden first try, first asked": {
+     "opi14": [
+      46,
+      11
+     ],
+     "opi20": [
+      21,
+      2
+     ],
+     "opi21": [
+      1,
+      0
+     ]
+    },
+    "hidden first try, to it": {
+     "opi14": [
+      46,
+      11
+     ],
+     "opi20": [
+      21,
+      2
+     ],
+     "opi21": [
+      1,
+      0
+     ]
+    },
+    "hidden try to a robot": {
+     "opi14": [
+      225,
+      9
+     ],
+     "opi20": [
+      112,
+      13
+     ],
+     "opi21": [
+      42,
+      13
+     ]
+    },
+    "hidden try to a robot, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      6,
+      6
+     ],
+     "opi21": [
+      6,
+      6
+     ]
+    },
+    "hidden try to a robot, after others' answered RTS": {
+     "opi20": [
+      4,
+      4
+     ],
+     "opi21": [
+      4,
+      4
+     ]
+    },
+    "hidden try to a robot, first asked": {
+     "opi14": [
+      224,
+      8
+     ],
+     "opi20": [
+      102,
+      3
+     ],
+     "opi21": [
+      32,
+      3
+     ]
+    },
+    "idle": {
+     "opi14": [
+      56,
+      23
+     ],
+     "opi20": [
+      33,
+      19
+     ],
+     "opi21": [
+      29,
+      17
+     ]
+    },
+    "idle, after another's unanswered RTS": {
+     "opi20": [
+      1,
+      1
+     ]
+    },
+    "idle, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      10,
+      10
+     ],
+     "opi21": [
+      13,
+      13
+     ]
+    },
+    "idle, first asked": {
+     "opi14": [
+      55,
+      22
+     ],
+     "opi20": [
+      22,
+      8
+     ],
+     "opi21": [
+      16,
+      4
+     ]
+    },
+    "in a chain": {
+     "opi14": [
+      117,
+      112
+     ],
+     "opi20": [
+      89,
+      83
+     ],
+     "opi21": [
+      95,
+      95
+     ]
+    },
+    "in a chain, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      2,
+      2
+     ],
+     "opi21": [
+      3,
+      3
+     ]
+    },
+    "in a chain, after others' answered RTS": {
+     "opi14": [
+      9,
+      9
+     ],
+     "opi20": [
+      60,
+      59
+     ],
+     "opi21": [
+      87,
+      87
+     ]
+    },
+    "in a chain, first asked": {
+     "opi14": [
+      107,
+      102
+     ],
+     "opi20": [
+      27,
+      22
+     ],
+     "opi21": [
+      5,
+      5
+     ]
+    },
+    "late": {
+     "opi14": [
+      129,
+      31
+     ],
+     "opi20": [
+      155,
+      66
+     ],
+     "opi21": [
+      160,
+      50
+     ]
+    },
+    "late first try": {
+     "opi14": [
+      21,
+      19
+     ],
+     "opi20": [
+      21,
+      20
+     ],
+     "opi21": [
+      16,
+      15
+     ]
+    },
+    "late first try, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      12,
+      12
+     ],
+     "opi21": [
+      14,
+      14
+     ]
+    },
+    "late first try, first asked": {
+     "opi14": [
+      20,
+      18
+     ],
+     "opi20": [
+      9,
+      8
+     ],
+     "opi21": [
+      2,
+      1
+     ]
+    },
+    "late, after another's unanswered RTS": {
+     "opi14": [
+      6,
+      6
+     ],
+     "opi20": [
+      30,
+      30
+     ],
+     "opi21": [
+      16,
+      16
+     ]
+    },
+    "late, after others' answered RTS": {
+     "opi14": [
+      7,
+      7
+     ],
+     "opi20": [
+      9,
+      8
+     ],
+     "opi21": [
+      26,
+      25
+     ]
+    },
+    "late, first asked": {
+     "opi14": [
+      116,
+      18
+     ],
+     "opi20": [
+      116,
+      28
+     ],
+     "opi21": [
+      118,
+      9
+     ]
+    },
+    "unclear": {
+     "opi20": [
+      1,
+      1
+     ]
+    },
+    "unclear, first asked": {
+     "opi20": [
+      1,
+      1
+     ]
+    },
+    "waited": {
+     "opi14": [
+      770,
+      767
+     ],
+     "opi20": [
+      885,
+      885
+     ],
+     "opi21": [
+      840,
+      837
+     ]
+    },
+    "waited, after another's unanswered RTS": {
+     "opi20": [
+      1,
+      1
+     ],
+     "opi21": [
+      2,
+      2
+     ]
+    },
+    "waited, after others' answered RTS": {
+     "opi14": [
+      60,
+      60
+     ],
+     "opi20": [
+      381,
+      381
+     ],
+     "opi21": [
+      587,
+      586
+     ]
+    },
+    "waited, first asked": {
+     "opi14": [
+      710,
+      707
+     ],
+     "opi20": [
+      503,
+      503
+     ],
+     "opi21": [
+      251,
+      249
+     ]
+    }
+   },
+   "chains": {
+    "hidden exchange": 329,
+    "hidden first try": 53,
+    "hidden try to a robot": 246,
+    "idle": 54,
+    "in a chain": 1,
+    "late": 231,
+    "late first try": 3,
+    "no CF-End in the 3 ms before": 12
+   },
+   "class": {
+    "hidden exchange": 697,
+    "hidden first try": 68,
+    "hidden try to a robot": 517,
+    "idle": 1377,
+    "in a chain": 144,
+    "late": 443,
+    "late first try": 65,
+    "unclear": 3,
+    "waited": 2386
+   },
+   "left": {
+    "0": [
+     1,
+     0
+    ],
+    "1000": [
+     2,
+     0
+    ],
+    "1050": [
+     2,
+     0
+    ],
+    "1100": [
+     3,
+     1
+    ],
+    "1150": [
+     6,
+     1
+    ],
+    "1200": [
+     6,
+     3
+    ],
+    "1250": [
+     4,
+     2
+    ],
+    "1300": [
+     12,
+     8
+    ],
+    "1350": [
+     5,
+     4
+    ],
+    "1400": [
+     2,
+     1
+    ],
+    "1450": [
+     7,
+     6
+    ],
+    "150": [
+     1,
+     0
+    ],
+    "1500": [
+     4,
+     2
+    ],
+    "1550": [
+     3,
+     2
+    ],
+    "1600": [
+     8,
+     4
+    ],
+    "1650": [
+     5,
+     3
+    ],
+    "1700": [
+     8,
+     5
+    ],
+    "1750": [
+     16,
+     9
+    ],
+    "1800": [
+     19,
+     16
+    ],
+    "1850": [
+     27,
+     21
+    ],
+    "1900": [
+     49,
+     32
+    ],
+    "1950": [
+     55,
+     38
+    ],
+    "200": [
+     2,
+     0
+    ],
+    "2000": [
+     40,
+     31
+    ],
+    "2050": [
+     52,
+     38
+    ],
+    "2100": [
+     61,
+     36
+    ],
+    "2150": [
+     31,
+     24
+    ],
+    "2200": [
+     74,
+     56
+    ],
+    "2250": [
+     68,
+     37
+    ],
+    "2300": [
+     42,
+     30
+    ],
+    "2350": [
+     118,
+     98
+    ],
+    "2400": [
+     71,
+     57
+    ],
+    "2450": [
+     35,
+     31
+    ],
+    "2500": [
+     80,
+     66
+    ],
+    "2550": [
+     234,
+     207
+    ],
+    "2600": [
+     15,
+     13
+    ],
+    "350": [
+     1,
+     0
+    ],
+    "550": [
+     1,
+     0
+    ],
+    "600": [
+     1,
+     0
+    ]
+   },
+   "left_covered": {
+    "1050": [
+     1,
+     0
+    ],
+    "1150": [
+     1,
+     0
+    ],
+    "1200": [
+     1,
+     0
+    ],
+    "1550": [
+     1,
+     1
+    ],
+    "1600": [
+     3,
+     2
+    ],
+    "1650": [
+     3,
+     3
+    ],
+    "1700": [
+     3,
+     2
+    ],
+    "1750": [
+     14,
+     9
+    ],
+    "1800": [
+     18,
+     15
+    ],
+    "1850": [
+     22,
+     18
+    ],
+    "1900": [
+     44,
+     29
+    ],
+    "1950": [
+     50,
+     34
+    ],
+    "2000": [
+     30,
+     23
+    ],
+    "2050": [
+     42,
+     31
+    ],
+    "2100": [
+     50,
+     29
+    ],
+    "2150": [
+     24,
+     20
+    ],
+    "2200": [
+     57,
+     42
+    ],
+    "2250": [
+     52,
+     29
+    ],
+    "2300": [
+     24,
+     16
+    ],
+    "2350": [
+     76,
+     65
+    ],
+    "2400": [
+     47,
+     38
+    ],
+    "2450": [
+     28,
+     25
+    ],
+    "2500": [
+     55,
+     47
+    ],
+    "2550": [
+     162,
+     145
+    ],
+    "600": [
+     1,
+     0
+    ]
+   },
+   "robots": {
+    "esp0": {
+     "BARs": 95,
+     "BARs after a CF-End": 91,
+     "BARs with an own CTS unanswered since its last acknowledgement": 5,
+     "acknowledged": 3313,
+     "acknowledged, begun with a CF-End": 161,
+     "acknowledged, data frame seen": 2976,
+     "acknowledged, own CTS seen": 1556,
+     "frames seen": 3105,
+     "passed over": 105,
+     "passed over, data frame seen": 1,
+     "sent again": 1034,
+     "sent again after a CF-End": 990,
+     "us after a CF-End": 2501403
+    },
+    "esp2": {
+     "BARs": 10,
+     "BARs after a CF-End": 7,
+     "BARs with an own CTS unanswered since its last acknowledgement": 1,
+     "acknowledged": 3567,
+     "acknowledged, begun with a CF-End": 37,
+     "acknowledged, data frame seen": 1332,
+     "acknowledged, own CTS seen": 3445,
+     "frames seen": 1337,
+     "passed over": 10,
+     "passed over, data frame seen": 0,
+     "sent again": 241,
+     "sent again after a CF-End": 225,
+     "us after a CF-End": 2501403
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -60,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -64
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 144,
+     "esp2": 31,
+     "opi14": 300,
+     "opi20": 220,
+     "opi21": 2
+    },
+    "waited for one": {
+     "esp0": 934,
+     "esp2": 424,
+     "opi14": 309,
+     "opi20": 191,
+     "opi21": 94
+    }
+   }
+  },
+  "ef-quiet-r6": {
+   "answers": {
+    "hidden exchange": {
+     "opi14": [
+      195,
+      10
+     ],
+     "opi20": [
+      235,
+      26
+     ],
+     "opi21": [
+      157,
+      48
+     ]
+    },
+    "hidden exchange, after another's unanswered RTS": {
+     "opi14": [
+      8,
+      8
+     ],
+     "opi20": [
+      26,
+      26
+     ],
+     "opi21": [
+      48,
+      48
+     ]
+    },
+    "hidden exchange, first asked": {
+     "opi14": [
+      187,
+      2
+     ],
+     "opi20": [
+      209,
+      0
+     ],
+     "opi21": [
+      109,
+      0
+     ]
+    },
+    "hidden first try": {
+     "opi14": [
+      69,
+      6
+     ],
+     "opi20": [
+      37,
+      12
+     ],
+     "opi21": [
+      17,
+      11
+     ]
+    },
+    "hidden first try, after another's unanswered RTS": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      11,
+      11
+     ],
+     "opi21": [
+      10,
+      10
+     ]
+    },
+    "hidden first try, after others' answered RTS": {
+     "opi20": [
+      1,
+      1
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "hidden first try, first asked": {
+     "opi14": [
+      67,
+      4
+     ],
+     "opi20": [
+      25,
+      0
+     ],
+     "opi21": [
+      6,
+      0
+     ]
+    },
+    "hidden first try, to it": {
+     "opi14": [
+      67,
+      4
+     ],
+     "opi20": [
+      25,
+      0
+     ],
+     "opi21": [
+      6,
+      0
+     ]
+    },
+    "hidden try to a robot": {
+     "opi14": [
+      291,
+      9
+     ],
+     "opi20": [
+      178,
+      18
+     ],
+     "opi21": [
+      90,
+      23
+     ]
+    },
+    "hidden try to a robot, after another's unanswered RTS": {
+     "opi20": [
+      11,
+      11
+     ],
+     "opi21": [
+      13,
+      13
+     ]
+    },
+    "hidden try to a robot, after others' answered RTS": {
+     "opi20": [
+      2,
+      1
+     ],
+     "opi21": [
+      6,
+      6
+     ]
+    },
+    "hidden try to a robot, first asked": {
+     "opi14": [
+      291,
+      9
+     ],
+     "opi20": [
+      165,
+      6
+     ],
+     "opi21": [
+      71,
+      4
+     ]
+    },
+    "idle": {
+     "opi14": [
+      86,
+      62
+     ],
+     "opi20": [
+      92,
+      76
+     ],
+     "opi21": [
+      87,
+      77
+     ]
+    },
+    "idle, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      31,
+      31
+     ],
+     "opi21": [
+      56,
+      55
+     ]
+    },
+    "idle, first asked": {
+     "opi14": [
+      85,
+      61
+     ],
+     "opi20": [
+      61,
+      45
+     ],
+     "opi21": [
+      31,
+      22
+     ]
+    },
+    "in a chain": {
+     "opi14": [
+      116,
+      105
+     ],
+     "opi20": [
+      85,
+      82
+     ],
+     "opi21": [
+      89,
+      89
+     ]
+    },
+    "in a chain, after another's unanswered RTS": {
+     "opi20": [
+      2,
+      2
+     ],
+     "opi21": [
+      3,
+      3
+     ]
+    },
+    "in a chain, after others' answered RTS": {
+     "opi14": [
+      7,
+      7
+     ],
+     "opi20": [
+      52,
+      52
+     ],
+     "opi21": [
+      80,
+      80
+     ]
+    },
+    "in a chain, first asked": {
+     "opi14": [
+      109,
+      98
+     ],
+     "opi20": [
+      31,
+      28
+     ],
+     "opi21": [
+      6,
+      6
+     ]
+    },
+    "late": {
+     "opi14": [
+      73,
+      27
+     ],
+     "opi20": [
+      116,
+      54
+     ],
+     "opi21": [
+      180,
+      42
+     ]
+    },
+    "late first try": {
+     "opi14": [
+      22,
+      16
+     ],
+     "opi20": [
+      25,
+      24
+     ],
+     "opi21": [
+      24,
+      23
+     ]
+    },
+    "late first try, after another's unanswered RTS": {
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "late first try, after others' answered RTS": {
+     "opi20": [
+      9,
+      9
+     ],
+     "opi21": [
+      17,
+      17
+     ]
+    },
+    "late first try, first asked": {
+     "opi14": [
+      22,
+      16
+     ],
+     "opi20": [
+      16,
+      15
+     ],
+     "opi21": [
+      6,
+      5
+     ]
+    },
+    "late, after another's unanswered RTS": {
+     "opi14": [
+      4,
+      4
+     ],
+     "opi20": [
+      25,
+      25
+     ],
+     "opi21": [
+      15,
+      15
+     ]
+    },
+    "late, after others' answered RTS": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      13,
+      13
+     ],
+     "opi21": [
+      12,
+      12
+     ]
+    },
+    "late, first asked": {
+     "opi14": [
+      67,
+      21
+     ],
+     "opi20": [
+      78,
+      16
+     ],
+     "opi21": [
+      153,
+      15
+     ]
+    },
+    "waited": {
+     "opi14": [
+      584,
+      578
+     ],
+     "opi20": [
+      735,
+      735
+     ],
+     "opi21": [
+      698,
+      698
+     ]
+    },
+    "waited, after another's unanswered RTS": {
+     "opi20": [
+      1,
+      1
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "waited, after others' answered RTS": {
+     "opi14": [
+      21,
+      21
+     ],
+     "opi20": [
+      276,
+      276
+     ],
+     "opi21": [
+      376,
+      376
+     ]
+    },
+    "waited, first asked": {
+     "opi14": [
+      563,
+      557
+     ],
+     "opi20": [
+      458,
+      458
+     ],
+     "opi21": [
+      321,
+      321
+     ]
+    }
+   },
+   "chains": {
+    "hidden exchange": 416,
+    "hidden first try": 88,
+    "hidden try to a robot": 374,
+    "idle": 55,
+    "late": 217,
+    "late first try": 4,
+    "no CF-End in the 3 ms before": 7,
+    "waited": 4
+   },
+   "class": {
+    "hidden exchange": 769,
+    "hidden first try": 98,
+    "hidden try to a robot": 676,
+    "idle": 983,
+    "in a chain": 154,
+    "late": 369,
+    "late first try": 88,
+    "waited": 2327
+   },
+   "left": {
+    "1050": [
+     3,
+     0
+    ],
+    "1100": [
+     2,
+     1
+    ],
+    "1150": [
+     4,
+     2
+    ],
+    "1200": [
+     4,
+     2
+    ],
+    "1250": [
+     3,
+     2
+    ],
+    "1300": [
+     3,
+     3
+    ],
+    "1350": [
+     10,
+     9
+    ],
+    "1400": [
+     6,
+     3
+    ],
+    "1450": [
+     7,
+     5
+    ],
+    "150": [
+     1,
+     0
+    ],
+    "1500": [
+     5,
+     5
+    ],
+    "1550": [
+     5,
+     5
+    ],
+    "1600": [
+     9,
+     8
+    ],
+    "1650": [
+     6,
+     6
+    ],
+    "1700": [
+     18,
+     15
+    ],
+    "1750": [
+     21,
+     16
+    ],
+    "1800": [
+     14,
+     12
+    ],
+    "1850": [
+     31,
+     20
+    ],
+    "1900": [
+     43,
+     35
+    ],
+    "1950": [
+     65,
+     39
+    ],
+    "2000": [
+     54,
+     39
+    ],
+    "2050": [
+     73,
+     46
+    ],
+    "2100": [
+     60,
+     41
+    ],
+    "2150": [
+     44,
+     32
+    ],
+    "2200": [
+     94,
+     73
+    ],
+    "2250": [
+     66,
+     46
+    ],
+    "2300": [
+     58,
+     49
+    ],
+    "2350": [
+     142,
+     126
+    ],
+    "2400": [
+     64,
+     55
+    ],
+    "2450": [
+     48,
+     41
+    ],
+    "250": [
+     1,
+     0
+    ],
+    "2500": [
+     87,
+     75
+    ],
+    "2550": [
+     327,
+     295
+    ],
+    "2600": [
+     18,
+     17
+    ],
+    "450": [
+     1,
+     0
+    ],
+    "500": [
+     1,
+     1
+    ],
+    "550": [
+     1,
+     0
+    ],
+    "600": [
+     1,
+     0
+    ],
+    "700": [
+     1,
+     0
+    ],
+    "850": [
+     1,
+     0
+    ]
+   },
+   "left_covered": {
+    "1050": [
+     1,
+     0
+    ],
+    "1100": [
+     1,
+     1
+    ],
+    "1200": [
+     1,
+     1
+    ],
+    "1350": [
+     2,
+     2
+    ],
+    "1550": [
+     3,
+     3
+    ],
+    "1600": [
+     5,
+     5
+    ],
+    "1650": [
+     4,
+     4
+    ],
+    "1700": [
+     13,
+     10
+    ],
+    "1750": [
+     20,
+     16
+    ],
+    "1800": [
+     13,
+     11
+    ],
+    "1850": [
+     28,
+     18
+    ],
+    "1900": [
+     40,
+     33
+    ],
+    "1950": [
+     62,
+     37
+    ],
+    "2000": [
+     49,
+     34
+    ],
+    "2050": [
+     63,
+     41
+    ],
+    "2100": [
+     55,
+     37
+    ],
+    "2150": [
+     41,
+     29
+    ],
+    "2200": [
+     82,
+     65
+    ],
+    "2250": [
+     52,
+     36
+    ],
+    "2300": [
+     55,
+     47
+    ],
+    "2350": [
+     117,
+     102
+    ],
+    "2400": [
+     52,
+     45
+    ],
+    "2450": [
+     38,
+     32
+    ],
+    "2500": [
+     64,
+     52
+    ],
+    "2550": [
+     226,
+     205
+    ],
+    "2600": [
+     3,
+     2
+    ],
+    "550": [
+     1,
+     0
+    ],
+    "850": [
+     1,
+     0
+    ]
+   },
+   "robots": {
+    "esp0": {
+     "BARs": 70,
+     "BARs after a CF-End": 67,
+     "BARs with an own CTS unanswered since its last acknowledgement": 10,
+     "acknowledged": 3389,
+     "acknowledged, begun with a CF-End": 164,
+     "acknowledged, data frame seen": 3112,
+     "acknowledged, own CTS seen": 1950,
+     "frames seen": 3207,
+     "passed over": 72,
+     "passed over, data frame seen": 1,
+     "sent again": 970,
+     "sent again after a CF-End": 934,
+     "us after a CF-End": 2110482
+    },
+    "esp2": {
+     "BARs": 4,
+     "BARs after a CF-End": 3,
+     "BARs with an own CTS unanswered since its last acknowledgement": 1,
+     "acknowledged": 3582,
+     "acknowledged, begun with a CF-End": 50,
+     "acknowledged, data frame seen": 2930,
+     "acknowledged, own CTS seen": 3453,
+     "frames seen": 2940,
+     "passed over": 4,
+     "passed over, data frame seen": 0,
+     "sent again": 467,
+     "sent again after a CF-End": 441,
+     "us after a CF-End": 2110482
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -69,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -64
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 143,
+     "esp2": 48,
+     "opi14": 305,
+     "opi20": 271,
+     "opi21": 2
+    },
+    "waited for one": {
+     "esp0": 836,
+     "esp2": 428,
+     "opi14": 240,
+     "opi20": 233,
+     "opi21": 121
+    }
+   }
+  },
+  "ef-quiet-r7": {
+   "answers": {
+    "hidden exchange": {
+     "opi14": [
+      198,
+      6
+     ],
+     "opi20": [
+      259,
+      21
+     ],
+     "opi21": [
+      238,
+      49
+     ]
+    },
+    "hidden exchange, after another's unanswered RTS": {
+     "opi14": [
+      6,
+      6
+     ],
+     "opi20": [
+      20,
+      20
+     ],
+     "opi21": [
+      48,
+      48
+     ]
+    },
+    "hidden exchange, first asked": {
+     "opi14": [
+      192,
+      0
+     ],
+     "opi20": [
+      239,
+      1
+     ],
+     "opi21": [
+      190,
+      1
+     ]
+    },
+    "hidden first try": {
+     "opi14": [
+      77,
+      9
+     ],
+     "opi20": [
+      43,
+      13
+     ],
+     "opi21": [
+      11,
+      9
+     ]
+    },
+    "hidden first try, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      6,
+      6
+     ],
+     "opi21": [
+      4,
+      4
+     ]
+    },
+    "hidden first try, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      3,
+      3
+     ],
+     "opi21": [
+      5,
+      5
+     ]
+    },
+    "hidden first try, first asked": {
+     "opi14": [
+      75,
+      7
+     ],
+     "opi20": [
+      34,
+      4
+     ],
+     "opi21": [
+      2,
+      0
+     ]
+    },
+    "hidden first try, to it": {
+     "opi14": [
+      75,
+      7
+     ],
+     "opi20": [
+      34,
+      4
+     ],
+     "opi21": [
+      2,
+      0
+     ]
+    },
+    "hidden try to a robot": {
+     "opi14": [
+      221,
+      12
+     ],
+     "opi20": [
+      160,
+      13
+     ],
+     "opi21": [
+      70,
+      8
+     ]
+    },
+    "hidden try to a robot, after another's unanswered RTS": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      4,
+      4
+     ],
+     "opi21": [
+      3,
+      3
+     ]
+    },
+    "hidden try to a robot, after others' answered RTS": {
+     "opi20": [
+      2,
+      2
+     ],
+     "opi21": [
+      4,
+      4
+     ]
+    },
+    "hidden try to a robot, first asked": {
+     "opi14": [
+      219,
+      10
+     ],
+     "opi20": [
+      154,
+      7
+     ],
+     "opi21": [
+      63,
+      1
+     ]
+    },
+    "idle": {
+     "opi14": [
+      49,
+      15
+     ],
+     "opi20": [
+      36,
+      17
+     ],
+     "opi21": [
+      24,
+      16
+     ]
+    },
+    "idle, after others' answered RTS": {
+     "opi14": [
+      3,
+      3
+     ],
+     "opi20": [
+      2,
+      2
+     ],
+     "opi21": [
+      10,
+      10
+     ]
+    },
+    "idle, first asked": {
+     "opi14": [
+      46,
+      12
+     ],
+     "opi20": [
+      34,
+      15
+     ],
+     "opi21": [
+      14,
+      6
+     ]
+    },
+    "in a chain": {
+     "opi14": [
+      103,
+      88
+     ],
+     "opi20": [
+      76,
+      71
+     ],
+     "opi21": [
+      73,
+      73
+     ]
+    },
+    "in a chain, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      3,
+      3
+     ],
+     "opi21": [
+      6,
+      6
+     ]
+    },
+    "in a chain, after others' answered RTS": {
+     "opi14": [
+      5,
+      5
+     ],
+     "opi20": [
+      49,
+      49
+     ],
+     "opi21": [
+      63,
+      63
+     ]
+    },
+    "in a chain, first asked": {
+     "opi14": [
+      97,
+      82
+     ],
+     "opi20": [
+      24,
+      19
+     ],
+     "opi21": [
+      4,
+      4
+     ]
+    },
+    "late": {
+     "opi14": [
+      116,
+      25
+     ],
+     "opi20": [
+      117,
+      37
+     ],
+     "opi21": [
+      111,
+      30
+     ]
+    },
+    "late first try": {
+     "opi14": [
+      14,
+      7
+     ],
+     "opi20": [
+      15,
+      10
+     ],
+     "opi21": [
+      10,
+      10
+     ]
+    },
+    "late first try, after others' answered RTS": {
+     "opi20": [
+      1,
+      1
+     ],
+     "opi21": [
+      8,
+      8
+     ]
+    },
+    "late first try, first asked": {
+     "opi14": [
+      14,
+      7
+     ],
+     "opi20": [
+      14,
+      9
+     ],
+     "opi21": [
+      2,
+      2
+     ]
+    },
+    "late, after another's unanswered RTS": {
+     "opi14": [
+      6,
+      6
+     ],
+     "opi20": [
+      7,
+      7
+     ],
+     "opi21": [
+      13,
+      13
+     ]
+    },
+    "late, after others' answered RTS": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      6,
+      6
+     ],
+     "opi21": [
+      13,
+      13
+     ]
+    },
+    "late, first asked": {
+     "opi14": [
+      108,
+      17
+     ],
+     "opi20": [
+      104,
+      24
+     ],
+     "opi21": [
+      85,
+      4
+     ]
+    },
+    "unclear": {
+     "opi14": [
+      1,
+      0
+     ]
+    },
+    "unclear, first asked": {
+     "opi14": [
+      1,
+      0
+     ]
+    },
+    "waited": {
+     "opi14": [
+      612,
+      612
+     ],
+     "opi20": [
+      630,
+      629
+     ],
+     "opi21": [
+      718,
+      716
+     ]
+    },
+    "waited, after others' answered RTS": {
+     "opi14": [
+      25,
+      25
+     ],
+     "opi20": [
+      207,
+      206
+     ],
+     "opi21": [
+      425,
+      424
+     ]
+    },
+    "waited, first asked": {
+     "opi14": [
+      587,
+      587
+     ],
+     "opi20": [
+      423,
+      423
+     ],
+     "opi21": [
+      293,
+      292
+     ]
+    }
+   },
+   "chains": {
+    "hidden exchange": 523,
+    "hidden first try": 93,
+    "hidden try to a robot": 328,
+    "idle": 51,
+    "in a chain": 1,
+    "late": 209,
+    "late first try": 7,
+    "no CF-End in the 3 ms before": 9
+   },
+   "class": {
+    "hidden exchange": 891,
+    "hidden first try": 111,
+    "hidden try to a robot": 604,
+    "idle": 790,
+    "in a chain": 137,
+    "late": 403,
+    "late first try": 79,
+    "unclear": 1,
+    "waited": 2424
+   },
+   "left": {
+    "1000": [
+     1,
+     0
+    ],
+    "1050": [
+     2,
+     1
+    ],
+    "1100": [
+     2,
+     1
+    ],
+    "1150": [
+     7,
+     4
+    ],
+    "1200": [
+     2,
+     1
+    ],
+    "1250": [
+     2,
+     1
+    ],
+    "1300": [
+     7,
+     5
+    ],
+    "1350": [
+     15,
+     11
+    ],
+    "1400": [
+     5,
+     4
+    ],
+    "1450": [
+     11,
+     9
+    ],
+    "1500": [
+     9,
+     8
+    ],
+    "1550": [
+     14,
+     8
+    ],
+    "1600": [
+     11,
+     8
+    ],
+    "1650": [
+     7,
+     7
+    ],
+    "1700": [
+     19,
+     15
+    ],
+    "1750": [
+     26,
+     19
+    ],
+    "1800": [
+     37,
+     29
+    ],
+    "1850": [
+     29,
+     24
+    ],
+    "1900": [
+     44,
+     34
+    ],
+    "1950": [
+     51,
+     31
+    ],
+    "200": [
+     2,
+     0
+    ],
+    "2000": [
+     40,
+     31
+    ],
+    "2050": [
+     62,
+     44
+    ],
+    "2100": [
+     44,
+     30
+    ],
+    "2150": [
+     42,
+     31
+    ],
+    "2200": [
+     80,
+     63
+    ],
+    "2250": [
+     56,
+     39
+    ],
+    "2300": [
+     51,
+     42
+    ],
+    "2350": [
+     196,
+     181
+    ],
+    "2400": [
+     75,
+     63
+    ],
+    "2450": [
+     53,
+     41
+    ],
+    "250": [
+     1,
+     0
+    ],
+    "2500": [
+     63,
+     53
+    ],
+    "2550": [
+     362,
+     336
+    ],
+    "2600": [
+     13,
+     12
+    ],
+    "300": [
+     1,
+     0
+    ],
+    "450": [
+     1,
+     0
+    ],
+    "50": [
+     1,
+     0
+    ],
+    "600": [
+     1,
+     0
+    ],
+    "650": [
+     1,
+     0
+    ],
+    "750": [
+     2,
+     0
+    ],
+    "850": [
+     2,
+     0
+    ]
+   },
+   "left_covered": {
+    "1050": [
+     1,
+     0
+    ],
+    "1100": [
+     1,
+     0
+    ],
+    "1150": [
+     4,
+     1
+    ],
+    "1250": [
+     1,
+     0
+    ],
+    "1400": [
+     1,
+     1
+    ],
+    "1450": [
+     2,
+     2
+    ],
+    "1500": [
+     4,
+     4
+    ],
+    "1550": [
+     9,
+     6
+    ],
+    "1600": [
+     8,
+     8
+    ],
+    "1650": [
+     5,
+     5
+    ],
+    "1700": [
+     13,
+     13
+    ],
+    "1750": [
+     25,
+     19
+    ],
+    "1800": [
+     35,
+     28
+    ],
+    "1850": [
+     27,
+     22
+    ],
+    "1900": [
+     38,
+     29
+    ],
+    "1950": [
+     50,
+     31
+    ],
+    "2000": [
+     37,
+     30
+    ],
+    "2050": [
+     54,
+     40
+    ],
+    "2100": [
+     40,
+     28
+    ],
+    "2150": [
+     34,
+     25
+    ],
+    "2200": [
+     62,
+     48
+    ],
+    "2250": [
+     35,
+     25
+    ],
+    "2300": [
+     37,
+     28
+    ],
+    "2350": [
+     157,
+     142
+    ],
+    "2400": [
+     54,
+     46
+    ],
+    "2450": [
+     46,
+     37
+    ],
+    "2500": [
+     50,
+     42
+    ],
+    "2550": [
+     291,
+     272
+    ],
+    "2600": [
+     4,
+     3
+    ],
+    "650": [
+     1,
+     0
+    ],
+    "750": [
+     1,
+     0
+    ],
+    "850": [
+     1,
+     0
+    ]
+   },
+   "robots": {
+    "esp0": {
+     "BARs": 88,
+     "BARs after a CF-End": 88,
+     "BARs with an own CTS unanswered since its last acknowledgement": 3,
+     "acknowledged": 3373,
+     "acknowledged, begun with a CF-End": 150,
+     "acknowledged, data frame seen": 3075,
+     "acknowledged, own CTS seen": 1462,
+     "frames seen": 3202,
+     "passed over": 90,
+     "passed over, data frame seen": 0,
+     "sent again": 1085,
+     "sent again after a CF-End": 1043,
+     "us after a CF-End": 1961842
+    },
+    "esp2": {
+     "acknowledged": 3593,
+     "acknowledged, begun with a CF-End": 46,
+     "acknowledged, data frame seen": 1747,
+     "acknowledged, own CTS seen": 3503,
+     "frames seen": 1754,
+     "sent again": 236,
+     "sent again after a CF-End": 225,
+     "us after a CF-End": 1961842
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -59,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -64
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 130,
+     "esp2": 45,
+     "opi14": 444,
+     "opi20": 269,
+     "opi21": 3
+    },
+    "waited for one": {
+     "esp0": 1092,
+     "esp2": 250,
+     "opi14": 275,
+     "opi20": 232,
+     "opi21": 67
+    }
+   }
+  },
+  "ef-quiet-r8": {
+   "answers": {
+    "hidden exchange": {
+     "opi14": [
+      163,
+      14
+     ],
+     "opi20": [
+      209,
+      23
+     ],
+     "opi21": [
+      157,
+      41
+     ]
+    },
+    "hidden exchange, after another's unanswered RTS": {
+     "opi14": [
+      11,
+      11
+     ],
+     "opi20": [
+      20,
+      20
+     ],
+     "opi21": [
+      40,
+      40
+     ]
+    },
+    "hidden exchange, first asked": {
+     "opi14": [
+      152,
+      3
+     ],
+     "opi20": [
+      189,
+      3
+     ],
+     "opi21": [
+      117,
+      1
+     ]
+    },
+    "hidden first try": {
+     "opi14": [
+      47,
+      7
+     ],
+     "opi20": [
+      28,
+      15
+     ],
+     "opi21": [
+      11,
+      8
+     ]
+    },
+    "hidden first try, after another's unanswered RTS": {
+     "opi20": [
+      9,
+      9
+     ],
+     "opi21": [
+      5,
+      5
+     ]
+    },
+    "hidden first try, after others' answered RTS": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      3,
+      3
+     ],
+     "opi21": [
+      3,
+      3
+     ]
+    },
+    "hidden first try, first asked": {
+     "opi14": [
+      45,
+      5
+     ],
+     "opi20": [
+      16,
+      3
+     ],
+     "opi21": [
+      3,
+      0
+     ]
+    },
+    "hidden first try, to it": {
+     "opi14": [
+      45,
+      5
+     ],
+     "opi20": [
+      16,
+      3
+     ],
+     "opi21": [
+      3,
+      0
+     ]
+    },
+    "hidden try to a robot": {
+     "opi14": [
+      219,
+      12
+     ],
+     "opi20": [
+      146,
+      15
+     ],
+     "opi21": [
+      53,
+      8
+     ]
+    },
+    "hidden try to a robot, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      2,
+      2
+     ],
+     "opi21": [
+      2,
+      2
+     ]
+    },
+    "hidden try to a robot, after others' answered RTS": {
+     "opi14": [
+      1,
+      0
+     ],
+     "opi20": [
+      9,
+      9
+     ],
+     "opi21": [
+      6,
+      6
+     ]
+    },
+    "hidden try to a robot, first asked": {
+     "opi14": [
+      217,
+      11
+     ],
+     "opi20": [
+      135,
+      4
+     ],
+     "opi21": [
+      45,
+      0
+     ]
+    },
+    "idle": {
+     "opi14": [
+      142,
+      94
+     ],
+     "opi20": [
+      113,
+      85
+     ],
+     "opi21": [
+      84,
+      76
+     ]
+    },
+    "idle, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      4,
+      3
+     ],
+     "opi21": [
+      6,
+      6
+     ]
+    },
+    "idle, after others' answered RTS": {
+     "opi14": [
+      10,
+      9
+     ],
+     "opi20": [
+      55,
+      51
+     ],
+     "opi21": [
+      64,
+      63
+     ]
+    },
+    "idle, first asked": {
+     "opi14": [
+      130,
+      84
+     ],
+     "opi20": [
+      54,
+      31
+     ],
+     "opi21": [
+      14,
+      7
+     ]
+    },
+    "idle, in time another's answer reserved": {
+     "opi14": [
+      1,
+      0
+     ]
+    },
+    "in a chain": {
+     "opi14": [
+      71,
+      64
+     ],
+     "opi20": [
+      63,
+      60
+     ],
+     "opi21": [
+      57,
+      57
+     ]
+    },
+    "in a chain, after another's unanswered RTS": {
+     "opi20": [
+      2,
+      2
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "in a chain, after others' answered RTS": {
+     "opi14": [
+      9,
+      9
+     ],
+     "opi20": [
+      32,
+      32
+     ],
+     "opi21": [
+      54,
+      54
+     ]
+    },
+    "in a chain, first asked": {
+     "opi14": [
+      62,
+      55
+     ],
+     "opi20": [
+      29,
+      26
+     ],
+     "opi21": [
+      2,
+      2
+     ]
+    },
+    "late": {
+     "opi14": [
+      143,
+      45
+     ],
+     "opi20": [
+      128,
+      59
+     ],
+     "opi21": [
+      171,
+      46
+     ]
+    },
+    "late first try": {
+     "opi14": [
+      24,
+      20
+     ],
+     "opi20": [
+      17,
+      14
+     ],
+     "opi21": [
+      14,
+      13
+     ]
+    },
+    "late first try, after another's unanswered RTS": {
+     "opi20": [
+      1,
+      1
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "late first try, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      6,
+      6
+     ],
+     "opi21": [
+      11,
+      11
+     ]
+    },
+    "late first try, first asked": {
+     "opi14": [
+      23,
+      19
+     ],
+     "opi20": [
+      10,
+      7
+     ],
+     "opi21": [
+      2,
+      1
+     ]
+    },
+    "late, after another's unanswered RTS": {
+     "opi14": [
+      10,
+      10
+     ],
+     "opi20": [
+      17,
+      17
+     ],
+     "opi21": [
+      12,
+      12
+     ]
+    },
+    "late, after others' answered RTS": {
+     "opi14": [
+      4,
+      4
+     ],
+     "opi20": [
+      17,
+      17
+     ],
+     "opi21": [
+      24,
+      24
+     ]
+    },
+    "late, first asked": {
+     "opi14": [
+      129,
+      31
+     ],
+     "opi20": [
+      93,
+      25
+     ],
+     "opi21": [
+      134,
+      10
+     ]
+    },
+    "late, in time another's answer reserved": {
+     "opi20": [
+      1,
+      0
+     ],
+     "opi21": [
+      1,
+      0
+     ]
+    },
+    "unclear": {
+     "opi14": [
+      3,
+      3
+     ],
+     "opi20": [
+      2,
+      2
+     ],
+     "opi21": [
+      2,
+      2
+     ]
+    },
+    "unclear, after others' answered RTS": {
+     "opi20": [
+      1,
+      1
+     ],
+     "opi21": [
+      2,
+      2
+     ]
+    },
+    "unclear, first asked": {
+     "opi14": [
+      3,
+      3
+     ],
+     "opi20": [
+      1,
+      1
+     ]
+    },
+    "waited": {
+     "opi14": [
+      658,
+      642
+     ],
+     "opi20": [
+      733,
+      726
+     ],
+     "opi21": [
+      721,
+      720
+     ]
+    },
+    "waited, after another's unanswered RTS": {
+     "opi20": [
+      4,
+      4
+     ],
+     "opi21": [
+      5,
+      5
+     ]
+    },
+    "waited, after others' answered RTS": {
+     "opi14": [
+      61,
+      60
+     ],
+     "opi20": [
+      280,
+      274
+     ],
+     "opi21": [
+      472,
+      472
+     ]
+    },
+    "waited, first asked": {
+     "opi14": [
+      597,
+      582
+     ],
+     "opi20": [
+      449,
+      448
+     ],
+     "opi21": [
+      243,
+      242
+     ]
+    },
+    "waited, in time another's answer reserved": {
+     "opi21": [
+      1,
+      1
+     ]
+    }
+   },
+   "chains": {
+    "hidden exchange": 364,
+    "hidden first try": 54,
+    "hidden try to a robot": 302,
+    "idle": 50,
+    "late": 241,
+    "late first try": 4,
+    "no CF-End in the 3 ms before": 7,
+    "waited": 3
+   },
+   "class": {
+    "hidden exchange": 656,
+    "hidden first try": 64,
+    "hidden try to a robot": 513,
+    "idle": 1027,
+    "in a chain": 96,
+    "late": 441,
+    "late first try": 77,
+    "unclear": 4,
+    "waited": 2152
+   },
+   "left": {
+    "0": [
+     1,
+     0
+    ],
+    "1050": [
+     2,
+     0
+    ],
+    "1100": [
+     2,
+     0
+    ],
+    "1150": [
+     5,
+     2
+    ],
+    "1200": [
+     6,
+     1
+    ],
+    "1250": [
+     7,
+     2
+    ],
+    "1300": [
+     8,
+     3
+    ],
+    "1350": [
+     3,
+     2
+    ],
+    "1400": [
+     6,
+     2
+    ],
+    "1450": [
+     12,
+     10
+    ],
+    "1500": [
+     5,
+     2
+    ],
+    "1550": [
+     13,
+     9
+    ],
+    "1600": [
+     5,
+     5
+    ],
+    "1650": [
+     8,
+     6
+    ],
+    "1700": [
+     13,
+     11
+    ],
+    "1750": [
+     17,
+     11
+    ],
+    "1800": [
+     20,
+     17
+    ],
+    "1850": [
+     41,
+     36
+    ],
+    "1900": [
+     44,
+     33
+    ],
+    "1950": [
+     53,
+     39
+    ],
+    "200": [
+     1,
+     0
+    ],
+    "2000": [
+     42,
+     34
+    ],
+    "2050": [
+     63,
+     33
+    ],
+    "2100": [
+     52,
+     39
+    ],
+    "2150": [
+     71,
+     55
+    ],
+    "2200": [
+     69,
+     57
+    ],
+    "2250": [
+     59,
+     43
+    ],
+    "2300": [
+     34,
+     29
+    ],
+    "2350": [
+     126,
+     113
+    ],
+    "2400": [
+     58,
+     47
+    ],
+    "2450": [
+     41,
+     32
+    ],
+    "2500": [
+     73,
+     64
+    ],
+    "2550": [
+     260,
+     222
+    ],
+    "2600": [
+     17,
+     14
+    ],
+    "300": [
+     1,
+     0
+    ],
+    "350": [
+     1,
+     0
+    ],
+    "400": [
+     2,
+     0
+    ],
+    "450": [
+     4,
+     0
+    ],
+    "50": [
+     1,
+     0
+    ],
+    "500": [
+     3,
+     0
+    ],
+    "550": [
+     2,
+     0
+    ],
+    "600": [
+     1,
+     0
+    ],
+    "650": [
+     2,
+     0
+    ],
+    "700": [
+     1,
+     0
+    ],
+    "750": [
+     2,
+     0
+    ],
+    "800": [
+     2,
+     0
+    ],
+    "850": [
+     5,
+     0
+    ],
+    "950": [
+     2,
+     0
+    ]
+   },
+   "left_covered": {
+    "1200": [
+     1,
+     0
+    ],
+    "1300": [
+     1,
+     1
+    ],
+    "1450": [
+     1,
+     1
+    ],
+    "1550": [
+     5,
+     3
+    ],
+    "1600": [
+     5,
+     5
+    ],
+    "1650": [
+     4,
+     3
+    ],
+    "1700": [
+     11,
+     10
+    ],
+    "1750": [
+     13,
+     10
+    ],
+    "1800": [
+     17,
+     14
+    ],
+    "1850": [
+     32,
+     29
+    ],
+    "1900": [
+     35,
+     28
+    ],
+    "1950": [
+     43,
+     35
+    ],
+    "2000": [
+     36,
+     29
+    ],
+    "2050": [
+     51,
+     27
+    ],
+    "2100": [
+     42,
+     32
+    ],
+    "2150": [
+     54,
+     45
+    ],
+    "2200": [
+     46,
+     37
+    ],
+    "2250": [
+     39,
+     29
+    ],
+    "2300": [
+     20,
+     19
+    ],
+    "2350": [
+     91,
+     83
+    ],
+    "2400": [
+     47,
+     38
+    ],
+    "2450": [
+     27,
+     19
+    ],
+    "2500": [
+     47,
+     39
+    ],
+    "2550": [
+     195,
+     165
+    ],
+    "2600": [
+     4,
+     3
+    ],
+    "300": [
+     1,
+     0
+    ],
+    "400": [
+     1,
+     0
+    ],
+    "450": [
+     2,
+     0
+    ],
+    "550": [
+     1,
+     0
+    ],
+    "850": [
+     1,
+     0
+    ]
+   },
+   "robots": {
+    "esp0": {
+     "BARs": 77,
+     "BARs after a CF-End": 74,
+     "BARs with an own CTS unanswered since its last acknowledgement": 6,
+     "acknowledged": 3252,
+     "acknowledged, begun with a CF-End": 129,
+     "acknowledged, data frame seen": 2854,
+     "acknowledged, own CTS seen": 2100,
+     "frames seen": 2976,
+     "passed over": 77,
+     "passed over, data frame seen": 0,
+     "sent again": 928,
+     "sent again after a CF-End": 870,
+     "us after a CF-End": 2365009
+    },
+    "esp2": {
+     "BARs": 5,
+     "BARs after a CF-End": 5,
+     "BARs with an own CTS unanswered since its last acknowledgement": 1,
+     "acknowledged": 3450,
+     "acknowledged, begun with a CF-End": 49,
+     "acknowledged, data frame seen": 1345,
+     "acknowledged, own CTS seen": 3263,
+     "frames seen": 1361,
+     "passed over": 5,
+     "passed over, data frame seen": 0,
+     "sent again": 217,
+     "sent again after a CF-End": 206,
+     "us after a CF-End": 2365009
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -59,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -63
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 117,
+     "esp2": 46,
+     "opi14": 285,
+     "opi20": 205,
+     "opi21": 3
+    },
+    "waited for one": {
+     "esp0": 840,
+     "esp2": 391,
+     "opi14": 250,
+     "opi20": 141,
+     "opi21": 95
+    }
+   }
+  },
+  "ef-quiet-r9": {
+   "answers": {
+    "hidden exchange": {
+     "opi14": [
+      61,
+      3
+     ],
+     "opi20": [
+      67,
+      4
+     ],
+     "opi21": [
+      40,
+      6
+     ]
+    },
+    "hidden exchange, after another's unanswered RTS": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi20": [
+      4,
+      4
+     ],
+     "opi21": [
+      6,
+      6
+     ]
+    },
+    "hidden exchange, first asked": {
+     "opi14": [
+      59,
+      1
+     ],
+     "opi20": [
+      63,
+      0
+     ],
+     "opi21": [
+      34,
+      0
+     ]
+    },
+    "hidden first try": {
+     "opi14": [
+      50,
+      13
+     ],
+     "opi20": [
+      49,
+      20
+     ],
+     "opi21": [
+      19,
+      15
+     ]
+    },
+    "hidden first try, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      9,
+      9
+     ],
+     "opi21": [
+      7,
+      7
+     ]
+    },
+    "hidden first try, after others' answered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      10,
+      10
+     ],
+     "opi21": [
+      7,
+      7
+     ]
+    },
+    "hidden first try, first asked": {
+     "opi14": [
+      48,
+      11
+     ],
+     "opi20": [
+      30,
+      1
+     ],
+     "opi21": [
+      5,
+      1
+     ]
+    },
+    "hidden first try, to it": {
+     "opi14": [
+      48,
+      11
+     ],
+     "opi20": [
+      30,
+      1
+     ],
+     "opi21": [
+      5,
+      1
+     ]
+    },
+    "hidden try to a robot": {
+     "opi14": [
+      97,
+      17
+     ],
+     "opi20": [
+      51,
+      21
+     ],
+     "opi21": [
+      23,
+      17
+     ]
+    },
+    "hidden try to a robot, after another's unanswered RTS": {
+     "opi20": [
+      2,
+      2
+     ],
+     "opi21": [
+      2,
+      2
+     ]
+    },
+    "hidden try to a robot, after others' answered RTS": {
+     "opi20": [
+      16,
+      16
+     ],
+     "opi21": [
+      14,
+      14
+     ]
+    },
+    "hidden try to a robot, first asked": {
+     "opi14": [
+      97,
+      17
+     ],
+     "opi20": [
+      33,
+      3
+     ],
+     "opi21": [
+      7,
+      1
+     ]
+    },
+    "idle": {
+     "opi14": [
+      685,
+      542
+     ],
+     "opi20": [
+      616,
+      602
+     ],
+     "opi21": [
+      483,
+      461
+     ]
+    },
+    "idle, after another's unanswered RTS": {
+     "opi14": [
+      2,
+      1
+     ],
+     "opi20": [
+      29,
+      28
+     ],
+     "opi21": [
+      19,
+      19
+     ]
+    },
+    "idle, after others' answered RTS": {
+     "opi14": [
+      37,
+      31
+     ],
+     "opi20": [
+      440,
+      434
+     ],
+     "opi21": [
+      422,
+      402
+     ]
+    },
+    "idle, first asked": {
+     "opi14": [
+      644,
+      509
+     ],
+     "opi20": [
+      146,
+      140
+     ],
+     "opi21": [
+      42,
+      40
+     ]
+    },
+    "idle, in time another's answer reserved": {
+     "opi14": [
+      2,
+      1
+     ],
+     "opi20": [
+      1,
+      0
+     ]
+    },
+    "in a chain": {
+     "opi14": [
+      86,
+      73
+     ],
+     "opi20": [
+      73,
+      70
+     ],
+     "opi21": [
+      72,
+      69
+     ]
+    },
+    "in a chain, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      5,
+      5
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "in a chain, after others' answered RTS": {
+     "opi14": [
+      8,
+      8
+     ],
+     "opi20": [
+      51,
+      50
+     ],
+     "opi21": [
+      68,
+      66
+     ]
+    },
+    "in a chain, first asked": {
+     "opi14": [
+      77,
+      64
+     ],
+     "opi20": [
+      16,
+      14
+     ],
+     "opi21": [
+      3,
+      2
+     ]
+    },
+    "in a chain, in time another's answer reserved": {
+     "opi20": [
+      1,
+      1
+     ]
+    },
+    "late": {
+     "opi14": [
+      279,
+      148
+     ],
+     "opi20": [
+      225,
+      180
+     ],
+     "opi21": [
+      213,
+      147
+     ]
+    },
+    "late first try": {
+     "opi14": [
+      33,
+      24
+     ],
+     "opi20": [
+      26,
+      25
+     ],
+     "opi21": [
+      19,
+      19
+     ]
+    },
+    "late first try, after another's unanswered RTS": {
+     "opi20": [
+      2,
+      2
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "late first try, after others' answered RTS": {
+     "opi20": [
+      21,
+      21
+     ],
+     "opi21": [
+      17,
+      17
+     ]
+    },
+    "late first try, first asked": {
+     "opi14": [
+      33,
+      24
+     ],
+     "opi20": [
+      3,
+      2
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "late, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      28,
+      28
+     ],
+     "opi21": [
+      19,
+      18
+     ]
+    },
+    "late, after others' answered RTS": {
+     "opi14": [
+      13,
+      13
+     ],
+     "opi20": [
+      110,
+      109
+     ],
+     "opi21": [
+      123,
+      120
+     ]
+    },
+    "late, first asked": {
+     "opi14": [
+      265,
+      134
+     ],
+     "opi20": [
+      87,
+      43
+     ],
+     "opi21": [
+      71,
+      9
+     ]
+    },
+    "unclear": {
+     "opi14": [
+      2,
+      1
+     ],
+     "opi20": [
+      2,
+      2
+     ],
+     "opi21": [
+      3,
+      2
+     ]
+    },
+    "unclear, after others' answered RTS": {
+     "opi20": [
+      1,
+      1
+     ],
+     "opi21": [
+      2,
+      1
+     ]
+    },
+    "unclear, first asked": {
+     "opi14": [
+      2,
+      1
+     ],
+     "opi20": [
+      1,
+      1
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "waited": {
+     "opi14": [
+      844,
+      755
+     ],
+     "opi20": [
+      826,
+      816
+     ],
+     "opi21": [
+      677,
+      663
+     ]
+    },
+    "waited, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      41,
+      40
+     ],
+     "opi21": [
+      36,
+      34
+     ]
+    },
+    "waited, after others' answered RTS": {
+     "opi14": [
+      69,
+      67
+     ],
+     "opi20": [
+      505,
+      501
+     ],
+     "opi21": [
+      533,
+      522
+     ]
+    },
+    "waited, first asked": {
+     "opi14": [
+      773,
+      686
+     ],
+     "opi20": [
+      280,
+      275
+     ],
+     "opi21": [
+      108,
+      107
+     ]
+    },
+    "waited, in time another's answer reserved": {
+     "opi14": [
+      1,
+      1
+     ]
+    }
+   },
+   "chains": {
+    "hidden exchange": 103,
+    "hidden first try": 61,
+    "hidden try to a robot": 70,
+    "idle": 14,
+    "in a chain": 1,
+    "late": 137,
+    "late first try": 2,
+    "no CF-End in the 3 ms before": 5,
+    "waited": 1
+   },
+   "class": {
+    "hidden exchange": 235,
+    "hidden first try": 83,
+    "hidden try to a robot": 163,
+    "idle": 2409,
+    "in a chain": 99,
+    "late": 481,
+    "late first try": 42,
+    "unclear": 5,
+    "waited": 1511
+   },
+   "left": {
+    "0": [
+     2,
+     0
+    ],
+    "100": [
+     2,
+     0
+    ],
+    "1000": [
+     3,
+     0
+    ],
+    "1050": [
+     9,
+     0
+    ],
+    "1100": [
+     3,
+     0
+    ],
+    "1150": [
+     6,
+     0
+    ],
+    "1200": [
+     6,
+     0
+    ],
+    "1250": [
+     7,
+     1
+    ],
+    "1300": [
+     8,
+     1
+    ],
+    "1350": [
+     5,
+     1
+    ],
+    "1400": [
+     3,
+     0
+    ],
+    "1450": [
+     8,
+     0
+    ],
+    "150": [
+     2,
+     0
+    ],
+    "1500": [
+     9,
+     1
+    ],
+    "1550": [
+     7,
+     0
+    ],
+    "1600": [
+     4,
+     0
+    ],
+    "1650": [
+     10,
+     0
+    ],
+    "1700": [
+     10,
+     6
+    ],
+    "1750": [
+     16,
+     7
+    ],
+    "1800": [
+     16,
+     5
+    ],
+    "1850": [
+     25,
+     11
+    ],
+    "1900": [
+     22,
+     8
+    ],
+    "1950": [
+     23,
+     12
+    ],
+    "200": [
+     3,
+     0
+    ],
+    "2000": [
+     31,
+     11
+    ],
+    "2050": [
+     43,
+     17
+    ],
+    "2100": [
+     40,
+     17
+    ],
+    "2150": [
+     38,
+     16
+    ],
+    "2200": [
+     44,
+     29
+    ],
+    "2250": [
+     37,
+     19
+    ],
+    "2300": [
+     35,
+     24
+    ],
+    "2350": [
+     52,
+     41
+    ],
+    "2400": [
+     34,
+     21
+    ],
+    "2450": [
+     29,
+     16
+    ],
+    "250": [
+     2,
+     0
+    ],
+    "2500": [
+     47,
+     41
+    ],
+    "2550": [
+     75,
+     63
+    ],
+    "2600": [
+     7,
+     5
+    ],
+    "2650": [
+     2,
+     0
+    ],
+    "300": [
+     1,
+     0
+    ],
+    "350": [
+     6,
+     0
+    ],
+    "400": [
+     5,
+     0
+    ],
+    "450": [
+     2,
+     0
+    ],
+    "50": [
+     3,
+     0
+    ],
+    "500": [
+     4,
+     0
+    ],
+    "550": [
+     4,
+     0
+    ],
+    "600": [
+     2,
+     0
+    ],
+    "650": [
+     2,
+     0
+    ],
+    "700": [
+     6,
+     0
+    ],
+    "750": [
+     6,
+     0
+    ],
+    "800": [
+     3,
+     0
+    ],
+    "850": [
+     4,
+     0
+    ],
+    "900": [
+     6,
+     0
+    ],
+    "950": [
+     4,
+     0
+    ]
+   },
+   "left_covered": {
+    "1050": [
+     1,
+     0
+    ],
+    "1100": [
+     1,
+     0
+    ],
+    "1300": [
+     1,
+     1
+    ],
+    "1550": [
+     1,
+     0
+    ],
+    "1700": [
+     3,
+     2
+    ],
+    "1750": [
+     7,
+     6
+    ],
+    "1800": [
+     4,
+     3
+    ],
+    "1850": [
+     6,
+     6
+    ],
+    "1900": [
+     6,
+     3
+    ],
+    "1950": [
+     3,
+     3
+    ],
+    "2000": [
+     10,
+     5
+    ],
+    "2050": [
+     20,
+     12
+    ],
+    "2100": [
+     19,
+     12
+    ],
+    "2150": [
+     15,
+     11
+    ],
+    "2200": [
+     20,
+     14
+    ],
+    "2250": [
+     19,
+     12
+    ],
+    "2300": [
+     18,
+     14
+    ],
+    "2350": [
+     42,
+     36
+    ],
+    "2400": [
+     29,
+     19
+    ],
+    "2450": [
+     18,
+     13
+    ],
+    "2500": [
+     22,
+     19
+    ],
+    "2550": [
+     50,
+     41
+    ],
+    "2600": [
+     1,
+     1
+    ],
+    "750": [
+     1,
+     0
+    ]
+   },
+   "robots": {
+    "esp0": {
+     "BARs": 38,
+     "BARs after a CF-End": 20,
+     "BARs with an own CTS unanswered since its last acknowledgement": 5,
+     "acknowledged": 3093,
+     "acknowledged, begun with a CF-End": 69,
+     "acknowledged, data frame seen": 1408,
+     "acknowledged, own CTS seen": 2695,
+     "frames seen": 1507,
+     "passed over": 40,
+     "passed over, data frame seen": 2,
+     "sent again": 396,
+     "sent again after a CF-End": 328,
+     "us after a CF-End": 4141426
+    },
+    "esp2": {
+     "BARs": 18,
+     "BARs after a CF-End": 6,
+     "BARs with an own CTS unanswered since its last acknowledgement": 3,
+     "acknowledged": 3307,
+     "acknowledged, begun with a CF-End": 16,
+     "acknowledged, data frame seen": 600,
+     "acknowledged, own CTS seen": 3108,
+     "frames seen": 604,
+     "passed over": 20,
+     "passed over, data frame seen": 0,
+     "sent again": 113,
+     "sent again after a CF-End": 109,
+     "us after a CF-End": 4141426
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -59,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -64
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 60,
+     "esp2": 14,
+     "opi14": 90,
+     "opi20": 70,
+     "opi21": 1
+    },
+    "waited for one": {
+     "esp0": 581,
+     "esp2": 335,
+     "opi14": 78,
+     "opi20": 61,
+     "opi21": 34
+    }
+   }
+  },
+  "q0-quiet-r1": {
+   "answers": {},
+   "chains": {},
+   "class": {},
+   "left": {},
+   "left_covered": {},
+   "robots": {
+    "esp0": {
+     "acknowledged": 3597,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 0,
+     "acknowledged, own CTS seen": 3327,
+     "frames seen": 12,
+     "sent again": 3,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    },
+    "esp2": {
+     "acknowledged": 3597,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 0,
+     "acknowledged, own CTS seen": 3437,
+     "frames seen": 12,
+     "sent again": 2,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -68,
+    "esp2": -56,
+    "laptop": -38,
+    "opi14": -49,
+    "opi20": -62,
+    "opi21": -63
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    },
+    "waited for one": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    }
+   }
+  },
+  "q0-quiet-r10": {
+   "answers": {},
+   "chains": {},
+   "class": {},
+   "left": {},
+   "left_covered": {},
+   "robots": {
+    "esp0": {
+     "acknowledged": 3619,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 10,
+     "acknowledged, own CTS seen": 3336,
+     "frames seen": 22,
+     "sent again": 11,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    },
+    "esp2": {
+     "acknowledged": 3598,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 0,
+     "acknowledged, own CTS seen": 3445,
+     "frames seen": 12,
+     "sent again": 2,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -59,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -64
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    },
+    "waited for one": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    }
+   }
+  },
+  "q0-quiet-r2": {
+   "answers": {},
+   "chains": {},
+   "class": {},
+   "left": {},
+   "left_covered": {},
+   "robots": {
+    "esp0": {
+     "acknowledged": 3612,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 6,
+     "acknowledged, own CTS seen": 3339,
+     "frames seen": 18,
+     "sent again": 7,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    },
+    "esp2": {
+     "acknowledged": 3599,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 0,
+     "acknowledged, own CTS seen": 3450,
+     "frames seen": 12,
+     "sent again": 2,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -59,
+    "esp2": -56,
+    "laptop": -38,
+    "opi14": -49,
+    "opi20": -63,
+    "opi21": -63
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    },
+    "waited for one": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    }
+   }
+  },
+  "q0-quiet-r3": {
+   "answers": {},
+   "chains": {},
+   "class": {},
+   "left": {},
+   "left_covered": {},
+   "robots": {
+    "esp0": {
+     "acknowledged": 3579,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 8,
+     "acknowledged, own CTS seen": 3319,
+     "frames seen": 21,
+     "sent again": 8,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    },
+    "esp2": {
+     "acknowledged": 3601,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 0,
+     "acknowledged, own CTS seen": 3446,
+     "frames seen": 13,
+     "sent again": 1,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -60,
+    "esp2": -56,
+    "laptop": -38,
+    "opi14": -49,
+    "opi20": -63,
+    "opi21": -63
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    },
+    "waited for one": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    }
+   }
+  },
+  "q0-quiet-r4": {
+   "answers": {},
+   "chains": {},
+   "class": {},
+   "left": {},
+   "left_covered": {},
+   "robots": {
+    "esp0": {
+     "acknowledged": 2319,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 3,
+     "acknowledged, own CTS seen": 2146,
+     "frames seen": 15,
+     "sent again": 3,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    },
+    "esp2": {
+     "acknowledged": 3602,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 0,
+     "acknowledged, own CTS seen": 3428,
+     "frames seen": 13,
+     "sent again": 1,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -60,
+    "esp2": -56,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -63
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    },
+    "waited for one": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    }
+   }
+  },
+  "q0-quiet-r5": {
+   "answers": {},
+   "chains": {},
+   "class": {},
+   "left": {},
+   "left_covered": {},
+   "robots": {
+    "esp0": {
+     "acknowledged": 2319,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 1,
+     "acknowledged, own CTS seen": 2143,
+     "frames seen": 13,
+     "sent again": 2,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 1035
+    },
+    "esp2": {
+     "acknowledged": 3598,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 0,
+     "acknowledged, own CTS seen": 3405,
+     "frames seen": 12,
+     "sent again": 0,
+     "us after a CF-End": 1035
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -79,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -63
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    },
+    "waited for one": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    }
+   }
+  },
+  "q0-quiet-r6": {
+   "answers": {},
+   "chains": {},
+   "class": {},
+   "left": {},
+   "left_covered": {},
+   "robots": {
+    "esp0": {
+     "acknowledged": 1953,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 7,
+     "acknowledged, own CTS seen": 1792,
+     "frames seen": 19,
+     "sent again": 8,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    },
+    "esp2": {
+     "acknowledged": 3598,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 0,
+     "acknowledged, own CTS seen": 3440,
+     "frames seen": 13,
+     "sent again": 5,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -59,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -64
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    },
+    "waited for one": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    }
+   }
+  },
+  "q0-quiet-r7": {
+   "answers": {},
+   "chains": {},
+   "class": {},
+   "left": {},
+   "left_covered": {},
+   "robots": {
+    "esp0": {
+     "acknowledged": 2678,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 0,
+     "acknowledged, own CTS seen": 2476,
+     "frames seen": 12,
+     "sent again": 0,
+     "us after a CF-End": 0
+    },
+    "esp2": {
+     "acknowledged": 3598,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 0,
+     "acknowledged, own CTS seen": 3429,
+     "frames seen": 11,
+     "sent again": 1,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    }
+   },
+   "secs": 60.3,
+   "signal": {
+    "ap": -59,
+    "esp0": -79,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -63
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    },
+    "waited for one": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    }
+   }
+  },
+  "q0-quiet-r8": {
+   "answers": {},
+   "chains": {},
+   "class": {},
+   "left": {},
+   "left_covered": {},
+   "robots": {
+    "esp0": {
+     "acknowledged": 3602,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 2,
+     "acknowledged, own CTS seen": 3314,
+     "frames seen": 14,
+     "sent again": 2,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    },
+    "esp2": {
+     "acknowledged": 3592,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 0,
+     "acknowledged, own CTS seen": 3428,
+     "frames seen": 12,
+     "sent again": 1,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 0
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -67,
+    "esp2": -54,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -63
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    },
+    "waited for one": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    }
+   }
+  },
+  "q0-quiet-r9": {
+   "answers": {},
+   "chains": {},
+   "class": {},
+   "left": {},
+   "left_covered": {},
+   "robots": {
+    "esp0": {
+     "acknowledged": 2189,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 6,
+     "acknowledged, own CTS seen": 2025,
+     "frames seen": 18,
+     "sent again": 7,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 2659
+    },
+    "esp2": {
+     "acknowledged": 3598,
+     "acknowledged, begun with a CF-End": 0,
+     "acknowledged, data frame seen": 0,
+     "acknowledged, own CTS seen": 3405,
+     "frames seen": 12,
+     "sent again": 3,
+     "sent again after a CF-End": 0,
+     "us after a CF-End": 2659
+    }
+   },
+   "secs": 60.2,
+   "signal": {
+    "ap": -59,
+    "esp0": -59,
+    "esp2": -54,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -64
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    },
+    "waited for one": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    }
+   }
+  }
+ },
+ "settings": {
+  "ef-quiet": {
+   "answers": {
+    "hidden exchange": {
+     "opi14": [
+      1536,
+      65
+     ],
+     "opi20": [
+      2089,
+      232
+     ],
+     "opi21": [
+      1572,
+      445
+     ]
+    },
+    "hidden exchange, after another's unanswered RTS": {
+     "opi14": [
+      55,
+      55
+     ],
+     "opi20": [
+      220,
+      219
+     ],
+     "opi21": [
+      442,
+      442
+     ]
+    },
+    "hidden exchange, first asked": {
+     "opi14": [
+      1481,
+      10
+     ],
+     "opi20": [
+      1869,
+      13
+     ],
+     "opi21": [
+      1130,
+      3
+     ]
+    },
+    "hidden first try": {
+     "opi14": [
+      641,
+      127
+     ],
+     "opi20": [
+      417,
+      180
+     ],
+     "opi21": [
+      187,
+      144
+     ]
+    },
+    "hidden first try, after another's unanswered RTS": {
+     "opi14": [
+      12,
+      12
+     ],
+     "opi20": [
+      93,
+      93
+     ],
+     "opi21": [
+      69,
+      69
+     ]
+    },
+    "hidden first try, after others' answered RTS": {
+     "opi14": [
+      7,
+      7
+     ],
+     "opi20": [
+      67,
+      67
+     ],
+     "opi21": [
+      71,
+      71
+     ]
+    },
+    "hidden first try, first asked": {
+     "opi14": [
+      622,
+      108
+     ],
+     "opi20": [
+      257,
+      20
+     ],
+     "opi21": [
+      47,
+      4
+     ]
+    },
+    "hidden first try, to it": {
+     "opi14": [
+      622,
+      108
+     ],
+     "opi20": [
+      257,
+      20
+     ],
+     "opi21": [
+      47,
+      4
+     ]
+    },
+    "hidden try to a robot": {
+     "opi14": [
+      2380,
+      110
+     ],
+     "opi20": [
+      1363,
+      154
+     ],
+     "opi21": [
+      597,
+      125
+     ]
+    },
+    "hidden try to a robot, after another's unanswered RTS": {
+     "opi14": [
+      13,
+      13
+     ],
+     "opi20": [
+      63,
+      63
+     ],
+     "opi21": [
+      60,
+      60
+     ]
+    },
+    "hidden try to a robot, after others' answered RTS": {
+     "opi14": [
+      1,
+      0
+     ],
+     "opi20": [
+      54,
+      51
+     ],
+     "opi21": [
+      53,
+      51
+     ]
+    },
+    "hidden try to a robot, first asked": {
+     "opi14": [
+      2366,
+      97
+     ],
+     "opi20": [
+      1246,
+      40
+     ],
+     "opi21": [
+      484,
+      14
+     ]
+    },
+    "idle": {
+     "opi14": [
+      1232,
+      829
+     ],
+     "opi20": [
+      1083,
+      914
+     ],
+     "opi21": [
+      845,
+      753
+     ]
+    },
+    "idle, after another's unanswered RTS": {
+     "opi14": [
+      3,
+      2
+     ],
+     "opi20": [
+      35,
+      33
+     ],
+     "opi21": [
+      26,
+      26
+     ]
+    },
+    "idle, after others' answered RTS": {
+     "opi14": [
+      61,
+      54
+     ],
+     "opi20": [
+      579,
+      568
+     ],
+     "opi21": [
+      636,
+      613
+     ]
+    },
+    "idle, first asked": {
+     "opi14": [
+      1165,
+      772
+     ],
+     "opi20": [
+      468,
+      313
+     ],
+     "opi21": [
+      183,
+      114
+     ]
+    },
+    "idle, in time another's answer reserved": {
+     "opi14": [
+      3,
+      1
+     ],
+     "opi20": [
+      1,
+      0
+     ]
+    },
+    "in a chain": {
+     "opi14": [
+      1064,
+      953
+     ],
+     "opi20": [
+      807,
+      777
+     ],
+     "opi21": [
+      829,
+      820
+     ]
+    },
+    "in a chain, after another's unanswered RTS": {
+     "opi14": [
+      4,
+      4
+     ],
+     "opi20": [
+      28,
+      28
+     ],
+     "opi21": [
+      23,
+      23
+     ]
+    },
+    "in a chain, after others' answered RTS": {
+     "opi14": [
+      67,
+      67
+     ],
+     "opi20": [
+      518,
+      516
+     ],
+     "opi21": [
+      763,
+      761
+     ]
+    },
+    "in a chain, first asked": {
+     "opi14": [
+      993,
+      882
+     ],
+     "opi20": [
+      260,
+      232
+     ],
+     "opi21": [
+      43,
+      36
+     ]
+    },
+    "in a chain, in time another's answer reserved": {
+     "opi20": [
+      1,
+      1
+     ]
+    },
+    "late": {
+     "opi14": [
+      1254,
+      393
+     ],
+     "opi20": [
+      1314,
+      611
+     ],
+     "opi21": [
+      1647,
+      507
+     ]
+    },
+    "late first try": {
+     "opi14": [
+      209,
+      143
+     ],
+     "opi20": [
+      188,
+      146
+     ],
+     "opi21": [
+      134,
+      119
+     ]
+    },
+    "late first try, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      4,
+      4
+     ],
+     "opi21": [
+      6,
+      6
+     ]
+    },
+    "late first try, after others' answered RTS": {
+     "opi14": [
+      3,
+      3
+     ],
+     "opi20": [
+      74,
+      74
+     ],
+     "opi21": [
+      93,
+      93
+     ]
+    },
+    "late first try, first asked": {
+     "opi14": [
+      205,
+      139
+     ],
+     "opi20": [
+      110,
+      68
+     ],
+     "opi21": [
+      35,
+      20
+     ]
+    },
+    "late, after another's unanswered RTS": {
+     "opi14": [
+      39,
+      39
+     ],
+     "opi20": [
+      194,
+      194
+     ],
+     "opi21": [
+      127,
+      126
+     ]
+    },
+    "late, after others' answered RTS": {
+     "opi14": [
+      37,
+      37
+     ],
+     "opi20": [
+      190,
+      188
+     ],
+     "opi21": [
+      264,
+      259
+     ]
+    },
+    "late, first asked": {
+     "opi14": [
+      1178,
+      317
+     ],
+     "opi20": [
+      929,
+      229
+     ],
+     "opi21": [
+      1254,
+      121
+     ]
+    },
+    "late, in time another's answer reserved": {
+     "opi20": [
+      1,
+      0
+     ],
+     "opi21": [
+      2,
+      1
+     ]
+    },
+    "unclear": {
+     "opi14": [
+      22,
+      6
+     ],
+     "opi20": [
+      11,
+      7
+     ],
+     "opi21": [
+      10,
+      7
+     ]
+    },
+    "unclear, after another's unanswered RTS": {
+     "opi21": [
+      1,
+      1
+     ]
+    },
+    "unclear, after others' answered RTS": {
+     "opi20": [
+      3,
+      3
+     ],
+     "opi21": [
+      5,
+      4
+     ]
+    },
+    "unclear, first asked": {
+     "opi14": [
+      22,
+      6
+     ],
+     "opi20": [
+      8,
+      4
+     ],
+     "opi21": [
+      4,
+      2
+     ]
+    },
+    "waited": {
+     "opi14": [
+      7045,
+      6916
+     ],
+     "opi20": [
+      7746,
+      7720
+     ],
+     "opi21": [
+      7353,
+      7328
+     ]
+    },
+    "waited, after another's unanswered RTS": {
+     "opi14": [
+      1,
+      1
+     ],
+     "opi20": [
+      52,
+      51
+     ],
+     "opi21": [
+      52,
+      50
+     ]
+    },
+    "waited, after others' answered RTS": {
+     "opi14": [
+      391,
+      388
+     ],
+     "opi20": [
+      3239,
+      3226
+     ],
+     "opi21": [
+      4785,
+      4771
+     ]
+    },
+    "waited, first asked": {
+     "opi14": [
+      6651,
+      6525
+     ],
+     "opi20": [
+      4455,
+      4443
+     ],
+     "opi21": [
+      2515,
+      2506
+     ]
+    },
+    "waited, in time another's answer reserved": {
+     "opi14": [
+      2,
+      2
+     ],
+     "opi21": [
+      1,
+      1
+     ]
+    }
+   },
+   "ba_cf": {
+    "109": 1,
+    "114": 1,
+    "119": 1,
+    "143": 1,
+    "145": 5,
+    "146": 16,
+    "147": 1,
+    "148": 7,
+    "149": 85,
+    "150": 62,
+    "151": 30,
+    "152": 7,
+    "153": 1,
+    "156": 3,
+    "157": 1,
+    "160": 1,
+    "162": 1,
+    "163": 7,
+    "164": 4,
+    "165": 3,
+    "166": 24,
+    "167": 35,
+    "168": 39,
+    "169": 232,
+    "170": 55,
+    "171": 202,
+    "172": 400,
+    "173": 1389,
+    "174": 307,
+    "175": 13,
+    "176": 12,
+    "177": 106,
+    "178": 44,
+    "179": 5,
+    "180": 8,
+    "181": 8,
+    "182": 20,
+    "183": 36,
+    "184": 41,
+    "185": 275,
+    "186": 219,
+    "187": 1204,
+    "188": 309,
+    "189": 166,
+    "190": 166,
+    "191": 203,
+    "192": 58,
+    "193": 81,
+    "194": 71,
+    "195": 26,
+    "196": 11,
+    "197": 12,
+    "198": 156,
+    "199": 1100,
+    "200": 229,
+    "201": 52,
+    "202": 48,
+    "203": 117,
+    "204": 22,
+    "205": 104,
+    "206": 108,
+    "207": 158,
+    "208": 52,
+    "209": 59,
+    "210": 178,
+    "211": 686,
+    "212": 136,
+    "213": 37,
+    "214": 38,
+    "215": 233,
+    "216": 65,
+    "217": 54,
+    "218": 164,
+    "219": 595,
+    "220": 106,
+    "221": 7,
+    "222": 6,
+    "223": 16,
+    "224": 5,
+    "225": 56,
+    "226": 69,
+    "227": 28,
+    "228": 11,
+    "229": 20,
+    "230": 43,
+    "231": 237,
+    "232": 43,
+    "233": 41,
+    "234": 39,
+    "235": 244,
+    "236": 69,
+    "237": 21,
+    "238": 16,
+    "239": 28,
+    "240": 6,
+    "241": 17,
+    "242": 38,
+    "243": 113,
+    "244": 25,
+    "245": 26,
+    "246": 27,
+    "247": 17,
+    "248": 6,
+    "249": 6,
+    "250": 8,
+    "251": 59,
+    "252": 26,
+    "253": 10,
+    "254": 13,
+    "255": 148,
+    "256": 55,
+    "257": 18,
+    "258": 20,
+    "259": 14,
+    "260": 4,
+    "261": 2,
+    "262": 3,
+    "263": 17,
+    "264": 5,
+    "265": 1,
+    "266": 1,
+    "267": 3,
+    "269": 8,
+    "270": 3,
+    "271": 4,
+    "272": 3,
+    "273": 2,
+    "274": 14,
+    "275": 32,
+    "276": 13,
+    "278": 4,
+    "279": 71,
+    "280": 30,
+    "281": 2,
+    "283": 5,
+    "285": 2,
+    "286": 5,
+    "287": 4,
+    "288": 3,
+    "289": 2,
+    "290": 4,
+    "291": 10,
+    "292": 7,
+    "294": 1,
+    "295": 1,
+    "296": 2,
+    "297": 1,
+    "298": 3,
+    "299": 44,
+    "300": 12,
+    "302": 9,
+    "303": 86,
+    "304": 39,
+    "305": 4,
+    "306": 1,
+    "307": 26,
+    "308": 11,
+    "310": 3,
+    "311": 16,
+    "312": 8,
+    "313": 3,
+    "314": 8,
+    "315": 63,
+    "316": 34,
+    "317": 69,
+    "318": 6,
+    "319": 14,
+    "320": 13,
+    "321": 10,
+    "322": 23,
+    "323": 38,
+    "324": 18,
+    "325": 28,
+    "326": 9,
+    "327": 57,
+    "328": 31,
+    "329": 126,
+    "330": 22,
+    "331": 24,
+    "332": 14,
+    "333": 5,
+    "334": 8,
+    "335": 43,
+    "336": 18,
+    "337": 10,
+    "338": 22,
+    "339": 9,
+    "340": 34,
+    "341": 136,
+    "342": 24,
+    "343": 25,
+    "344": 14,
+    "345": 11,
+    "346": 24,
+    "347": 14,
+    "348": 12,
+    "349": 51,
+    "350": 17,
+    "351": 10,
+    "352": 17,
+    "353": 65,
+    "354": 19,
+    "355": 5,
+    "356": 6,
+    "357": 13,
+    "358": 7,
+    "359": 15,
+    "360": 24,
+    "361": 60,
+    "362": 18,
+    "363": 30,
+    "364": 7,
+    "365": 20,
+    "366": 20,
+    "367": 3,
+    "368": 6,
+    "369": 16,
+    "370": 4,
+    "371": 5,
+    "372": 9,
+    "373": 30,
+    "374": 8,
+    "375": 6,
+    "377": 3,
+    "378": 12,
+    "379": 6,
+    "380": 3,
+    "381": 9,
+    "382": 9,
+    "383": 12,
+    "384": 10,
+    "385": 15,
+    "387": 1,
+    "388": 1,
+    "389": 2,
+    "390": 2,
+    "392": 2,
+    "393": 31,
+    "394": 9,
+    "395": 1,
+    "396": 3,
+    "397": 2,
+    "398": 1,
+    "399": 4,
+    "56": 244,
+    "57": 20804,
+    "58": 18690,
+    "59": 31,
+    "72": 1,
+    "73": 2,
+    "74": 4,
+    "75": 1,
+    "99": 1
+   },
+   "cf_ack": {},
+   "cf_ap": {
+    "103": 58,
+    "104": 192,
+    "105": 2471,
+    "106": 50,
+    "107": 7,
+    "110": 1,
+    "111": 8,
+    "112": 22,
+    "113": 145,
+    "114": 2120,
+    "115": 58,
+    "116": 11,
+    "117": 1,
+    "120": 5,
+    "121": 17,
+    "122": 113,
+    "123": 1119,
+    "124": 28,
+    "125": 4,
+    "129": 7,
+    "130": 20,
+    "131": 109,
+    "132": 836,
+    "133": 27,
+    "134": 13,
+    "135": 2,
+    "136": 1,
+    "138": 7,
+    "139": 24,
+    "140": 59,
+    "141": 409,
+    "142": 16,
+    "143": 8,
+    "147": 8,
+    "148": 11,
+    "149": 29,
+    "150": 177,
+    "151": 28,
+    "152": 172,
+    "153": 47,
+    "154": 24,
+    "155": 15,
+    "156": 7,
+    "157": 8,
+    "158": 24,
+    "159": 100,
+    "160": 231,
+    "161": 223,
+    "162": 80,
+    "163": 32,
+    "164": 19,
+    "165": 5,
+    "166": 7,
+    "167": 19,
+    "168": 128,
+    "169": 258,
+    "170": 258,
+    "171": 84,
+    "172": 50,
+    "173": 25,
+    "174": 4,
+    "175": 8,
+    "176": 24,
+    "177": 123,
+    "178": 249,
+    "179": 376,
+    "180": 621,
+    "181": 94,
+    "182": 133,
+    "183": 45,
+    "184": 8,
+    "185": 22,
+    "186": 111,
+    "187": 191,
+    "188": 232,
+    "189": 74,
+    "190": 40,
+    "191": 22,
+    "192": 4,
+    "193": 11,
+    "194": 23,
+    "195": 110,
+    "196": 356,
+    "197": 262,
+    "198": 119,
+    "199": 60,
+    "200": 26,
+    "201": 2,
+    "202": 3,
+    "203": 16,
+    "204": 102,
+    "205": 353,
+    "206": 254,
+    "207": 92,
+    "208": 74,
+    "209": 51,
+    "210": 2,
+    "211": 8,
+    "212": 19,
+    "213": 114,
+    "214": 349,
+    "215": 199,
+    "216": 83,
+    "217": 61,
+    "218": 26,
+    "219": 5,
+    "220": 11,
+    "221": 26,
+    "222": 85,
+    "223": 306,
+    "224": 101,
+    "225": 69,
+    "226": 30,
+    "227": 8,
+    "228": 3,
+    "229": 8,
+    "230": 15,
+    "231": 61,
+    "232": 166,
+    "233": 71,
+    "234": 22,
+    "235": 24,
+    "236": 2,
+    "237": 1,
+    "238": 4,
+    "239": 14,
+    "240": 39,
+    "241": 135,
+    "242": 55,
+    "243": 25,
+    "244": 11,
+    "245": 1,
+    "246": 2,
+    "247": 5,
+    "248": 14,
+    "249": 34,
+    "250": 87,
+    "251": 56,
+    "252": 21,
+    "253": 10,
+    "254": 2,
+    "255": 2,
+    "256": 5,
+    "257": 12,
+    "258": 32,
+    "259": 99,
+    "260": 22,
+    "261": 23,
+    "262": 15,
+    "263": 5,
+    "264": 1,
+    "265": 4,
+    "266": 7,
+    "267": 15,
+    "268": 24,
+    "269": 15,
+    "270": 4,
+    "271": 2,
+    "272": 1,
+    "273": 6,
+    "274": 10,
+    "275": 13,
+    "276": 15,
+    "277": 16,
+    "278": 10,
+    "279": 5,
+    "282": 2,
+    "283": 4,
+    "284": 4,
+    "285": 11,
+    "286": 12,
+    "287": 2,
+    "288": 2,
+    "289": 1,
+    "291": 1,
+    "292": 4,
+    "293": 4,
+    "294": 10,
+    "295": 4,
+    "296": 3,
+    "297": 1,
+    "298": 4,
+    "300": 3,
+    "302": 6,
+    "303": 13,
+    "304": 1,
+    "307": 2,
+    "309": 2,
+    "310": 5,
+    "311": 3,
+    "312": 7,
+    "313": 3,
+    "314": 3,
+    "316": 1,
+    "317": 1,
+    "318": 1,
+    "319": 1,
+    "320": 2,
+    "321": 8,
+    "322": 3,
+    "326": 1,
+    "327": 2,
+    "328": 3,
+    "329": 5,
+    "330": 10,
+    "331": 5,
+    "332": 1,
+    "336": 1,
+    "337": 5,
+    "338": 3,
+    "339": 9,
+    "345": 1,
+    "346": 3,
+    "347": 2,
+    "348": 8,
+    "349": 1,
+    "351": 1,
+    "354": 3,
+    "355": 6,
+    "356": 3,
+    "357": 9,
+    "359": 1,
+    "362": 1,
+    "363": 2,
+    "364": 1,
+    "365": 4,
+    "366": 5,
+    "372": 1,
+    "374": 2,
+    "375": 5,
+    "380": 1,
+    "381": 3,
+    "382": 3,
+    "383": 3,
+    "384": 5,
+    "390": 2,
+    "391": 3,
+    "392": 2,
+    "393": 3,
+    "399": 3,
+    "65": 1,
+    "67": 1,
+    "71": 1,
+    "77": 129,
+    "78": 6768,
+    "79": 124,
+    "86": 70,
+    "87": 3531,
+    "88": 50,
+    "90": 1,
+    "92": 1,
+    "94": 83,
+    "95": 221,
+    "96": 3369,
+    "97": 72,
+    "98": 12,
+    "99": 1
+   },
+   "cf_ba": {
+    "116": 1,
+    "117": 7,
+    "124": 4,
+    "125": 3,
+    "127": 1,
+    "130": 35,
+    "131": 3017,
+    "132": 1665,
+    "133": 31,
+    "134": 58,
+    "135": 9,
+    "138": 88,
+    "139": 86,
+    "140": 3,
+    "141": 3,
+    "142": 1,
+    "143": 2,
+    "145": 39,
+    "146": 83,
+    "147": 7,
+    "148": 5,
+    "149": 2,
+    "151": 1,
+    "159": 7,
+    "160": 41,
+    "161": 10,
+    "162": 2,
+    "163": 3,
+    "167": 53,
+    "168": 39,
+    "169": 1,
+    "170": 1,
+    "174": 44,
+    "175": 42,
+    "176": 1,
+    "177": 1,
+    "178": 2,
+    "183": 1,
+    "188": 5,
+    "189": 31,
+    "190": 4,
+    "195": 1,
+    "196": 18,
+    "197": 6,
+    "203": 7,
+    "204": 6,
+    "206": 2,
+    "209": 1,
+    "217": 4,
+    "218": 7,
+    "219": 1,
+    "224": 1,
+    "225": 3,
+    "226": 1,
+    "227": 3,
+    "232": 3,
+    "233": 1,
+    "234": 1,
+    "235": 3,
+    "236": 16,
+    "237": 1,
+    "238": 1,
+    "245": 9,
+    "246": 3,
+    "247": 1,
+    "252": 1,
+    "253": 3,
+    "254": 4,
+    "263": 1,
+    "269": 2,
+    "270": 1,
+    "272": 1,
+    "275": 2,
+    "282": 4,
+    "283": 1,
+    "299": 1,
+    "300": 3,
+    "306": 1,
+    "310": 2,
+    "311": 21,
+    "312": 4,
+    "314": 2,
+    "315": 1,
+    "318": 3,
+    "319": 2,
+    "326": 2,
+    "332": 1,
+    "336": 1,
+    "340": 2,
+    "345": 1,
+    "351": 1,
+    "354": 3,
+    "355": 2,
+    "369": 1,
+    "372": 1,
+    "376": 1,
+    "383": 1,
+    "397": 1
+   },
+   "cf_ba_robots": {
+    "127": 17,
+    "128": 84,
+    "129": 60,
+    "130": 83,
+    "131": 104,
+    "132": 20,
+    "133": 33,
+    "134": 31,
+    "135": 8,
+    "136": 11,
+    "137": 52,
+    "138": 93,
+    "139": 23,
+    "140": 24,
+    "141": 1,
+    "144": 3,
+    "145": 49,
+    "146": 88,
+    "147": 25,
+    "148": 25,
+    "149": 7,
+    "162": 1,
+    "167": 1,
+    "168": 6,
+    "169": 163,
+    "170": 347,
+    "171": 86,
+    "172": 79,
+    "173": 13,
+    "189": 6,
+    "190": 17,
+    "191": 4,
+    "192": 3,
+    "193": 2,
+    "197": 1,
+    "208": 1,
+    "215": 1,
+    "218": 1,
+    "224": 1,
+    "225": 1,
+    "229": 1,
+    "233": 5,
+    "234": 1,
+    "235": 4,
+    "240": 1,
+    "241": 3,
+    "242": 5,
+    "243": 3,
+    "247": 1,
+    "250": 1,
+    "251": 3,
+    "252": 2,
+    "253": 1,
+    "254": 1,
+    "256": 1,
+    "258": 1,
+    "259": 2,
+    "260": 3,
+    "261": 1,
+    "262": 1,
+    "267": 1,
+    "268": 1,
+    "269": 3,
+    "270": 1,
+    "274": 1,
+    "275": 1,
+    "276": 1,
+    "281": 1,
+    "283": 2,
+    "284": 3,
+    "290": 1,
+    "291": 1,
+    "293": 2,
+    "301": 2,
+    "308": 2,
+    "309": 2,
+    "310": 3,
+    "311": 2,
+    "315": 2,
+    "319": 2,
+    "330": 1,
+    "331": 1,
+    "335": 1,
+    "336": 1,
+    "338": 1,
+    "339": 1,
+    "341": 2,
+    "349": 1,
+    "352": 1,
+    "360": 1,
+    "388": 1,
+    "391": 1
+   },
+   "cf_retry": {
+    "104": 1,
+    "105": 6,
+    "114": 9,
+    "115": 22,
+    "116": 12,
+    "117": 2,
+    "118": 10,
+    "119": 1,
+    "123": 7,
+    "124": 18,
+    "125": 19,
+    "126": 4,
+    "127": 11,
+    "128": 1,
+    "132": 8,
+    "133": 14,
+    "134": 22,
+    "135": 5,
+    "136": 8,
+    "141": 6,
+    "142": 14,
+    "143": 12,
+    "144": 11,
+    "145": 4,
+    "150": 9,
+    "151": 15,
+    "152": 18,
+    "153": 2,
+    "154": 7,
+    "155": 2,
+    "159": 4,
+    "160": 20,
+    "161": 16,
+    "162": 6,
+    "163": 11,
+    "168": 9,
+    "169": 15,
+    "170": 14,
+    "171": 5,
+    "172": 13,
+    "173": 1,
+    "177": 8,
+    "178": 19,
+    "179": 16,
+    "180": 3,
+    "181": 7,
+    "183": 1,
+    "185": 2,
+    "186": 6,
+    "187": 18,
+    "188": 15,
+    "189": 9,
+    "190": 1,
+    "195": 6,
+    "196": 8,
+    "197": 11,
+    "198": 7,
+    "199": 3,
+    "200": 1,
+    "202": 2,
+    "204": 4,
+    "205": 8,
+    "206": 20,
+    "207": 10,
+    "208": 4,
+    "209": 1,
+    "210": 1,
+    "211": 2,
+    "213": 3,
+    "214": 11,
+    "215": 20,
+    "216": 6,
+    "217": 10,
+    "219": 1,
+    "220": 2,
+    "222": 2,
+    "223": 9,
+    "224": 17,
+    "225": 4,
+    "226": 8,
+    "227": 2,
+    "229": 3,
+    "231": 1,
+    "232": 10,
+    "233": 15,
+    "234": 5,
+    "235": 8,
+    "236": 2,
+    "238": 3,
+    "239": 1,
+    "240": 2,
+    "241": 14,
+    "242": 18,
+    "243": 2,
+    "244": 10,
+    "247": 1,
+    "249": 2,
+    "250": 19,
+    "251": 11,
+    "252": 3,
+    "253": 10,
+    "256": 2,
+    "257": 1,
+    "258": 1,
+    "259": 4,
+    "260": 4,
+    "262": 3,
+    "264": 1,
+    "265": 3,
+    "266": 2,
+    "267": 3,
+    "268": 9,
+    "269": 3,
+    "270": 2,
+    "271": 1,
+    "272": 1,
+    "274": 1,
+    "275": 1,
+    "277": 5,
+    "278": 5,
+    "283": 3,
+    "284": 1,
+    "285": 3,
+    "286": 2,
+    "287": 1,
+    "288": 1,
+    "289": 1,
+    "292": 2,
+    "294": 2,
+    "295": 7,
+    "296": 2,
+    "78": 9,
+    "86": 1,
+    "87": 5,
+    "88": 1,
+    "96": 10,
+    "97": 1
+   },
+   "chains": {
+    "hidden exchange": 3595,
+    "hidden first try": 719,
+    "hidden try to a robot": 2978,
+    "idle": 518,
+    "in a chain": 5,
+    "late": 2183,
+    "late first try": 70,
+    "no CF-End in the 3 ms before": 92,
+    "unclear": 12,
+    "waited": 15
+   },
+   "class": {
+    "hidden exchange": 7026,
+    "hidden first try": 926,
+    "hidden try to a robot": 5511,
+    "idle": 12298,
+    "in a chain": 1353,
+    "late": 4267,
+    "late first try": 716,
+    "unclear": 58,
+    "waited": 22402
+   },
+   "first_second": {
+    "104": 5,
+    "105": 118,
+    "106": 984,
+    "107": 240,
+    "108": 8,
+    "109": 1,
+    "112": 1,
+    "113": 1,
+    "114": 96,
+    "115": 1010,
+    "116": 252,
+    "117": 18,
+    "118": 1,
+    "122": 7,
+    "123": 106,
+    "124": 837,
+    "125": 233,
+    "126": 6,
+    "129": 2,
+    "131": 5,
+    "132": 88,
+    "133": 861,
+    "134": 184,
+    "135": 17,
+    "136": 1,
+    "140": 5,
+    "141": 91,
+    "142": 811,
+    "143": 209,
+    "144": 8,
+    "145": 2,
+    "149": 3,
+    "150": 15,
+    "151": 116,
+    "152": 24,
+    "153": 1,
+    "155": 2,
+    "158": 2,
+    "159": 12,
+    "160": 81,
+    "161": 17,
+    "167": 6,
+    "168": 16,
+    "169": 60,
+    "170": 17,
+    "174": 2,
+    "175": 2,
+    "176": 2,
+    "177": 6,
+    "178": 48,
+    "179": 17,
+    "180": 2,
+    "182": 1,
+    "185": 1,
+    "186": 9,
+    "187": 45,
+    "188": 11,
+    "191": 1,
+    "193": 1,
+    "194": 1,
+    "195": 6,
+    "196": 41,
+    "197": 14,
+    "200": 1,
+    "202": 2,
+    "203": 3,
+    "204": 6,
+    "205": 37,
+    "206": 9,
+    "207": 1,
+    "209": 2,
+    "210": 2,
+    "212": 3,
+    "213": 3,
+    "214": 34,
+    "215": 7,
+    "218": 5,
+    "219": 2,
+    "222": 2,
+    "223": 6,
+    "224": 1,
+    "226": 2,
+    "227": 6,
+    "232": 6,
+    "233": 2,
+    "234": 1,
+    "235": 1,
+    "236": 14,
+    "237": 2,
+    "239": 1,
+    "240": 1,
+    "241": 3,
+    "242": 4,
+    "244": 1,
+    "245": 17,
+    "246": 4,
+    "248": 1,
+    "249": 1,
+    "250": 2,
+    "251": 2,
+    "253": 1,
+    "254": 12,
+    "255": 5,
+    "257": 1,
+    "259": 5,
+    "262": 2,
+    "263": 10,
+    "267": 1,
+    "268": 4,
+    "271": 1,
+    "272": 17,
+    "273": 1,
+    "277": 1,
+    "278": 1,
+    "280": 4,
+    "281": 9,
+    "282": 1,
+    "283": 2,
+    "284": 1,
+    "285": 1,
+    "286": 2,
+    "288": 2,
+    "289": 3,
+    "290": 6,
+    "291": 3,
+    "295": 1,
+    "298": 6,
+    "299": 8,
+    "300": 3,
+    "301": 2,
+    "302": 1,
+    "303": 1,
+    "304": 3,
+    "306": 1,
+    "307": 4,
+    "308": 9,
+    "309": 5,
+    "311": 2,
+    "312": 1,
+    "316": 2,
+    "317": 4,
+    "318": 2,
+    "319": 1,
+    "320": 1,
+    "322": 1,
+    "323": 1,
+    "324": 1,
+    "326": 3,
+    "328": 1,
+    "329": 1,
+    "331": 1,
+    "332": 3,
+    "333": 1,
+    "334": 2,
+    "335": 3,
+    "336": 1,
+    "338": 1,
+    "339": 1,
+    "340": 3,
+    "341": 3,
+    "344": 3,
+    "345": 2,
+    "348": 1,
+    "349": 2,
+    "350": 2,
+    "351": 2,
+    "353": 2,
+    "354": 2,
+    "355": 1,
+    "356": 2,
+    "357": 2,
+    "358": 1,
+    "359": 4,
+    "360": 1,
+    "361": 2,
+    "362": 1,
+    "366": 1,
+    "367": 3,
+    "368": 1,
+    "370": 2,
+    "371": 6,
+    "372": 1,
+    "374": 1,
+    "376": 1,
+    "377": 2,
+    "378": 1,
+    "379": 1,
+    "380": 2,
+    "383": 1,
+    "385": 2,
+    "386": 1,
+    "387": 1,
+    "389": 1,
+    "390": 1,
+    "392": 2,
+    "393": 2,
+    "394": 4,
+    "395": 1,
+    "396": 1,
+    "397": 1,
+    "398": 4,
+    "399": 3,
+    "78": 119,
+    "79": 1054,
+    "80": 257,
+    "87": 102,
+    "88": 989,
+    "89": 233,
+    "90": 1,
+    "95": 4,
+    "96": 123,
+    "97": 1025,
+    "98": 262,
+    "99": 7
+   },
+   "last_left": {
+    "-10": 2,
+    "-1050": 1,
+    "-1140": 1,
+    "-120": 1,
+    "-1340": 1,
+    "-2640": 1,
+    "-320": 1,
+    "-330": 2,
+    "-40": 1,
+    "-530": 1,
+    "-690": 1,
+    "-750": 1,
+    "-850": 1,
+    "-910": 1,
+    "-940": 1,
+    "100": 10,
+    "1000": 75,
+    "1010": 86,
+    "1020": 74,
+    "1030": 80,
+    "1040": 100,
+    "1050": 96,
+    "1060": 89,
+    "1070": 90,
+    "1080": 97,
+    "1090": 98,
+    "110": 7,
+    "1100": 111,
+    "1110": 73,
+    "1120": 91,
+    "1130": 77,
+    "1140": 90,
+    "1150": 85,
+    "1160": 116,
+    "1170": 114,
+    "1180": 120,
+    "1190": 112,
+    "120": 10,
+    "1200": 124,
+    "1210": 124,
+    "1220": 126,
+    "1230": 114,
+    "1240": 118,
+    "1250": 121,
+    "1260": 136,
+    "1270": 129,
+    "1280": 149,
+    "1290": 130,
+    "130": 6,
+    "1300": 157,
+    "1310": 106,
+    "1320": 131,
+    "1330": 142,
+    "1340": 149,
+    "1350": 123,
+    "1360": 131,
+    "1370": 129,
+    "1380": 139,
+    "1390": 128,
+    "140": 11,
+    "1400": 142,
+    "1410": 137,
+    "1420": 136,
+    "1430": 136,
+    "1440": 121,
+    "1450": 117,
+    "1460": 120,
+    "1470": 111,
+    "1480": 103,
+    "1490": 113,
+    "150": 5,
+    "1500": 115,
+    "1510": 76,
+    "1520": 91,
+    "1530": 82,
+    "1540": 67,
+    "1550": 56,
+    "1560": 51,
+    "1570": 59,
+    "1580": 35,
+    "1590": 38,
+    "160": 11,
+    "1600": 31,
+    "1610": 30,
+    "1620": 24,
+    "1630": 21,
+    "1640": 18,
+    "1650": 11,
+    "1660": 6,
+    "1670": 2,
+    "1680": 4,
+    "1690": 6,
+    "170": 12,
+    "1700": 5,
+    "1710": 2,
+    "1720": 2,
+    "1730": 5,
+    "1740": 1,
+    "1750": 1,
+    "1760": 1,
+    "1770": 3,
+    "180": 6,
+    "1800": 1,
+    "1820": 1,
+    "190": 8,
+    "200": 9,
+    "210": 8,
+    "220": 10,
+    "230": 12,
+    "240": 7,
+    "250": 10,
+    "260": 13,
+    "270": 12,
+    "280": 13,
+    "290": 15,
+    "300": 16,
+    "310": 12,
+    "320": 17,
+    "330": 14,
+    "340": 10,
+    "350": 15,
+    "360": 12,
+    "370": 15,
+    "380": 13,
+    "390": 15,
+    "400": 19,
+    "410": 18,
+    "420": 23,
+    "430": 15,
+    "440": 13,
+    "450": 11,
+    "460": 15,
+    "470": 18,
+    "480": 20,
+    "490": 18,
+    "50": 8,
+    "500": 24,
+    "510": 23,
+    "520": 18,
+    "530": 24,
+    "540": 25,
+    "550": 21,
+    "560": 27,
+    "570": 22,
+    "580": 21,
+    "590": 34,
+    "60": 8,
+    "600": 37,
+    "610": 36,
+    "620": 24,
+    "630": 45,
+    "640": 49,
+    "650": 51,
+    "660": 38,
+    "670": 41,
+    "680": 39,
+    "690": 31,
+    "70": 9,
+    "700": 50,
+    "710": 53,
+    "720": 55,
+    "730": 41,
+    "740": 55,
+    "750": 50,
+    "760": 53,
+    "770": 59,
+    "780": 60,
+    "790": 58,
+    "80": 10,
+    "800": 59,
+    "810": 59,
+    "820": 65,
+    "830": 67,
+    "840": 59,
+    "850": 64,
+    "860": 80,
+    "870": 66,
+    "880": 72,
+    "890": 57,
+    "90": 2,
+    "900": 70,
+    "910": 83,
+    "920": 89,
+    "930": 66,
+    "940": 87,
+    "950": 64,
+    "960": 95,
+    "970": 76,
+    "980": 77,
+    "990": 77
+   },
+   "left": {
+    "0": [
+     6,
+     0
+    ],
+    "100": [
+     4,
+     0
+    ],
+    "1000": [
+     11,
+     0
+    ],
+    "1050": [
+     27,
+     2
+    ],
+    "1100": [
+     20,
+     6
+    ],
+    "1150": [
+     44,
+     15
+    ],
+    "1200": [
+     43,
+     18
+    ],
+    "1250": [
+     42,
+     18
+    ],
+    "1300": [
+     68,
+     39
+    ],
+    "1350": [
+     74,
+     55
+    ],
+    "1400": [
+     56,
+     33
+    ],
+    "1450": [
+     73,
+     52
+    ],
+    "150": [
+     7,
+     0
+    ],
+    "1500": [
+     64,
+     48
+    ],
+    "1550": [
+     76,
+     48
+    ],
+    "1600": [
+     64,
+     48
+    ],
+    "1650": [
+     77,
+     59
+    ],
+    "1700": [
+     137,
+     109
+    ],
+    "1750": [
+     194,
+     138
+    ],
+    "1800": [
+     202,
+     158
+    ],
+    "1850": [
+     312,
+     230
+    ],
+    "1900": [
+     390,
+     284
+    ],
+    "1950": [
+     438,
+     292
+    ],
+    "200": [
+     8,
+     0
+    ],
+    "2000": [
+     469,
+     344
+    ],
+    "2050": [
+     636,
+     401
+    ],
+    "2100": [
+     507,
+     340
+    ],
+    "2150": [
+     521,
+     401
+    ],
+    "2200": [
+     759,
+     573
+    ],
+    "2250": [
+     607,
+     392
+    ],
+    "2300": [
+     517,
+     411
+    ],
+    "2350": [
+     1306,
+     1142
+    ],
+    "2400": [
+     659,
+     535
+    ],
+    "2450": [
+     448,
+     353
+    ],
+    "250": [
+     6,
+     0
+    ],
+    "2500": [
+     859,
+     745
+    ],
+    "2550": [
+     2595,
+     2300
+    ],
+    "2600": [
+     145,
+     124
+    ],
+    "2650": [
+     6,
+     0
+    ],
+    "300": [
+     7,
+     0
+    ],
+    "350": [
+     10,
+     0
+    ],
+    "400": [
+     9,
+     0
+    ],
+    "450": [
+     10,
+     0
+    ],
+    "50": [
+     8,
+     0
+    ],
+    "500": [
+     10,
+     1
+    ],
+    "550": [
+     11,
+     0
+    ],
+    "600": [
+     7,
+     0
+    ],
+    "650": [
+     11,
+     1
+    ],
+    "700": [
+     10,
+     0
+    ],
+    "750": [
+     12,
+     0
+    ],
+    "800": [
+     16,
+     0
+    ],
+    "850": [
+     16,
+     0
+    ],
+    "900": [
+     11,
+     0
+    ],
+    "950": [
+     11,
+     0
+    ]
+   },
+   "left_covered": {
+    "100": [
+     1,
+     0
+    ],
+    "1000": [
+     1,
+     0
+    ],
+    "1050": [
+     6,
+     1
+    ],
+    "1100": [
+     5,
+     1
+    ],
+    "1150": [
+     9,
+     3
+    ],
+    "1200": [
+     5,
+     3
+    ],
+    "1250": [
+     1,
+     0
+    ],
+    "1300": [
+     6,
+     4
+    ],
+    "1350": [
+     3,
+     3
+    ],
+    "1400": [
+     3,
+     2
+    ],
+    "1450": [
+     6,
+     5
+    ],
+    "150": [
+     1,
+     0
+    ],
+    "1500": [
+     8,
+     8
+    ],
+    "1550": [
+     28,
+     22
+    ],
+    "1600": [
+     36,
+     33
+    ],
+    "1650": [
+     46,
+     41
+    ],
+    "1700": [
+     83,
+     71
+    ],
+    "1750": [
+     162,
+     126
+    ],
+    "1800": [
+     165,
+     137
+    ],
+    "1850": [
+     255,
+     201
+    ],
+    "1900": [
+     334,
+     250
+    ],
+    "1950": [
+     381,
+     258
+    ],
+    "2000": [
+     390,
+     290
+    ],
+    "2050": [
+     528,
+     345
+    ],
+    "2100": [
+     416,
+     290
+    ],
+    "2150": [
+     415,
+     335
+    ],
+    "2200": [
+     584,
+     439
+    ],
+    "2250": [
+     442,
+     290
+    ],
+    "2300": [
+     395,
+     322
+    ],
+    "2350": [
+     997,
+     873
+    ],
+    "2400": [
+     481,
+     387
+    ],
+    "2450": [
+     351,
+     281
+    ],
+    "250": [
+     1,
+     0
+    ],
+    "2500": [
+     589,
+     501
+    ],
+    "2550": [
+     1875,
+     1663
+    ],
+    "2600": [
+     24,
+     19
+    ],
+    "2650": [
+     2,
+     0
+    ],
+    "300": [
+     3,
+     0
+    ],
+    "400": [
+     2,
+     0
+    ],
+    "450": [
+     2,
+     0
+    ],
+    "550": [
+     3,
+     0
+    ],
+    "600": [
+     1,
+     0
+    ],
+    "650": [
+     1,
+     0
+    ],
+    "700": [
+     1,
+     0
+    ],
+    "750": [
+     4,
+     0
+    ],
+    "800": [
+     8,
+     0
+    ],
+    "850": [
+     5,
+     0
+    ],
+    "900": [
+     2,
+     0
+    ],
+    "950": [
+     3,
+     0
+    ]
+   },
+   "robots": {
+    "esp0": {
+     "BARs": 826,
+     "BARs after a CF-End": 782,
+     "BARs with an own CTS unanswered since its last acknowledgement": 83,
+     "acknowledged": 31691,
+     "acknowledged, begun with a CF-End": 1340,
+     "acknowledged, data frame seen": 27198,
+     "acknowledged, own CTS seen": 18034,
+     "frames seen": 29249,
+     "passed over": 992,
+     "passed over, data frame seen": 46,
+     "sent again": 9039,
+     "sent again after a CF-End": 8601,
+     "us after a CF-End": 24985252
+    },
+    "esp2": {
+     "BARs": 62,
+     "BARs after a CF-End": 45,
+     "BARs with an own CTS unanswered since its last acknowledgement": 12,
+     "acknowledged": 35387,
+     "acknowledged, begun with a CF-End": 438,
+     "acknowledged, data frame seen": 19917,
+     "acknowledged, own CTS seen": 33842,
+     "frames seen": 20007,
+     "passed over": 64,
+     "sent again": 3549,
+     "sent again after a CF-End": 3377,
+     "us after a CF-End": 24985252
+    }
+   },
+   "runs": 10,
+   "secs": 602.0,
+   "seen": {
+    "116": 72,
+    "117": 194,
+    "118": 1,
+    "123": 74,
+    "124": 1102,
+    "125": 1,
+    "126": 6,
+    "127": 2,
+    "131": 37856,
+    "132": 5766,
+    "134": 73,
+    "135": 48,
+    "138": 2821,
+    "139": 1375,
+    "142": 11,
+    "143": 6,
+    "145": 1643,
+    "146": 1901,
+    "147": 1,
+    "150": 7,
+    "152": 24,
+    "153": 105,
+    "154": 1,
+    "159": 207,
+    "160": 2827,
+    "166": 5,
+    "167": 1321,
+    "168": 202,
+    "169": 16,
+    "170": 1,
+    "174": 894,
+    "175": 469,
+    "181": 17,
+    "182": 22,
+    "188": 189,
+    "189": 513,
+    "190": 3,
+    "191": 15,
+    "195": 31,
+    "196": 335,
+    "198": 5,
+    "199": 3,
+    "20": 6,
+    "203": 255,
+    "204": 39,
+    "205": 1,
+    "207": 1,
+    "21": 56,
+    "210": 4,
+    "212": 1,
+    "214": 1,
+    "217": 85,
+    "218": 114,
+    "219": 1,
+    "22": 109,
+    "224": 38,
+    "225": 80,
+    "226": 1,
+    "227": 2,
+    "23": 61,
+    "231": 1,
+    "232": 57,
+    "234": 2,
+    "239": 3,
+    "24": 157,
+    "240": 2,
+    "246": 39,
+    "247": 23,
+    "25": 69,
+    "253": 15,
+    "254": 22,
+    "255": 1,
+    "26": 13,
+    "260": 6,
+    "261": 25,
+    "262": 1,
+    "267": 1,
+    "268": 5,
+    "27": 27,
+    "275": 17,
+    "276": 5,
+    "277": 1,
+    "28": 54,
+    "282": 17,
+    "283": 11,
+    "284": 4,
+    "29": 18,
+    "290": 1,
+    "297": 1,
+    "299": 1,
+    "30": 28,
+    "306": 1,
+    "31": 11,
+    "310": 1,
+    "311": 2,
+    "313": 1,
+    "32": 6,
+    "326": 1,
+    "327": 1,
+    "328": 1,
+    "33": 5,
+    "335": 1,
+    "34": 1,
+    "345": 2,
+    "347": 1,
+    "348": 1,
+    "349": 1,
+    "35": 86,
+    "36": 434,
+    "363": 1,
+    "369": 1,
+    "37": 633,
+    "38": 487,
+    "381": 1,
+    "39": 917,
+    "390": 1,
+    "40": 518,
+    "41": 189,
+    "42": 224,
+    "43": 453,
+    "44": 251,
+    "45": 195,
+    "46": 183,
+    "47": 103,
+    "48": 59,
+    "49": 53,
+    "50": 50,
+    "51": 33,
+    "52": 10,
+    "53": 7,
+    "54": 4,
+    "55": 6,
+    "56": 2,
+    "57": 2,
+    "58": 2,
+    "59": 2,
+    "60": 2,
+    "61": 1,
+    "62": 3,
+    "68": 1,
+    "70": 1,
+    "86": 1
+   },
+   "seen_ack": {
+    "17": 1,
+    "19": 1,
+    "5": 1,
+    "53": 1
+   },
+   "seen_robots": {
+    "118": 2,
+    "119": 8,
+    "120": 14,
+    "123": 2,
+    "126": 1,
+    "127": 1617,
+    "128": 9555,
+    "129": 1729,
+    "130": 1834,
+    "131": 597,
+    "132": 22,
+    "133": 324,
+    "134": 139,
+    "135": 12,
+    "136": 12,
+    "137": 169,
+    "138": 70,
+    "141": 3,
+    "142": 1,
+    "145": 3,
+    "146": 2,
+    "148": 7,
+    "149": 9,
+    "156": 3,
+    "157": 9,
+    "162": 1,
+    "166": 9,
+    "167": 7,
+    "169": 5,
+    "177": 3,
+    "182": 1,
+    "184": 1,
+    "189": 3,
+    "190": 2,
+    "202": 1,
+    "206": 1,
+    "207": 1,
+    "21": 10,
+    "22": 12,
+    "221": 1,
+    "223": 1,
+    "224": 1,
+    "23": 8,
+    "236": 1,
+    "24": 26,
+    "242": 1,
+    "246": 1,
+    "25": 16,
+    "253": 1,
+    "26": 2,
+    "264": 1,
+    "27": 3,
+    "278": 4,
+    "28": 22,
+    "282": 1,
+    "29": 3,
+    "30": 1,
+    "31": 1,
+    "336": 1,
+    "35": 4,
+    "36": 63,
+    "37": 83,
+    "38": 74,
+    "39": 100,
+    "40": 72,
+    "41": 24,
+    "42": 38,
+    "43": 44,
+    "44": 26,
+    "45": 22,
+    "46": 14,
+    "47": 10,
+    "48": 6,
+    "49": 7,
+    "50": 5,
+    "51": 2,
+    "52": 1,
+    "53": 3,
+    "59": 1,
+    "60": 1
+   },
+   "signal": {
+    "ap": -59,
+    "esp0": -60,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -63
+   },
+   "to_bar": {
+    "1140": 1,
+    "1180": 1,
+    "1200": 1,
+    "1240": 1,
+    "1250": 1,
+    "1260": 2,
+    "1290": 1,
+    "1300": 1,
+    "1310": 2,
+    "1320": 3,
+    "1330": 6,
+    "1340": 7,
+    "1350": 6,
+    "1360": 15,
+    "1370": 11,
+    "1380": 13,
+    "1390": 16,
+    "1400": 17,
+    "1410": 30,
+    "1420": 24,
+    "1430": 40,
+    "1440": 40,
+    "1450": 65,
+    "1460": 81,
+    "1470": 79,
+    "1480": 73,
+    "1490": 93,
+    "1500": 107,
+    "1510": 107,
+    "1520": 149,
+    "1530": 126,
+    "1540": 208,
+    "1550": 175,
+    "1560": 183,
+    "1570": 174,
+    "1580": 235,
+    "1590": 216,
+    "1600": 227,
+    "1610": 253,
+    "1620": 277,
+    "1630": 300,
+    "1640": 295,
+    "1650": 243,
+    "1660": 259,
+    "1670": 287,
+    "1680": 273,
+    "1690": 271,
+    "1700": 278,
+    "1710": 280,
+    "1720": 276,
+    "1730": 239,
+    "1740": 215,
+    "1750": 222,
+    "1760": 255,
+    "1770": 177,
+    "1780": 211,
+    "1790": 170,
+    "1800": 163,
+    "1810": 179,
+    "1820": 160,
+    "1830": 136,
+    "1840": 148,
+    "1850": 146,
+    "1860": 123,
+    "1870": 110,
+    "1880": 113,
+    "1890": 78,
+    "1900": 79,
+    "1910": 78,
+    "1920": 63,
+    "1930": 72,
+    "1940": 49,
+    "1950": 46,
+    "1960": 44,
+    "1970": 34,
+    "1980": 37,
+    "1990": 27,
+    "2000": 35,
+    "2010": 21,
+    "2020": 29,
+    "2030": 17,
+    "2040": 15,
+    "2050": 20,
+    "2060": 15,
+    "2070": 21,
+    "2080": 17,
+    "2090": 19,
+    "2100": 8,
+    "2110": 19,
+    "2120": 9,
+    "2130": 7,
+    "2140": 10,
+    "2150": 9,
+    "2160": 9,
+    "2170": 9,
+    "2180": 11,
+    "2190": 6,
+    "2200": 6,
+    "2210": 8,
+    "2220": 6,
+    "2230": 7,
+    "2240": 7,
+    "2250": 6,
+    "2260": 6,
+    "2270": 8,
+    "2280": 7,
+    "2290": 2,
+    "2300": 6,
+    "2310": 1,
+    "2320": 3,
+    "2330": 2,
+    "2340": 1,
+    "2350": 6,
+    "2360": 3,
+    "2370": 2,
+    "2380": 3,
+    "2390": 4,
+    "2400": 5,
+    "2410": 1,
+    "2420": 2,
+    "2430": 1,
+    "2450": 2,
+    "2460": 2,
+    "2470": 1,
+    "2480": 3,
+    "2490": 3,
+    "2510": 3,
+    "2520": 2,
+    "2530": 4,
+    "2540": 1,
+    "2560": 3,
+    "2570": 1,
+    "2580": 1,
+    "2590": 1,
+    "2610": 1,
+    "2620": 1,
+    "2630": 2,
+    "2650": 2,
+    "2670": 1,
+    "2690": 2,
+    "2710": 1,
+    "2740": 1,
+    "2760": 1,
+    "2770": 1,
+    "2780": 1,
+    "2790": 3,
+    "2830": 2,
+    "2870": 1,
+    "2920": 1,
+    "2940": 1,
+    "2950": 1,
+    "2970": 2,
+    "3010": 1,
+    "3030": 1,
+    "3060": 1,
+    "3080": 1,
+    "3170": 1,
+    "3190": 1,
+    "3200": 1,
+    "3240": 2,
+    "3250": 1,
+    "3280": 1,
+    "3380": 1,
+    "3420": 2,
+    "3440": 1,
+    "3470": 1,
+    "3480": 2,
+    "3510": 1,
+    "3520": 1,
+    "3540": 1,
+    "3570": 1,
+    "3580": 2,
+    "3630": 1,
+    "3640": 1,
+    "3660": 1,
+    "3670": 1,
+    "3680": 2,
+    "3700": 1,
+    "3740": 1,
+    "3750": 1,
+    "3760": 1,
+    "3770": 2,
+    "3790": 1,
+    "3830": 1,
+    "3900": 1,
+    "3920": 2,
+    "4050": 1,
+    "4240": 1,
+    "4250": 1,
+    "4480": 1,
+    "4540": 1,
+    "4570": 1,
+    "4690": 1,
+    "5760": 1,
+    "6240": 1,
+    "960": 1
+   },
+   "to_last": {
+    "1000": 138,
+    "1010": 155,
+    "1020": 159,
+    "1030": 304,
+    "1040": 239,
+    "1050": 238,
+    "1060": 227,
+    "1070": 226,
+    "1080": 249,
+    "1090": 261,
+    "1100": 274,
+    "1110": 297,
+    "1120": 423,
+    "1130": 357,
+    "1140": 258,
+    "1150": 284,
+    "1160": 249,
+    "1170": 290,
+    "1180": 242,
+    "1190": 259,
+    "1200": 252,
+    "1210": 363,
+    "1220": 227,
+    "1230": 178,
+    "1240": 182,
+    "1250": 193,
+    "1260": 173,
+    "1270": 189,
+    "1280": 145,
+    "1290": 159,
+    "1300": 184,
+    "1310": 154,
+    "1320": 113,
+    "1330": 102,
+    "1340": 87,
+    "1350": 83,
+    "1360": 69,
+    "1370": 53,
+    "1380": 57,
+    "1390": 68,
+    "1400": 64,
+    "1410": 29,
+    "1420": 33,
+    "1430": 26,
+    "1440": 24,
+    "1450": 26,
+    "1460": 23,
+    "1470": 16,
+    "1480": 28,
+    "1490": 15,
+    "1500": 15,
+    "1510": 15,
+    "1520": 17,
+    "1530": 13,
+    "1540": 11,
+    "1550": 9,
+    "1560": 10,
+    "1570": 6,
+    "1580": 11,
+    "1590": 11,
+    "1600": 6,
+    "1610": 5,
+    "1620": 9,
+    "1630": 8,
+    "1640": 6,
+    "1650": 6,
+    "1660": 2,
+    "1670": 6,
+    "1680": 7,
+    "1690": 4,
+    "1700": 2,
+    "1710": 4,
+    "1720": 4,
+    "1730": 5,
+    "1740": 2,
+    "1750": 3,
+    "1760": 4,
+    "1770": 2,
+    "1780": 5,
+    "1790": 4,
+    "1800": 1,
+    "1810": 5,
+    "1820": 2,
+    "1830": 1,
+    "1850": 1,
+    "1860": 3,
+    "1870": 1,
+    "1880": 4,
+    "1890": 1,
+    "1900": 2,
+    "1910": 4,
+    "1930": 2,
+    "1960": 2,
+    "1970": 3,
+    "1990": 3,
+    "2000": 1,
+    "2010": 3,
+    "2020": 2,
+    "2030": 1,
+    "2060": 1,
+    "2080": 1,
+    "2100": 1,
+    "2110": 1,
+    "2120": 1,
+    "2130": 2,
+    "2140": 3,
+    "2150": 1,
+    "2160": 1,
+    "2170": 1,
+    "2220": 1,
+    "2240": 1,
+    "2270": 2,
+    "2280": 1,
+    "2320": 1,
+    "2360": 1,
+    "2510": 1,
+    "2900": 2,
+    "3000": 1,
+    "3100": 1,
+    "3200": 1,
+    "3250": 1,
+    "3410": 1,
+    "3440": 1,
+    "3640": 1,
+    "480": 1,
+    "490": 1,
+    "5000": 1,
+    "580": 1,
+    "630": 1,
+    "660": 1,
+    "680": 1,
+    "700": 2,
+    "740": 1,
+    "750": 1,
+    "760": 2,
+    "770": 5,
+    "780": 3,
+    "790": 6,
+    "800": 3,
+    "810": 4,
+    "820": 5,
+    "830": 5,
+    "840": 5,
+    "850": 16,
+    "860": 18,
+    "870": 34,
+    "880": 27,
+    "890": 18,
+    "900": 29,
+    "910": 48,
+    "920": 45,
+    "930": 47,
+    "940": 109,
+    "950": 76,
+    "960": 133,
+    "970": 100,
+    "980": 102,
+    "990": 136
+   },
+   "tries": {
+    "24 Mbit/s, 12": 2,
+    "24 Mbit/s, 14": 6,
+    "24 Mbit/s, 15": 11,
+    "24 Mbit/s, 16": 3,
+    "24 Mbit/s, 4": 3,
+    "24 Mbit/s, 5": 10,
+    "24 Mbit/s, 6": 63,
+    "24 Mbit/s, 7": 456,
+    "24 Mbit/s, 8": 8739,
+    "6 Mbit/s, 13": 2,
+    "6 Mbit/s, 14": 4,
+    "6 Mbit/s, 15": 1,
+    "6 Mbit/s, 4": 3,
+    "6 Mbit/s, 5": 5,
+    "6 Mbit/s, 6": 43,
+    "6 Mbit/s, 7": 836
+   },
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 1156,
+     "esp2": 414,
+     "opi14": 3097,
+     "opi20": 2330,
+     "opi21": 29
+    },
+    "waited for one": {
+     "esp0": 8024,
+     "esp2": 4429,
+     "opi14": 2405,
+     "opi20": 1713,
+     "opi21": 885
+    }
+   }
+  },
+  "q0-quiet": {
+   "answers": {},
+   "ba_cf": {},
+   "cf_ack": {},
+   "cf_ap": {},
+   "cf_ba": {},
+   "cf_ba_robots": {},
+   "cf_retry": {},
+   "chains": {},
+   "class": {},
+   "first_second": {
+    "106": 3,
+    "107": 1,
+    "115": 6,
+    "116": 3,
+    "123": 1,
+    "124": 6,
+    "133": 4,
+    "141": 1,
+    "142": 7,
+    "151": 3,
+    "152": 1,
+    "160": 3,
+    "161": 3,
+    "168": 1,
+    "169": 7,
+    "177": 1,
+    "178": 3,
+    "179": 2,
+    "187": 4,
+    "188": 2,
+    "195": 1,
+    "196": 6,
+    "204": 1,
+    "205": 5,
+    "213": 2,
+    "214": 3,
+    "215": 1,
+    "223": 6,
+    "224": 1,
+    "231": 2,
+    "232": 2,
+    "240": 1,
+    "241": 2,
+    "249": 3,
+    "250": 3,
+    "251": 1,
+    "258": 1,
+    "259": 2,
+    "260": 1,
+    "268": 1,
+    "269": 1,
+    "277": 2,
+    "286": 4,
+    "287": 1,
+    "295": 3,
+    "296": 2,
+    "304": 2,
+    "313": 9,
+    "321": 2,
+    "322": 1,
+    "323": 1,
+    "331": 2,
+    "332": 1,
+    "340": 2,
+    "349": 4,
+    "350": 1,
+    "358": 1,
+    "359": 2,
+    "367": 2,
+    "368": 1,
+    "371": 1,
+    "385": 1,
+    "386": 1,
+    "392": 1,
+    "394": 1,
+    "97": 5,
+    "98": 2
+   },
+   "last_left": {},
+   "left": {},
+   "left_covered": {},
+   "robots": {
+    "esp0": {
+     "acknowledged": 29467,
+     "acknowledged, data frame seen": 43,
+     "acknowledged, own CTS seen": 27217,
+     "frames seen": 164,
+     "sent again": 51,
+     "us after a CF-End": 3694
+    },
+    "esp2": {
+     "acknowledged": 35981,
+     "acknowledged, own CTS seen": 34313,
+     "frames seen": 122,
+     "sent again": 18,
+     "us after a CF-End": 3694
+    }
+   },
+   "runs": 10,
+   "secs": 602.1,
+   "seen": {
+    "116": 72,
+    "117": 196,
+    "123": 98,
+    "124": 1059,
+    "131": 16030,
+    "132": 2446,
+    "138": 3,
+    "139": 4,
+    "145": 2,
+    "146": 1,
+    "153": 101,
+    "154": 9,
+    "159": 1,
+    "167": 1,
+    "169": 22,
+    "170": 1,
+    "174": 38,
+    "175": 62,
+    "181": 1,
+    "182": 3,
+    "190": 4,
+    "191": 9,
+    "198": 1,
+    "218": 1,
+    "275": 1,
+    "326": 1
+   },
+   "seen_ack": {},
+   "seen_robots": {
+    "119": 12,
+    "120": 11,
+    "127": 9808,
+    "128": 44374,
+    "129": 6404,
+    "130": 646,
+    "131": 150,
+    "133": 4,
+    "134": 61,
+    "135": 16,
+    "137": 1,
+    "141": 6,
+    "142": 1,
+    "148": 1,
+    "157": 2,
+    "166": 1,
+    "185": 1,
+    "216": 1,
+    "234": 1,
+    "235": 1,
+    "327": 2,
+    "331": 2,
+    "332": 1,
+    "336": 1,
+    "345": 1,
+    "349": 1,
+    "350": 1,
+    "367": 2,
+    "372": 2,
+    "386": 1,
+    "389": 1,
+    "390": 1
+   },
+   "signal": {
+    "ap": -59,
+    "esp0": -60,
+    "esp2": -55,
+    "laptop": -38,
+    "opi14": -48,
+    "opi20": -62,
+    "opi21": -63
+   },
+   "to_bar": {},
+   "to_last": {},
+   "tries": {},
+   "whose": {
+    "started with a CF-End": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    },
+    "waited for one": {
+     "esp0": 0,
+     "esp2": 0,
+     "opi14": 0,
+     "opi20": 0,
+     "opi21": 0
+    }
+   }
+  }
+ }
+}

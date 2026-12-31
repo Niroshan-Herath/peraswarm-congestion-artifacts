@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Runs a paper-2 plan (plan.mjs) on the stacks started by stack.sh, like the AoI paper's runner
+// Runs a plan (plan.mjs) on the stacks started by stack.sh, like our earlier study's runner
 // (experiments/aoi/runner.mjs): one worker per stack takes jobs from a shared queue in a fixed
 // random order. For each run it sets the robots' link and the mechanism's queue
 // (bottleneck.sh), starts the bulk transfer if the link has one, samples the queues

@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Paper 2 analysis: the per-run table and the per-cell summary of a batch (runner.mjs).
+"""The emulation's analysis: the per-run table and the per-cell summary of a batch (runner.mjs).
 
     analyze.py <batch dir>... <out dir>     (WSL: /root/pxenv/bin/python; PX_JOBS=8 for workers)
 
-The AoI paper's measures come from its own code (../aoi/analysis/collect.py: the age at every
+Our earlier study's measures come from its own code (../aoi/analysis/collect.py: the age at every
 tick from the message log, the flocking measures from the trajectory log), so the two papers'
 numbers mean the same. Writes:
 
   runs.csv     one row per run: the job, those measures, the broker's send and drop counters,
-               the bulk transfer's throughput during the run, and the backlog of every queue
-               on the path (RQ1, from the sampler; queues.py)
+               the bulk transfer's throughput during the run, the backlog of every queue
+               on the path (RQ1, from the sampler; queues.py), and the run's course: the wait for
+               the first command, the mean age in each ten seconds, and the contacts per time in
+               which the robots were free to move
   cells.csv    per cell (experiment, link, mechanism, behaviour): the mean over the seeds, with
                a Student-t 95 % interval for the main measures
   effects.csv  every mechanism against QoS 0 on the same link, behaviour and seed (paired,
@@ -20,8 +22,10 @@ numbers mean the same. Writes:
 """
 from __future__ import annotations
 
+import gzip
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -40,12 +44,30 @@ LINKS = ["base", "bw1", "bw05", "bulk2", "bulk10", "d100", "l5"]
 MECHS = ["q0", "q1", "newest", "expire", "fqcodel", "prio", "newest-fqcodel", "newest-prio", "sn", "sn-fqcodel", "sn-prio"]
 LAYERS = ("queued", "inflight", "mailbox", "notsent", "unacked", "sndbuf", "qdisc", "unread")
 MAIN = ["aoi_mean", "aoi_p99", "aoi_gt100", "delivery", "obstacle_hits", "robot_hits", "stale_s",
-        "polarization", "coverage", "tick_mean", "ticks_skipped", "bulk_mbps"]
-EFFECTS = ["aoi_mean", "aoi_p99", "aoi_gt100", "obstacle_hits", "robot_hits", "stale_s", "polarization", "coverage", "bulk_mbps"]
+        "polarization", "coverage", "tick_mean", "ticks_skipped", "bulk_mbps",
+        "wait_s", "obstacle_rate", "robot_rate", *[f"aoi_t{k}" for k in range(10, 61, 10)]]
+EFFECTS = ["aoi_mean", "aoi_p99", "aoi_gt100", "obstacle_hits", "robot_hits", "stale_s", "polarization", "coverage", "bulk_mbps",
+           "obstacle_rate", "robot_rate", "aoi_t60"]
+AGE_ROW = re.compile(rb'"type":"commandAge","robot":"([^"]+)","t":([\d.]+),"age":([\d.]+)')
 
 
-def bulk_features(path: Path, started: str, ended: str) -> dict:
-    """The bulk transfer's send rate and retransmissions while the run's robots were driven."""
+def stream_window(comm: Path, secs: float) -> tuple | None:
+    """When the command stream ran, from the first command's send on: in ns of the monotonic clock (the
+    sampler's) and in seconds of the wall clock (iperf3's). A run is longer: behind a bulk transfer the
+    robots' clients take up to 28 s to connect."""
+    with gzip.open(comm, "rt") as f:
+        head = json.loads(next(f))
+        for line in f:
+            r = json.loads(line)
+            if r.get("type") == "command":
+                mono = int(head["startedAtMonoNs"]) + r["sent"] * 1e6
+                wall = pd.Timestamp(head["startedAt"]).timestamp() + r["sent"] / 1e3
+                return mono, mono + secs * 1e9, wall, wall + secs
+    return None
+
+
+def bulk_features(path: Path, started: float, ended: float) -> dict:
+    """The bulk transfer's send rate and retransmissions between two moments of the wall clock."""
     try:
         b = json.loads(path.read_text())
     except (OSError, ValueError):
@@ -54,8 +76,7 @@ def bulk_features(path: Path, started: str, ended: str) -> dict:
     out = {"bulk_mbps_all": ((b.get("end") or {}).get("sum_sent") or {}).get("bits_per_second", np.nan) / 1e6}
     if t0 is None:
         return out
-    a = pd.Timestamp(started).timestamp() - t0
-    z = pd.Timestamp(ended).timestamp() - t0
+    a, z = started - t0, ended - t0
     sent, secs, retr = 0.0, 0.0, 0
     for iv in b.get("intervals") or []:
         s = iv.get("sum") or {}
@@ -67,6 +88,23 @@ def bulk_features(path: Path, started: str, ended: str) -> dict:
             retr += s.get("retransmits") or 0
     if secs > 0:
         out.update(bulk_mbps=8 * sent / secs / 1e6, bulk_retransmits=retr)
+    return out
+
+
+def course_features(path: Path, n: int, secs: float) -> dict:
+    """How a run went over its time, in the loop's own seconds: how long its robots waited for their first
+    command, summed over them (a robot has no command until then, so no age counts this time), and the mean
+    age in each ten seconds of the run (aoi_t10: the first ten, ..., aoi_t60: the last)."""
+    with gzip.open(path) as f:
+        rows = AGE_ROW.findall(f.read())
+    first: dict = {}
+    for robot, t, _ in rows:  # in the order of the ticks
+        first.setdefault(robot, float(t))
+    out = {"wait_s": sum(first.values()) + (n - len(first)) * secs}
+    t, age = np.array([float(r[1]) for r in rows]), np.array([float(r[2]) for r in rows])
+    for k in range(10, 61, 10):
+        now = age[(t > k - 10) & (t <= k)]
+        out[f"aoi_t{k}"] = float(now.mean()) if len(now) else np.nan
     return out
 
 
@@ -97,14 +135,25 @@ def flatten(rec: dict, data: Path) -> dict:
         "qos1_sent": b.get("messages.qos1.sent", 0), "qos0_sent": b.get("messages.qos0.sent", 0),
     }
     files = rec.get("files") or {}
+    win = stream_window(data / files["comm"], m.get("durationS") or 60.0) if files.get("comm") else None
+    if win:
+        row["stream_start_s"] = round(win[2] - pd.Timestamp(rec["startedAt"]).timestamp(), 2)  # from the run's start
     if files.get("comm"):
         row.update(comm_features(data / files["comm"], LOOP_PERIOD_MS[60]))
+        secs = m.get("durationS") or 60.0
+        row.update(course_features(data / files["comm"], job["n"], secs))
+        # the robots' time free to move: neither waiting for a first command nor held still by the watchdog.
+        # The contacts are given for ten robot-minutes of it, which is what ten robots have in a run without stops,
+        # to one decimal: runs with as many contacts, but a few ms more or less of waiting, stay tied in the rank test
+        free = (job["n"] * secs - row["wait_s"] - (row["stale_s"] or 0.0)) / 600.0
+        for k, hits in (("obstacle_rate", row["obstacle_hits"]), ("robot_rate", row["robot_hits"])):
+            row[k] = round(hits / free, 1) if hits is not None and free > 0 else np.nan
     if files.get("traj"):
         row.update(trajectory_features(data / files["traj"]))
     if files.get("bulk"):
-        row.update(bulk_features(data / files["bulk"], rec["startedAt"], rec["endedAt"]))
+        row.update(bulk_features(data / files["bulk"], *(win[2:] if win else (pd.Timestamp(rec[k]).timestamp() for k in ("startedAt", "endedAt")))))
     if files.get("queues") and (data / files["queues"]).exists():
-        n, _listeners, layers, cost, udp = queue_summary(data / files["queues"])
+        n, _listeners, layers, cost, udp = queue_summary(data / files["queues"], win and win[:2])
         row["queue_samples"], row["sample_cost_max_ms"] = n, cost
         for k, (mean, mx) in layers.items():
             row[f"q_{k}_mean"], row[f"q_{k}_max"] = mean, mx
@@ -203,7 +252,7 @@ def table(c: pd.DataFrame, exp_set: list[str], beh: str, col: str, fmt) -> list[
 
 def write_summary(c: pd.DataFrame, df: pd.DataFrame, out: Path):
     exps = ["f1", "f2", "f3", "f4", "f5"]
-    md = [f"# Paper 2 batch: {len(df)} runs", ""]
+    md = [f"# The emulation: {len(df)} runs", ""]
     check = c[is_platform_check(c)]
     c = c[~is_platform_check(c)]  # one QoS 0 column in the tables: f1's
     for beh in sorted(set(c.behaviour)):

@@ -11,11 +11,15 @@ F12 against f8.py's runs. Decode the capture first (sniff_parse.py --npz). Per s
 2. The frames the access point gave up: per device and TID, the sequence numbers never
    acknowledged in any Block Ack although later ones were, and whether a BAR moved the window past.
 3. The commands that came late at the Pis (over 60 ms) against those skipped frames. Each run's
-   host clock (the command stamps) is aligned to the sniffer's by the laptop's uplink of each tick
-   (the access point's TID-5 Block Acks to the laptop); then the time from each skip on a Pi to
+   host clock (the command stamps) is aligned to the sniffer's by the capture's own records
+   (sniff_runs.host_clock; the capture's .idx file is needed); then the time from each skip on a Pi to
    the arrival of each late command at that Pi, against the same with the skips moved 25 ms.
    The Pis' driver (Unisoc UWE5622, sprdwl_ng) holds the frames after a missing one for reordering
-   until its 100 ms timeout; it does not act on the access point's BAR.
+   until its 100 ms timeout; it does not act on the access point's BAR. At a timeout it lets go only
+   the frames up to the next missing one, and starts the timer again. So the driver's logic, as its
+   source gives it (reorder.c), is also replayed on the frames each Pi acknowledged, which gives the
+   moments at which it let held frames go; the late commands that arrived at such a moment, against
+   the same with the moments moved.
 4. Over the air: the pauses between frames newly acknowledged by a device (the commands come
    every 16.7 ms per receiver), so a hold in the device shows apart from one at the access point.
 5. The access point's attempts to set up a Block Ack agreement (ADDBA) with each device, by TID
@@ -32,14 +36,21 @@ F12 against f8.py's runs. Decode the capture first (sniff_parse.py --npz). Per s
    the Pis, the first attempts freed by a CF-End by time since it; and after such a first attempt
    went unanswered, the device's next answer and the access point's next BAR to it against the end
    of the NAV that the CF-End should have cleared. The model is a lower bound on what a device
-   hears: the capture keeps CTS and ACK frames without their Duration, and misses the frames the
-   sniffer cannot decode (most of the laptop's data frames).
+   hears: the captures of F9-F12 keep CTS and ACK frames without their Duration, and all miss the
+   frames the sniffer cannot decode (most of the laptop's data frames). From F13 on CTS and ACK
+   frames set the NAV too, except the device's own CTS (one to the access point within 100 us of
+   its RTS to the device) and ACKs to the access point, whose sender the frame does not give.
 
-    python3 sniff_holds.py <capture prefix> <address list or its names-only copy> <data dir> [--by-device]
+    python3 sniff_holds.py <capture prefix> <address list or its names-only copy> <data dir> [--by-device] [--json FILE]
+        [--agreements FILE]
 
+A long capture goes in parts (sniff_split.py): their prefixes, with commas between them.
+--agreements (sniff_agreements.py's --json): the runs in which the computers had declined the commands' class are
+listed apart, as settings with a ~ after the marking (ef~-quiet).
 --by-device gives sections 2 and 4 per device rather than per kind (F12: opi14 and opi20 against opi21),
 and adds section 8: per run, the laptop's bursts, the CF-Ends and the frames given up at each device, and
-their ratios between settings, paired by repeat.
+their ratios between settings, paired by repeat. --json: the replay's counts (3), per setting and per run, and per
+run the frames given up at each computer per minute, in the commands' class.
 """
 import argparse
 import json
@@ -50,8 +61,9 @@ from pathlib import Path
 import numpy as np
 
 import f8
+from sniff_agreements import DECLINED, TID, declined_runs, setting_of
 from sniff_parse import names_of
-from sniff_runs import load, windows
+from sniff_runs import host_clock, load, windows
 
 PIS = ("opi14", "opi20", "opi21")
 ROBOTS = ("esp0", "esp2")
@@ -60,6 +72,13 @@ BURST_GAP = 5000  # us without a Block Ack to the laptop: its next frames are a 
 LATE_MS = 60.0
 WIN = (95.0, 125.0)  # a late command "after a skip": the skip 95-125 ms before its arrival
 SHIFT_US = 25000
+HOLD_US = 104000.0  # the driver's timeout: HZ/10, 25 ticks of 4 ms, and the tick by which Linux's timers round up
+WINDOW = 64  # its reorder window (frames)
+NEAR = (-4000.0, 20000.0)  # a late command "at a release": the first timeout of a hold takes 100-104 ms, and a frame
+# given up still has to come again from the broker's TCP once the frames behind it are let go
+MOVES = (25000.0, 50000.0)  # the releases moved, for comparison
+FITS = [(w, HOLD_US) for w in (16, 32, 48, 96, 128)] + [(WINDOW, 1000.0 * t) for t in (96, 100, 108, 112)]  # other
+# windows and timeouts, to see whether the late commands tell the driver's own apart (quiet network only)
 OFDM_MBPS = {11: 6, 15: 9, 10: 12, 14: 18, 9: 24, 13: 36, 8: 48, 12: 54}  # the sniffer's rate codes
 DSSS_MBPS = {0: 1, 1: 2, 2: 5.5, 3: 11, 5: 2, 6: 5.5, 7: 11}  # 5-7: short preamble
 SIFS = 10
@@ -114,7 +133,12 @@ def nav_model(r, ap, dev, air, cfe_t):
     j = np.searchsorted(cts, tq, side="right")
     ans = (j < len(cts)) & (np.where(j < len(cts), cts[np.minimum(j, len(cts) - 1)] if len(cts) else 0, 0) - tq <= 100)
     cf = (r.ftype == 1) & ((r.sub == 14) | (r.sub == 15))
-    s = np.flatnonzero((r.dur > 0) & (r.dur < 32768) & ~r.mask(1, 10) & ~cf & (r.a1 != dev) & (r.a2 != dev))
+    own = r.mask(1, 13) & (r.a1 == ap)  # an ACK to the access point may be the device's own
+    ci = np.flatnonzero(r.mask(1, 12) & (r.a1 == ap))
+    p = np.searchsorted(tq, r.t[ci], side="right") - 1
+    if len(tq):
+        own[ci[(p >= 0) & (r.t[ci] - tq[np.maximum(p, 0)] <= 100)]] = True  # the device's own CTS
+    s = np.flatnonzero((r.dur > 0) & (r.dur < 32768) & ~r.mask(1, 10) & ~cf & ~own & (r.a1 != dev) & (r.a2 != dev))
     nav_a = nav_b = np.zeros(len(tq), dtype=np.int64)
     if len(s) and len(tq):
         ts, es = r.t[s], r.t[s] + air[s] + r.dur[s].astype(np.int64)
@@ -231,30 +255,59 @@ def skips(acked, bars):
     return out
 
 
-def align(r, run, ap, laptop, wsl0, t_first):
-    """A function from the host's clock (ms) to the sniffer's (us), from the laptop's uplink of each
-    tick (the access point's TID-5 Block Acks to it), or None."""
-    stamps = np.array(run["stamps"], dtype=np.float64)
-    bl = np.sort(r.t[r.mask(1, 9) & (r.a2 == ap) & (r.a1 == laptop) & ((r.qos >> 12) == 5)])
-    if len(bl) < 100:
-        return None, None
-    guess, best = t_first - wsl0, None
-    for o in np.arange(guess - 200000, guess + 200000, 500):
-        x = stamps * 1000 + o
-        j = np.searchsorted(bl, x)
-        score = int(((j < len(bl)) & (np.where(j < len(bl), bl[np.minimum(j, len(bl) - 1)], 0) - x < 3000)).sum())
-        if best is None or score > best[0]:
-            best = (score, o)
-    o = best[1]
-    x = stamps * 1000 + o
-    j = np.searchsorted(bl, x - 2000)
-    lag = np.where(j < len(bl), bl[np.minimum(j, len(bl) - 1)], 0) - x
-    good = np.abs(lag) < 5000
-    fit = np.polyfit(stamps[good] * 1000, lag[good], 1)
-    resid = lag[good] - np.polyval(fit, stamps[good] * 1000)
-    base = np.percentile(resid, 5)
-    return (lambda ms: ms * 1000 + o + np.polyval(fit, ms * 1000) - base), \
-        dict(matched=best[0], ticks=len(stamps), drift_ppm=fit[0] * 1e6, spread_us=float(np.percentile(resid, 95) - base))
+def replay(acked, window=WINDOW, hold=HOLD_US):
+    """When the Pis' driver let frames go that it had held behind a missing one: (time us, why, the timeout's
+    number in a row). acked: sequence number -> when first acknowledged. As its reorder.c does it: a frame
+    after a missing one is held and starts the timer if none runs (reorder_msdu_process); the missing frame
+    lets go those that follow it in order ("filled"); a frame a window or more past the window's start moves it
+    and lets go what it leaves behind ("window", greater_than_seqhi); when the timer ends, the window moves to
+    the first frame held, those in order go ("timeout", ba_reorder_timeout). The timer starts again whenever
+    frames are still held after the window has moved."""
+    ev = sorted((t, sn) for sn, t in acked.items())
+    start = min(sn for t, sn in ev if t == ev[0][0])
+    held, timer, row, out = set(), None, 0, []
+    for t, sn in ev:
+        while timer is not None and timer <= t:
+            row += 1
+            out.append((timer, "timeout", row))
+            start = min(held)
+            while start in held:
+                held.discard(start)
+                start += 1
+            timer = timer + hold if held else None
+            row = row if held else 0
+        if sn < start:
+            continue
+        if sn == start and not held:
+            start += 1
+            continue
+        moved = sn > start + window - 1
+        if moved:
+            before = len(held)
+            start = sn - (window - 1)
+            held = {x for x in held if x >= start}
+            while start in held:
+                held.discard(start)
+                start += 1
+            if len(held) < before:
+                out.append((t, "window", 0))
+        held.add(sn)
+        if sn == start:
+            if len(held) > 1:
+                out.append((t, "filled", 0))
+            while start in held:
+                held.discard(start)
+                start += 1
+            timer = t + hold if held else None
+        elif timer is None or moved:
+            timer = t + hold
+        row = row if held else 0
+    return out
+
+
+def at_release(late, rel, move=0.0):
+    """Which of the (sorted) arrivals came within NEAR of a (sorted) release."""
+    return np.searchsorted(rel + move, late - NEAR[0], side="right") > np.searchsorted(rel + move, late - NEAR[1])
 
 
 def addba(r, ap, names):
@@ -290,22 +343,55 @@ def addba(r, ap, names):
     return out, air
 
 
+def opened_by(r, ap, pis):
+    """What opened each exchange that was acknowledged to the access point, by an ACK (from any device) or by a
+    Block Ack from a Pi: its CTS to itself, its RTS, or a frame the sniffer did not see. Between them may lie
+    only the access point's data frames, decoded or not."""
+    n = np.arange(len(r.t))
+    data = (r.ftype > 2) | ((r.ftype == 2) & (r.a2 == ap))
+    last = np.maximum.accumulate(np.where(data, -1, n))
+    before = np.concatenate(([-1], last[:-1]))  # the last frame before each that is not such data
+    cts, rts = r.mask(1, 12) & (r.a1 == ap), r.mask(1, 11) & (r.a2 == ap)
+    out = Counter()
+    for kind, m in (("ACK", r.mask(1, 13) & (r.a1 == ap)), ("Block Ack", r.mask(1, 9) & (r.a1 == ap) & np.isin(r.a2, pis))):
+        i = np.flatnonzero(m)
+        j = before[i]
+        near = (j >= 0) & (r.t[i] - r.t[j] < 4000)
+        answer = near & cts[j] & (j > 0) & rts[j - 1] & (r.t[j] - r.t[j - 1] < 120)  # a station's CTS to its RTS
+        out[f"{kind}: its RTS"] += int((answer | (near & rts[j])).sum())
+        out[f"{kind}: its CTS to itself"] += int((near & cts[j] & ~answer).sum())
+        out[f"{kind}: not seen"] += int((~near | ~(cts[j] | rts[j])).sum())
+    return out
+
+
+def capture_runs(prefixes, clocks=True):
+    """Each run's id, its window, the frames of the capture's part that holds it, and, if asked, its clock
+    (host_clock; None without)."""
+    for prefix in prefixes.split(","):
+        c, offset = load(prefix)
+        z = np.load(prefix + ".frames.npz")
+        c["len"], c["rssi"] = z["len"], z["rssi"]
+        clock_of = host_clock(prefix, c, offset) if clocks else {}
+        for rid, w in windows(prefix).items():
+            yield rid, w, c, clock_of.get(rid)
+
+
 def main():
     ap_ = argparse.ArgumentParser()
-    ap_.add_argument("prefix")
+    ap_.add_argument("prefix", help="the capture's prefix, or its parts' with commas between them")
     ap_.add_argument("macs")
     ap_.add_argument("data")
     ap_.add_argument("--by-device", action="store_true",
                      help="the frames given up, the BARs and the pauses (sections 2 and 4) per device, not per kind")
+    ap_.add_argument("--json", default="", help="also write the replay's counts (section 3) to this file")
+    ap_.add_argument("--agreements", default="", help="sniff_agreements.py's JSON: lists the runs apart in which the computers "
+                                                      "had declined the commands' class")
     a = ap_.parse_args()
+    declined = declined_runs(a.agreements)
     names = names_of(a.macs)
     idx = {n: i for i, n in enumerate(names)}
     AP, LAPTOP = idx["ap"], idx["laptop"]
     pis, robots = [idx[d] for d in PIS], [idx[d] for d in ROBOTS]
-    c, _offset = load(a.prefix)
-    z = np.load(a.prefix + ".frames.npz")
-    c["len"], c["rssi"] = z["len"], z["rssi"]
-    wins = windows(a.prefix)
     order = list(f8.CONDS)
     nav = defaultdict(lambda: np.zeros(4, dtype=np.int64))
     sk = defaultdict(lambda: defaultdict(list))
@@ -318,6 +404,9 @@ def main():
     timing = defaultdict(lambda: defaultdict(list))
     cfends = defaultdict(list)
     lrts, lsig = defaultdict(list), defaultdict(list)  # the laptop's RTS: Duration, signal
+    asig = defaultdict(list)  # the signal of the access point's RTS
+    swaps = defaultdict(Counter)  # how the access point and the Pis exchange frames (--json)
+    opens = defaultdict(Counter)  # and what opened the exchanges acknowledged to it (--json)
     ba_cfe = defaultdict(lambda: [0, 0])  # Block Acks to the laptop with a Duration; followed by a CF-End in their NAV
     ba_cfe_first = defaultdict(list)  # from such a Block Ack to its first CF-End (us)
     navm = defaultdict(lambda: [0, 0])  # (setting, kind, class, first attempt) -> [RTS, answered]
@@ -325,10 +414,16 @@ def main():
     recov = defaultdict(list)  # (setting, "answer" or "BAR") -> against the end of the NAV in model B (us)
     failed = Counter()  # setting -> the Pis' first attempts freed by a CF-End and not answered
     per_run = defaultdict(dict)  # run -> the laptop's bursts/s; per minute, CF-Ends and each device's frames given up (8)
-    aligned = []
-    for rid, w in wins.items():
-        cond, load_ = rid.rsplit("-", 2)[0], rid.rsplit("-", 2)[1]
-        setting = f"{cond}-{load_}"
+    aligned, firsts, waits = [], [], []
+    back = defaultdict(lambda: dict(late=0, at=0, atTimeout=0, moved=[0] * len(MOVES), releases=Counter(), rows=defaultdict(lambda: [0, 0]),
+                                    since=np.zeros(63, dtype=np.int64), sinceMoved=np.zeros(63, dtype=np.int64),
+                                    fitLate=0, fits=[0] * len(FITS)))  # the replay, per setting
+    back_run = {}  # and per run: late commands, those at a release, those with the releases moved
+    got_run = {}  # run -> the commands that arrived at the computers' receivers, and those over 60 ms late
+    up_run = defaultdict(dict)  # run -> computer -> its frames given up per minute, in the commands' TID
+    for rid, w, c, clock in capture_runs(a.prefix):
+        setting, load_ = setting_of(rid, declined), rid.rsplit("-", 2)[1]
+        own = TID[f8.CONDS[rid.rsplit("-", 2)[0]]["ef"]]  # the commands' TID
         i0, i1 = np.searchsorted(c["off"], [w["off0"], w["off1"]])
         if i1 - i0 < 1000:
             continue
@@ -354,6 +449,12 @@ def main():
         lap_rts = r.mask(1, 11) & (r.a2 == LAPTOP)
         lrts[setting] += r.dur[lap_rts].tolist()
         lsig[setting] += r.rssi[lap_rts].tolist()
+        asig[setting] += r.rssi[r.mask(1, 11) & (r.a2 == AP)].tolist()
+        for k_, m_ in (("apRtsToPis", r.mask(1, 11) & (r.a2 == AP) & np.isin(r.a1, pis)), ("piBlockAcks", r.mask(1, 9) & (r.a1 == AP) & np.isin(r.a2, pis)),
+                       ("acksToAp", r.mask(1, 13) & (r.a1 == AP)), ("apDataToPis", (r.ftype == 2) & (r.a2 == AP) & np.isin(r.a1, pis))):
+            swaps[setting][k_] += int(m_.sum())
+        for k_, v_ in opened_by(r, AP, pis).items():
+            opens[setting][k_] += v_
         cfe_t = r.t[(r.ftype == 1) & ((r.sub == 14) | (r.sub == 15))]
         per_run[rid]["CF-End"] = len(cfe_t) / (r.secs / 60)
         if len(ba_t):
@@ -398,7 +499,7 @@ def main():
         counts, air = addba(r, AP, names)
         churn[setting] += counts
         airs[setting] += air
-        pi_skips = {}
+        pi_skips, pi_acked = {}, {}
         for d in PIS + ROBOTS:
             k = idx[d]
             kind = d if a.by_device else ("Pi" if d in PIS else "robot")
@@ -417,11 +518,17 @@ def main():
                 p["secs"].append(r.secs)
                 p["bar"] += [x[1] / 1000 for x in s if x[1] is not None]
                 p["nobar"].append(sum(x[1] is None for x in s))
+                if tid == own and d in PIS:
+                    up_run[rid][d] = round(len(s) / (r.secs / 60), 1)
                 if tid == 5 and d in PIS:
                     pi_skips[d] = np.unique(np.array([x[0] for x in s], dtype=np.int64))
                 if len(acked) > most:
                     main_tid, most, main_first = tid, len(acked), np.sort(np.array(list(acked.values())))
                     per_run[rid][d] = len(s) / (r.secs / 60)
+                    if d in PIS and load_ == "quiet":
+                        pi_acked[d] = acked
+                if d in PIS and tid == own and tid > 3 and len(acked) >= 500:  # under load, only the priority classes are replayed
+                    pi_acked[d] = acked
             if main_tid is not None:
                 # the TID that carried the commands: the one with the most frames
                 gaps = np.diff(main_first) / 1000
@@ -432,20 +539,58 @@ def main():
                 pp["pauses"] += gaps[gaps > 60].tolist()
         # late commands at the Pis against the skips, on one clock
         run_path = Path(a.data) / "runs" / rid / "run.json"
-        if not pi_skips or not run_path.exists():
+        check = setting.replace(DECLINED, "") in ("q0-quiet", "ef-quiet") and bl.sum() > 1000
+        if not run_path.exists():
             continue
         run = json.loads(run_path.read_text())
-        to_sniff, info = align(r, run, AP, LAPTOP, w["wsl0"], r.t[0])
-        if to_sniff is None:
+        dls = [x for n in run["dumps"] if run["receivers"][n]["device"] in PIS for x in f8.first_delays(run, n).values()]
+        got_run[rid] = len(dls), sum(x > LATE_MS for x in dls)
+        if not (pi_skips or pi_acked or check) or clock is None:
             continue
-        aligned.append((rid, info))
+        to_sniff, drift, wait = clock
+        if check:  # the alignment does not use the laptop's uplink: it must follow each tick within a few ms
+            x = to_sniff(np.array(run["stamps"], dtype=np.float64) * 1000)
+            up = np.sort(r.t[bl])
+            j = np.searchsorted(up, x)
+            firsts.append(float(np.percentile(up[j[j < len(up)]] - x[j < len(up)], 5)) / 1000)
+        aligned.append((rid, drift))
+        waits.append(wait / 1000)
+        b, br = back[setting], [0, 0] + [0] * len(MOVES)
+        for d, acked in pi_acked.items():
+            rel = replay(acked)
+            late = np.sort(np.array([to_sniff((s_ + dl) * 1000) for n in run["dumps"] if run["receivers"][n]["device"] == d
+                                     for s_, dl in f8.first_delays(run, n).items() if dl > LATE_MS]))
+            b["releases"].update(x[1] for x in rel)
+            t_all, t_out = np.array([x[0] for x in rel]), np.array([x[0] for x in rel if x[1] == "timeout"])
+            for t_, why, row in rel:
+                if why == "timeout":
+                    j = np.searchsorted(late, t_ + NEAR[0])
+                    b["rows"][min(row, 4)][0] += 1
+                    b["rows"][min(row, 4)][1] += int(j < len(late) and late[j] <= t_ + NEAR[1])
+            if not len(late):
+                continue
+            hit = [at_release(late, t_all, m).sum() for m in (0.0,) + MOVES]
+            br = [x + int(y) for x, y in zip(br, [len(late)] + hit)]
+            b["atTimeout"] += int(at_release(late, t_out).sum())
+            if setting.endswith("-quiet") and len(late) >= 100:
+                b["fitLate"] += len(late)
+                b["fits"] = [x + int(at_release(late, np.array([y[0] for y in replay(acked, *fit)])).sum()) for x, fit in zip(b["fits"], FITS)]
+            for key_, m in (("since", 0.0), ("sinceMoved", MOVES[-1])):  # since the last release (2 ms bins from -4)
+                if len(t_all):
+                    j = np.searchsorted(t_all + m, late - NEAR[0], side="right") - 1
+                    x = (late[j >= 0] - t_all[j[j >= 0]] - m - NEAR[0]) // 2000
+                    b[key_] += np.bincount(np.minimum(x, 62).astype(np.int64), minlength=63)
+        b["late"] += br[0]
+        b["at"] += br[1]
+        b["moved"] = [x + y for x, y in zip(b["moved"], br[2:])]
+        back_run[rid] = br
         for d, skt in pi_skips.items():
             if not len(skt):
                 continue
             arr = {"late": [], "all": []}
             for n in (n for n in run["dumps"] if run["receivers"][n]["device"] == d):
                 for s_, dl in f8.first_delays(run, n).items():
-                    x = to_sniff(s_ + dl)
+                    x = to_sniff((s_ + dl) * 1000)
                     arr["all"].append(x)
                     if dl > LATE_MS:
                         arr["late"].append(x)
@@ -469,7 +614,7 @@ def main():
 
     def key(s):  # the settings in f8's order, each on the quiet network first
         cond, load_ = s.rsplit("-", 1)
-        return (f8.LOADS.index(load_) if load_ in f8.LOADS else 9, order.index(cond) if cond in order else 99)
+        return (f8.LOADS.index(load_) if load_ in f8.LOADS else 9, order.index(cond.rstrip(DECLINED)), cond)
     settings = sorted(secs, key=key)
     print("## 1. The access point's RTS and the NAV of its Block Acks to the laptop\n")
     print("The Duration of the access point's Block Acks to the laptop (the NAV they set, us), by TID: how many, "
@@ -532,9 +677,14 @@ def main():
               + ", ".join(f"{k}: {v}" for k, v in rates.most_common(3)) + " |")
 
     print("\n## 3. The Pis' late commands against the skipped frames\n")
-    print("Each run's clocks aligned by the laptop's uplink of each tick: " + "; ".join(
-        f"{rid}: {x['matched']}/{x['ticks']} ticks, spread {x['spread_us'] / 1000:.1f} ms, drift {x['drift_ppm']:.0f} ppm"
-        for rid, x in aligned) + ".\n")
+    if aligned:
+        dr = [x for _r, x in aligned]
+        print(f"The clocks of {len(aligned)} runs aligned by the capture's own records; the sniffer's drifts "
+              f"{min(dr):.0f} to {max(dr):.0f} ppm against the host's.\n")
+    if firsts:
+        print(f"A check, not used for it: in the {len(firsts)} q0 and ef runs on the quiet network sent by the Wi-Fi, the "
+              f"laptop's first acknowledged uplink came {min(firsts):.1f} to {max(firsts):.1f} ms after a tick's send time "
+              f"(each run's 5th percentile; median {np.median(firsts):.1f}).\n")
     print(f"Per setting: of the commands over {LATE_MS:.0f} ms late at a Pi's receivers (and of all its commands), the "
           f"share that arrived {WIN[0]:.0f}-{WIN[1]:.0f} ms after a frame the access point skipped for that Pi, against "
           f"the same with the skips moved {SHIFT_US // 1000} ms; the share of skips followed {WIN[0]:.0f}-{WIN[1]:.0f} ms "
@@ -557,6 +707,50 @@ def main():
         h, e = np.histogram(tm["since"], bins=np.arange(80, 142, 2))
         hb, _ = np.histogram(tm["since moved"], bins=np.arange(80, 142, 2))
         print(f"- {s}: " + ", ".join(f"{int(e[i])}: {h[i]} ({hb[i]})" for i in range(len(h))))
+
+    print(f"\nThe driver's logic replayed on the frames each Pi acknowledged (a window of {WINDOW} frames, a timeout of "
+          f"{HOLD_US / 1000:.0f} ms), in the TID that carried its commands. Of the commands over {LATE_MS:.0f} ms late at the Pis' "
+          f"receivers, the share that arrived {NEAR[0] / 1000:.0f} to +{NEAR[1] / 1000:.0f} ms from a moment at which it let held "
+          f"frames go, and at a timeout; the same with those moments moved; the range over the runs with 100 late commands or "
+          f"more; how often it let frames go, by the reason; and the timeouts followed by a late command within "
+          f"{NEAR[1] / 1000:.0f} ms, by their number in a row. Settings with fewer than 100 late commands are left out.\n")
+    print("| Setting | Late commands | At a release | At a timeout | " + " | ".join(f"Moved {m / 1000:.0f} ms" for m in MOVES)
+          + " | Per run | Timeouts | Filled | Window | 1st followed | 2nd | 3rd | later |")
+    print("|---" * (11 + len(MOVES)) + "|")
+    for s in settings:
+        b = back.get(s)
+        if not b or b["late"] < 100:
+            continue
+        per = [x[1] / x[0] for rid, x in back_run.items() if setting_of(rid, declined) == s and x[0] >= 100]
+        print(f"| {s} | {b['late']} | {b['at'] / b['late']:.3f} | {b['atTimeout'] / b['late']:.3f} | "
+              + " | ".join(f"{x / b['late']:.3f}" for x in b["moved"])
+              + (f" | {min(per):.3f}-{max(per):.3f} ({len(per)}) | " if per else " | – | ")
+              + " | ".join(str(b["releases"][k]) for k in ("timeout", "filled", "window")) + " | "
+              + " | ".join(f"{b['rows'][k][1] / b['rows'][k][0]:.3f} ({b['rows'][k][0]})" if b["rows"][k][0] else "–" for k in (1, 2, 3, 4)) + " |")
+    print("\nThe share at a release with the replay's window (frames) or timeout (ms) changed, over the Pis with 100 late "
+          "commands or more in a run, on the quiet network:\n")
+    print("| Setting | Late commands | " + " | ".join(f"{w_}, {h_ / 1000:.0f} ms" for w_, h_ in FITS) + " |")
+    print("|---" * (2 + len(FITS)) + "|")
+    for s in settings:
+        b = back.get(s)
+        if b and b["fitLate"] >= 1000:
+            print(f"| {s} | {b['fitLate']} | " + " | ".join(f"{x / b['fitLate']:.3f}" for x in b["fits"]) + " |")
+    if a.json:
+        out = {s: dict(b, rows={k: v for k, v in sorted(b["rows"].items())}, since=b["since"].tolist(), sinceMoved=b["sinceMoved"].tolist())
+               for s, b in back.items()}
+        Path(a.json).write_text(json.dumps(dict(
+            about=dict(lateMs=LATE_MS, windowFrames=WINDOW, timeoutMs=HOLD_US / 1000, nearMs=[x / 1000 for x in NEAR],
+                       movedMs=[x / 1000 for x in MOVES], fits=[[w_, h_ / 1000] for w_, h_ in FITS], sinceBins="2 ms from -4, the last open; sinceMoved: by the last of movedMs"),
+            settings=out, runs={rid: dict(late=late_, commands=n_, givenUpPerMin=up_run.get(rid, {}), **(dict(
+                zip(("replayed", "at"), back_run[rid]), moved=back_run[rid][2:]) if rid in back_run else {}))
+                               for rid, (n_, late_) in sorted(got_run.items())},
+            firstUplinkMs=[round(x, 2) for x in firsts], driftPpm=[round(x, 1) for _r, x in aligned],
+            perMinute={s: {k: round(v / (secs[s] / 60), 1) for k, v in x.items()} for s, x in sorted(swaps.items())},
+            openedBy={s: dict(x) for s, x in sorted(opens.items())},
+            frameWaitMs=[round(x, 2) for x in sorted(set(waits))],  # one per part of the capture
+            signalDbm={s: dict(laptopRts=float(np.median(lsig[s])) if lsig[s] else None, apRts=float(np.median(asig[s])) if asig[s] else None,
+                               cfEnd=float(np.median([e['rssi'] for e in cfends[s]])) if cfends[s] else None)
+                       for s in sorted(lsig.keys() | asig.keys() | cfends.keys())}), indent=1) + "\n", encoding="utf-8")
 
     print("\n## 4. Over the air: pauses in the frames newly acknowledged\n")
     print("Per setting and device kind, in the TID that carried each device's commands: frames newly acknowledged "
@@ -621,9 +815,9 @@ def main():
     print("\n## 7. The devices' NAV, modelled\n")
     print("Per setting and device kind: the share of the access point's RTS answered (in brackets: how many), for first "
           "attempts and retries, when the device's NAV as modelled from the kept frames was idle in both models, idle "
-          "only because a CF-End reset it (freed by a CF-End), and busy in both. CTS frames are kept without their "
-          "Duration and frames the sniffer cannot decode are missing, so the model sets the NAV less than the devices "
-          "may.\n")
+          "only because a CF-End reset it (freed by a CF-End), and busy in both. Frames the sniffer cannot decode are "
+          "missing (and the captures of F9-F12 keep CTS and ACK frames without their Duration), so the model sets the "
+          "NAV less than the devices may.\n")
     print("| Setting | Devices | Attempt | Idle in both | Freed by a CF-End | Busy in both |")
     print("|---|---|---|---|---|---|")
     for s in settings:
@@ -653,10 +847,10 @@ def main():
                 print(f"  - the next {what} ({len(x)}; median {np.median(x):.0f}): " + ", ".join(
                     f"{labels[i]}: {100 * h[i] / len(x):.0f}%" for i in range(len(h)) if h[i]))
     if a.by_device:
-        report_runs(per_run)
+        report_runs(per_run, declined)
 
 
-def report_runs(per_run):
+def report_runs(per_run, declined=()):
     """Section 8: per run and minute, the CF-Ends and the frames given up at each device, and the
     ratio between two settings, paired by repeat (as f6.paired_effects gives the ages' ratios)."""
     from scipy import stats
@@ -669,14 +863,14 @@ def report_runs(per_run):
     print("|---|" + "---|" * len(cols))
     cells = {}
     for rid in sorted(per_run):
-        cond, load_, rep = rid.rsplit("-", 2)
-        cells.setdefault((cond, load_), {})[rep] = per_run[rid]
+        rep = rid.rsplit("-", 1)[1]
+        cells.setdefault(tuple(setting_of(rid, declined).rsplit("-", 1)), {})[rep] = per_run[rid]
         print(f"| {rid} | " + " | ".join(f"{per_run[rid][k]:.{1 if k == 'Bursts/s' else 0}f}" if k in per_run[rid] else "–"
                                          for k in cols) + " |")
     print("\nPer setting, the mean over its runs (and the range).\n")
     print("| Setting | " + " | ".join(cols) + " |")
     print("|---|" + "---|" * len(cols))
-    for (cond, load_), runs in sorted(cells.items(), key=lambda kv: (kv[0][1], list(f8.CONDS).index(kv[0][0]))):
+    for (cond, load_), runs in sorted(cells.items(), key=lambda kv: (kv[0][1], list(f8.CONDS).index(kv[0][0].rstrip(DECLINED)), kv[0][0])):
         v = {k: [x.get(k, 0) for x in runs.values()] for k in cols}
         print(f"| {cond}-{load_} | " + " | ".join(
             f"{np.mean(v[k]):.1f} ({min(v[k]):.{1 if k == 'Bursts/s' else 0}f}–{max(v[k]):.{1 if k == 'Bursts/s' else 0}f})"
@@ -685,7 +879,8 @@ def report_runs(per_run):
           "p of the t-test of the log ratio; – where a run counts none.\n")
     print("| Load | Ratio | " + " | ".join(cols) + " |")
     print("|---|---|" + "---|" * len(cols))
-    for x, y in (("ef", "q0"),) + f8.EXTRA_PAIRS:
+    pairs = [(x + s, y + z) for x, y in (("ef", "q0"),) + f8.EXTRA_PAIRS for s in ("", DECLINED) for z in ("", DECLINED)]
+    for x, y in pairs:
         for load_ in f8.LOADS:
             A, B = cells.get((x, load_), {}), cells.get((y, load_), {})
             reps = sorted(set(A) & set(B))

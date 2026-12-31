@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Where a run's command backlog waits (paper 2, RQ1): summary of a sampler.py file.
+"""Where a run's command backlog waits (the article's RQ1): summary of a sampler.py file.
 
 For each layer of the path from broker to robots, the mean and the largest backlog over the
-run's samples, summed over the ten robots' connections:
+run's samples, summed over the ten robots' connections. analyze.py takes the samples of the
+command stream alone: behind a bulk transfer the robots' clients need up to 28 s to connect
+through its queue, while no commands flow yet. By itself this script takes them all.
   queued     messages in the EMQX sessions' queues (QoS 1 only)
   inflight   QoS 1 messages sent and not yet acknowledged
   mailbox    messages waiting in the EMQX connection processes (not yet handed to TCP)
@@ -25,8 +27,11 @@ import json
 import sys
 
 
-def summary(path):
+def summary(path, window=None):
+    """window: the first and last moment to count, in ns of the monotonic clock the samples carry."""
     rows = [json.loads(line) for line in gzip.open(path, 'rt')]
+    if window:
+        rows = [r for r in rows if window[0] <= r['t'] <= window[1]]
     layers = {k: [] for k in ('queued', 'inflight', 'mailbox', 'notsent', 'unacked', 'sndbuf', 'qdisc', 'unread')}
     listeners = set()
     for r in rows:

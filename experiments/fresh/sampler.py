@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Queue occupancy along the robots' command path during a run (paper 2, RQ1).
+"""Queue occupancy along the robots' command path during a run (the article's RQ1).
 
 Every 1/hz seconds, until SIGINT or SIGTERM, writes one JSON line (gzip) with:
   t      CLOCK_MONOTONIC (ns): the clock of the back end's message log (commMetrics hrNow)
